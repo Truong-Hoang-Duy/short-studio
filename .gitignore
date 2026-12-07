@@ -1,0 +1,30 @@
+# Secrets — NEVER commit API keys (especially on a public GitHub repo)
+.env
+.env.*
+!.env.example
+*.key
+secrets/
+
+# Generated media, renders, TTS/SFX caches
+output/
+renders/
+cache/
+tmp/
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+
+# Dependencies & virtualenvs
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,20 @@
+---
+name: threejs-stickman
+description: Build and extend procedural 3D Stickman characters, expressive facial rigs, and comedic props in Three.js for 9:16 OPIc short videos.
+---
+
+# Three.js Stickman Scene Skill
+
+Use this skill whenever creating or customizing 3D scenes inside `shorts-studio/engine/`.
+
+## Core Principles
+1. **Deterministic rendering only:** Every animation, idle bob, lip movement, prop bounce, confetti particle, and camera move MUST be computed purely from `(timeSec, beatProgress, beatLocalTime)`. Never depend on `Date.now()`, `Math.random()` inside the render loop, or frame-delta accumulation — use seeded deterministic math (`Math.sin`, hash helpers) so frame `N` renders identically every time.
+2. **Silhouette clarity on mobile (`9:16`):**
+   - Characters must be readable on a 5-inch phone screen: oversized head (`radius ~0.34`), glossy ivory material (`roughness: 0.32`), crisp dark eyes and thick animated eyebrows.
+   - Give each character 1 signature colored accessory (e.g., sky-blue tie/headphones for learner, indigo glasses/clipboard for examiner) so viewers tell them apart in 0.2 seconds.
+3. **Three-point studio lighting + rim light:**
+   - Warm hemisphere/ambient base + soft directional key light casting shadows onto the studio floor + cool/colored rim light behind the characters to pop their silhouette off the backdrop.
+4. **Expressive poses via named presets:**
+   - Support reusable poses (`idle`, `confident_talk`, `awkward_sweat`, `shocked`, `facepalm`, `eureka`, `celebrate`, `examiner_listen`, `examiner_confused`, `examiner_impressed`) with smooth interpolation between beats.
+5. **Comic props sell the joke:**
+   - Always reinforce the English misconception visually in 3D (e.g., floating red clown nose / giant `?` marks for `funny` vs `fun`; floating glowing lightbulb + rising gold stars for `IH/AL`).
