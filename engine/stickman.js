@@ -55,6 +55,11 @@ const POSE_LIBRARY = {
     lShoulder: [-0.55, 0.2, -0.2], lElbow: -1.25,
     rShoulder: [-1.25, -0.3, 0.55], rElbow: -1.55,
   },
+  examiner_sleepy: {
+    bodyY: -0.05, torsoLean: 0.14, torsoTwist: -0.06, headNod: 0.34, headTilt: 0.24, headYaw: -0.1,
+    lShoulder: [-0.15, 0.1, -0.12], lElbow: -0.55,
+    rShoulder: [0.05, 0, 0.1], rElbow: -0.15,
+  },
   examiner_impressed: {
     bodyY: 0.05, torsoLean: -0.05, torsoTwist: -0.08, headNod: -0.08, headTilt: -0.1, headYaw: -0.12,
     lShoulder: [-0.55, 0.2, -0.2], lElbow: -1.25,
@@ -459,11 +464,16 @@ export function createStickman({ role = 'learner' } = {}) {
         browLZ = 0.3; browRZ = -0.3;
         smileFlip = true;
         break;
+      case 'sleepy':
+        // Eyes shut, slack brows, mouth breathing in and out
+        eyeSY = 0.1; lidAmt = 0; browLZ = 0.12; browRZ = -0.12; browLY = browRY = -0.02;
+        mouthKind = 'snore';
+        break;
       default:
         break;
     }
 
-    if (blinking) {
+    if (blinking && emotion !== 'sleepy') {
       eyeSY = 0.1;
       lidAmt = 0;
     }
@@ -508,7 +518,11 @@ export function createStickman({ role = 'learner' } = {}) {
     flatMouth.visible = mouthKind === 'flat';
     flatMouth.rotation.z = 0.15;
     wavyMouth.visible = mouthKind === 'wavy';
-    openMouth.visible = mouthKind === 'open' || mouthKind === 'talk';
+    openMouth.visible = mouthKind === 'open' || mouthKind === 'talk' || mouthKind === 'snore';
+    if (mouthKind === 'snore') {
+      const breath = 0.5 + 0.5 * Math.sin(t * 3.6);
+      openMouth.scale.set(0.6 + breath * 0.15, 0.3 + breath * 0.55, 1);
+    }
     if (mouthKind === 'open') {
       const extra = speaking ? talkOpen * 0.4 : 0;
       openMouth.scale.set(1.0, 1.35 + extra, 1);
@@ -558,7 +572,9 @@ export function createStickman({ role = 'learner' } = {}) {
     torsoPivot.rotation.y = lerp(p0.torsoTwist, p1.torsoTwist, e);
 
     const talkNod = speaking ? Math.sin(timeSec * 8.4) * 0.06 : 0;
-    headPivot.rotation.x = lerp(p0.headNod, p1.headNod, e) + talkNod;
+    // Sleepy head bob (nodding off, then jerking up a little)
+    const doze = emotion === 'sleepy' ? Math.sin(timeSec * 1.8) * 0.07 : 0;
+    headPivot.rotation.x = lerp(p0.headNod, p1.headNod, e) + talkNod + doze;
     headPivot.rotation.z = lerp(p0.headTilt, p1.headTilt, e) + (speaking ? Math.sin(timeSec * 3.7) * 0.04 : 0);
     headPivot.rotation.y = lerp(p0.headYaw, p1.headYaw, e);
 

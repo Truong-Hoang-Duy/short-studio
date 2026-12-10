@@ -100,6 +100,32 @@ def synth_whoosh(t: float, p: float) -> float:
     return 0.22 * env * (0.65 * noise + 0.35 * tone)
 
 
+def gen_snore(dur: float = 1.7) -> list[float]:
+    """Cartoon snore: raspy low inhale (pulsed, low-passed noise) then a soft falling whistle."""
+    n = int(dur * SAMPLE_RATE)
+    rng = random.Random(20261211)
+    out: list[float] = []
+    lp = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        v = 0.0
+        if t < 0.95:
+            p = t / 0.95
+            env = math.sin(math.pi * p) ** 0.8
+            lp += 0.08 * (rng.uniform(-1.0, 1.0) - lp)
+            rasp = 0.5 + 0.5 * math.sin(2 * math.pi * 38.0 * t)
+            growl = math.sin(2 * math.pi * 72.0 * t)
+            v = 0.9 * env * (lp * 2.2 * rasp + 0.35 * growl * rasp)
+        elif t > 1.05:
+            lt = t - 1.05
+            p = lt / (dur - 1.05)
+            env = math.sin(math.pi * min(1.0, p)) ** 1.2
+            freq = 980.0 - 420.0 * p
+            v = 0.32 * env * math.sin(2 * math.pi * freq * lt + 0.4 * math.sin(2 * math.pi * 6 * lt))
+        out.append(0.6 * v)
+    return out
+
+
 def ensure_sfx_pack(cache_dir: Path) -> dict[str, Path]:
     specs = {
         "pop": (0.20, synth_pop),
@@ -115,6 +141,10 @@ def ensure_sfx_pack(cache_dir: Path) -> dict[str, Path]:
         if not p.exists():
             _write_wav(p, _gen_samples(dur, fn))
         paths[name] = p
+    snore = cache_dir / "sfx_snore.wav"
+    if not snore.exists():
+        _write_wav(snore, gen_snore())
+    paths["snore"] = snore
     return paths
 
 

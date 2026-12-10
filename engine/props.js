@@ -282,6 +282,28 @@ function createStar(color = 0xfacc15) {
   return inked(geo, color, { outline: 0.0045, shadow: false, matOpts: { emissive: color, emissiveIntensity: 0.25 } });
 }
 
+function createLetterZ(color = 0x7dd3fc) {
+  const sh = new THREE.Shape();
+  const w = 0.22;
+  const h = 0.24;
+  const t = 0.06;
+  sh.moveTo(-w / 2, h / 2);
+  sh.lineTo(w / 2, h / 2);
+  sh.lineTo(w / 2, h / 2 - t);
+  sh.lineTo(-w / 2 + t * 1.6, -h / 2 + t);
+  sh.lineTo(w / 2, -h / 2 + t);
+  sh.lineTo(w / 2, -h / 2);
+  sh.lineTo(-w / 2, -h / 2);
+  sh.lineTo(-w / 2, -h / 2 + t);
+  sh.lineTo(w / 2 - t * 1.6, h / 2 - t);
+  sh.lineTo(-w / 2, h / 2 - t);
+  sh.closePath();
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false });
+  geo.center();
+  geo.computeVertexNormals();
+  return inked(geo, color, { outline: 0.004, shadow: false });
+}
+
 // ---------------------------------------------------------------------------
 // Environment
 // ---------------------------------------------------------------------------
@@ -467,6 +489,17 @@ export function createStudioEnvironment(scene) {
   starGroup.visible = false;
   scene.add(starGroup);
 
+  // Sleepy "Z z z" rising from the examiner's head
+  const zzzGroup = new THREE.Group();
+  zzzGroup.position.set(1.22, 1.95, 0.1);
+  const zzz = [0, 1, 2].map((i) => {
+    const z = createLetterZ(i === 1 ? 0xbae6fd : 0x7dd3fc);
+    zzzGroup.add(z);
+    return { mesh: z, phase: i / 3 };
+  });
+  zzzGroup.visible = false;
+  scene.add(zzzGroup);
+
   const confettiGroup = new THREE.Group();
   const confetti = [];
   const palette = [0x38bdf8, 0x22c55e, 0xfacc15, 0xf472b6, 0xa78bfa, 0xf97316];
@@ -539,6 +572,16 @@ export function createStudioEnvironment(scene) {
         s.mesh.position.set(s.x * (0.6 + k * 0.5), k * 1.9, s.z);
         s.mesh.rotation.z = timeSec * 2 + s.phase;
         s.mesh.scale.setScalar(Math.sin(k * Math.PI) * 1.1 + 0.001);
+      }
+    }
+
+    zzzGroup.visible = props.includes('zzz');
+    if (zzzGroup.visible) {
+      for (const z of zzz) {
+        const k = ((beatLocalTime * 0.55 + z.phase) % 1 + 1) % 1;
+        z.mesh.position.set(k * 0.32 + Math.sin(k * Math.PI * 2) * 0.06, k * 0.6, 0);
+        z.mesh.rotation.z = -0.25 + Math.sin(timeSec * 2 + z.phase * 6) * 0.15;
+        z.mesh.scale.setScalar((0.55 + k * 0.75) * Math.sin(Math.min(1, k * 1.15) * Math.PI) + 0.001);
       }
     }
 

@@ -1,0 +1,373 @@
+{
+  "id": "ep02-boring-vs-bored",
+  "title": "Nói I was boring — Giám khảo OPIc ngủ gật luôn!",
+  "topic_badge": "OPIc Mẹo Nhanh · Lỗi Vietlish",
+  "footer_text": "OPIc Practice · Luyện nói 9 bậc",
+  "beats": [
+    {
+      "id": "hook",
+      "mood": "neutral",
+      "band": "IM",
+      "camera": "two_shot",
+      "cut": true,
+      "lead_pad": 0.12,
+      "tail_pad": 0.16,
+      "sfx": [
+        "whoosh"
+      ],
+      "banner": {
+        "tone": "info",
+        "text": "Chủ đề Cuối tuần"
+      },
+      "learner": {
+        "pose": "confident_talk",
+        "emotion": "confident"
+      },
+      "examiner": {
+        "pose": "examiner_listen",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "lang": "vi",
+          "speaker": "narrator",
+          "text": "Giám khảo {OPIc} hỏi cuối tuần bạn làm gì, nhiều bạn trả lời ngay:"
+        }
+      ]
+    },
+    {
+      "id": "mistake_quote",
+      "mood": "neutral",
+      "band": "IL",
+      "camera": "learner_focus",
+      "lead_pad": 0.1,
+      "tail_pad": 0.22,
+      "sfx": [
+        "pop"
+      ],
+      "learner": {
+        "pose": "point_up",
+        "emotion": "proud"
+      },
+      "examiner": {
+        "pose": "examiner_listen",
+        "emotion": "happy"
+      },
+      "card": {
+        "type": "quote_bad",
+        "kicker": "Câu nói rất hay gặp",
+        "quote": "I stayed home last weekend. I was so boring!",
+        "highlights": [
+          "boring"
+        ],
+        "note": "Nghe quen không? Nhưng giám khảo hiểu khác đấy!"
+      },
+      "voice_lines": [
+        {
+          "lang": "en",
+          "speaker": "learner",
+          "text": "I stayed home last weekend. I was so boring!"
+        }
+      ]
+    },
+    {
+      "id": "examiner_asleep",
+      "mood": "error",
+      "band": "IL",
+      "camera": "examiner_focus",
+      "cut": true,
+      "lead_pad": 1.25,
+      "tail_pad": 0.2,
+      "sfx": [
+        {
+          "name": "buzzer",
+          "offset": 0.0,
+          "volume": 0.7
+        },
+        {
+          "name": "snore",
+          "offset": 0.25,
+          "volume": 0.75
+        }
+      ],
+      "fx": [
+        "flash"
+      ],
+      "banner": {
+        "tone": "bad",
+        "text": "Giám khảo ngủ gật luôn!"
+      },
+      "props": [
+        "zzz",
+        "burst_examiner"
+      ],
+      "learner": {
+        "pose": "awkward_sweat",
+        "emotion": "awkward"
+      },
+      "examiner": {
+        "pose": "examiner_sleepy",
+        "emotion": "sleepy"
+      },
+      "voice_lines": [
+        {
+          "lang": "vi",
+          "speaker": "narrator",
+          "text": "Ơ kìa! Bạn vừa tự nhận mình là người nhạt nhẽo đó!"
+        }
+      ]
+    },
+    {
+      "id": "vietlish_explain",
+      "mood": "error",
+      "band": "IL",
+      "camera": "comic_shock",
+      "cut": true,
+      "lead_pad": 0.12,
+      "tail_pad": 0.22,
+      "sfx": [
+        {
+          "name": "boing",
+          "offset": 0.02,
+          "volume": 0.72
+        }
+      ],
+      "fx": [
+        "focus_lines"
+      ],
+      "banner": {
+        "tone": "bad",
+        "text": "Nhầm đuôi -ing và -ed!"
+      },
+      "props": [
+        "red_cross",
+        "burst",
+        "zzz"
+      ],
+      "learner": {
+        "pose": "shocked",
+        "emotion": "shocked"
+      },
+      "examiner": {
+        "pose": "examiner_sleepy",
+        "emotion": "sleepy"
+      },
+      "card": {
+        "type": "quote_bad",
+        "kicker": "Nhầm nghĩa từ vựng",
+        "quote": "boring = gây chán, nhạt nhẽo",
+        "highlights": [
+          "boring"
+        ],
+        "note": "I was boring nghĩa là: tôi là người nhạt nhẽo"
+      },
+      "voice_lines": [
+        {
+          "lang": "vi",
+          "speaker": "narrator",
+          "text": "{boring} là thứ gây chán, còn {bored} mới là mình cảm thấy chán."
+        }
+      ]
+    },
+    {
+      "id": "upgrade_im",
+      "mood": "upgrade",
+      "band": "IM",
+      "camera": "upgrade_hero",
+      "lead_pad": 0.14,
+      "tail_pad": 0.22,
+      "sfx": [
+        {
+          "name": "ding",
+          "offset": 0.02,
+          "volume": 0.72
+        }
+      ],
+      "fx": [
+        "flash"
+      ],
+      "banner": {
+        "tone": "good",
+        "text": "Sửa nhanh lên IM"
+      },
+      "props": [
+        "lightbulb",
+        "burst"
+      ],
+      "learner": {
+        "pose": "eureka",
+        "emotion": "eureka"
+      },
+      "examiner": {
+        "pose": "examiner_listen",
+        "emotion": "happy"
+      },
+      "card": {
+        "type": "quote_good",
+        "kicker": "Mức IM · Đúng ý hơn",
+        "quote": "I was so bored at home last weekend.",
+        "highlights": [
+          "bored"
+        ],
+        "note": "bored = (mình) thấy chán"
+      },
+      "voice_lines": [
+        {
+          "lang": "vi",
+          "speaker": "narrator",
+          "text": "Muốn lên {IM}, chỉ cần đổi sang {bored}:"
+        },
+        {
+          "lang": "en",
+          "speaker": "learner",
+          "text": "I was so bored at home last weekend."
+        }
+      ]
+    },
+    {
+      "id": "upgrade_ih_al",
+      "mood": "celebrate",
+      "band": "AL",
+      "camera": "celebrate_wide",
+      "lead_pad": 0.14,
+      "tail_pad": 0.26,
+      "sfx": [
+        {
+          "name": "levelup",
+          "offset": 0.02,
+          "volume": 0.72
+        }
+      ],
+      "banner": {
+        "tone": "good",
+        "text": "Bứt tốc lên IH và AL!"
+      },
+      "props": [
+        "confetti",
+        "stars"
+      ],
+      "learner": {
+        "pose": "celebrate",
+        "emotion": "proud"
+      },
+      "examiner": {
+        "pose": "examiner_impressed",
+        "emotion": "happy"
+      },
+      "card": {
+        "type": "quote_good",
+        "kicker": "Mức IH – AL · Có lý do, có cảm xúc",
+        "quote": "I was bored out of my mind, so I ended up binge-watching a drama.",
+        "highlights": [
+          "bored out of my mind",
+          "ended up",
+          "binge-watching"
+        ],
+        "note": "bored out of my mind = chán muốn xỉu · end up = rốt cuộc thì · binge-watch = cày phim"
+      },
+      "voice_lines": [
+        {
+          "lang": "vi",
+          "speaker": "narrator",
+          "text": "Muốn bứt lên {IH} và {AL}, thêm cụm tự nhiên và kết quả:"
+        },
+        {
+          "lang": "en",
+          "speaker": "learner",
+          "text": "I was bored out of my mind, so I ended up binge-watching a drama."
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "mood": "upgrade",
+      "band": "AL",
+      "camera": "two_shot",
+      "lead_pad": 0.12,
+      "tail_pad": 0.2,
+      "line_gap": 0.1,
+      "sfx": [
+        "pop"
+      ],
+      "learner": {
+        "pose": "confident_talk",
+        "emotion": "happy"
+      },
+      "examiner": {
+        "pose": "examiner_impressed",
+        "emotion": "happy"
+      },
+      "card": {
+        "type": "compare",
+        "kicker": "-ing gây ra · -ed mình cảm thấy",
+        "rows": [
+          {
+            "tone": "bad",
+            "text": "I was boring = tôi nhạt nhẽo",
+            "highlights": [
+              "boring"
+            ]
+          },
+          {
+            "tone": "good",
+            "text": "I was bored = tôi thấy chán",
+            "highlights": [
+              "bored"
+            ]
+          }
+        ]
+      },
+      "voice_lines": [
+        {
+          "lang": "vi",
+          "speaker": "narrator",
+          "text": "Nhớ nhanh nhé: {boring} là gây chán, {bored} là mình thấy chán."
+        },
+        {
+          "lang": "vi",
+          "speaker": "narrator",
+          "text": "Tương tự: {exciting} là gây hào hứng, {excited} là mình thấy hào hứng!"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "mood": "celebrate",
+      "band": "AL",
+      "camera": "outro_clean",
+      "lead_pad": 0.12,
+      "tail_pad": 0.5,
+      "sfx": [
+        {
+          "name": "ding",
+          "offset": 0.05,
+          "volume": 0.65
+        }
+      ],
+      "props": [
+        "confetti"
+      ],
+      "learner": {
+        "pose": "celebrate",
+        "emotion": "happy"
+      },
+      "examiner": {
+        "pose": "examiner_impressed",
+        "emotion": "happy"
+      },
+      "card": {
+        "type": "cta",
+        "brand": "OPIc Practice",
+        "title": "Luyện nói 65 chủ đề và sửa lỗi Vietlish mỗi ngày",
+        "button": "Thử miễn phí · Link ở bio"
+      },
+      "voice_lines": [
+        {
+          "lang": "vi",
+          "speaker": "narrator",
+          "text": "Lưu lại mẹo này và luyện nói mỗi ngày trên {OPIc Practice} nhé!"
+        }
+      ]
+    }
+  ]
+}
