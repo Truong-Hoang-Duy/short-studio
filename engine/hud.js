@@ -17,6 +17,45 @@ function renderHighlightedQuote(text, highlights = [], cls = 'hl-good') {
   return out;
 }
 
+const BRACE_RE = /\{([^{}|]+)(?:\|([^{}]+))?\}/g;
+
+// Words of a voice line, flagging the English ones inside a Vietnamese line
+// ({OPIc Practice}, {funny}...) so captions can colour them.
+function captionWords(line) {
+  if (line.subtitle) {
+    return line.subtitle.replace(BRACE_RE, '$1').trim().split(/\s+/).map((w) => ({ w, en: false }));
+  }
+  const raw = line.text || '';
+  const out = [];
+  if (line.lang === 'vi') {
+    let enSet = null;
+    if (!/[{}]/.test(raw) && Array.isArray(line.segments)) {
+      enSet = new Set(
+        line.segments
+          .filter((sg) => sg.lang === 'en')
+          .flatMap((sg) => sg.text.split(/\s+/))
+          .map((w) => w.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase())
+      );
+    }
+    let pos = 0;
+    const pushPlain = (str, en) => {
+      for (const w of str.trim().split(/\s+/).filter(Boolean)) {
+        const key = w.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+        out.push({ w, en: en || Boolean(enSet && enSet.has(key)) || /^(OPIc|IL|IM|IH|AL|Vietlish)$/.test(w.replace(/[^\w]/g, '')) });
+      }
+    };
+    for (const m of raw.matchAll(BRACE_RE)) {
+      pushPlain(raw.slice(pos, m.index), false);
+      const tail = raw.slice(m.index + m[0].length).match(/^[,.:;!?]+/);
+      pushPlain(m[1] + (tail ? tail[0] : ''), true);
+      pos = m.index + m[0].length + (tail ? tail[0].length : 0);
+    }
+    pushPlain(raw.slice(pos), false);
+    return out;
+  }
+  return raw.replace(BRACE_RE, '$1').trim().split(/\s+/).map((w) => ({ w, en: false }));
+}
+
 export function createHudController() {
   const topicLabelEl = document.getElementById('topic-label');
   const topicDotEl = document.getElementById('topic-dot');
@@ -26,6 +65,9 @@ export function createHudController() {
   const cardSlotEl = document.getElementById('card-slot');
   const subtitleEl = document.getElementById('subtitle-box');
   const brandFooterEl = document.getElementById('brand-footer');
+  const fxFlash = document.getElementById('fx-flash');
+  const fxLines = document.getElementById('fx-lines');
+  const fxAlarm = document.getElementById('fx-alarm');
 
   let lastCardSig = '';
   let lastBannerSig = '';
@@ -134,9 +176,11 @@ export function createHudController() {
     }
     if (beat.banner) {
       const p = clamp01(beatLocalTime / 0.24);
-      const scale = 0.72 + 0.28 * (1 - Math.pow(1 - p, 3));
+      const c1 = 2.2;
+      const scale = 1 + (c1 + 1) * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2);
       reactionEl.style.opacity = String(p);
-      reactionEl.style.transform = `translateX(-50%) scale(${scale.toFixed(3)})`;
+      const wobble = Math.sin(timeSec * 6) * 1.2;
+      reactionEl.style.transform = `translateX(-50%) rotate(${(-2 + wobble).toFixed(2)}deg) scale(${scale.toFixed(3)})`;
     } else {
       reactionEl.style.opacity = '0';
     }
@@ -157,22 +201,62 @@ export function createHudController() {
       cardSlotEl.style.opacity = '0';
     }
 
-    // Karaoke Subtitle for currently active spoken voice line
-    const subText = activeLine?.subtitle || activeLine?.text || '';
-    if (!subText) {
+    // Comic FX: white impact flash on punchline cuts, focus lines, red alarm vignette
+    const fx = beat.fx || [];
+    fxFlash.style.opacity = fx.includes('flash') ? String(Math.max(0, 0.85 - beatLocalTime / 0.16)) : '0';
+    if (fx.includes('focus_lines')) {
+      fxLines.style.opacity = String(Math.min(1, beatLocalTime / 0.1) * 0.9);
+      // Jitter the lines on 12 fps like hand-drawn animation
+      fxLines.style.setProperty('--lines-rot', `${(Math.floor(timeSec * 12) % 4) * 1.7}deg`);
+    } else {
+      fxLines.style.opacity = '0';
+    }
+    fxAlarm.style.opacity = beat.mood === 'error' ? String(0.55 + 0.35 * Math.sin(timeSec * 9)) : '0';
+
+    // Captions for the currently spoken voice line (word-by-word pop)
+    if (!activeLine) {
       subtitleEl.style.opacity = '0';
       subtitleEl.innerHTML = '';
     } else {
       subtitleEl.style.opacity = '1';
       subtitleEl.className = `subtitle-box ${activeLine.lang === 'en' ? 'en-line' : ''}`;
-      const words = subText.trim().split(/\s+/);
+      const words = captionWords(activeLine);
       const lineDur = Math.max(0.15, (activeLine.end || 1) - (activeLine.start || 0));
       const lineProg = clamp01((timeSec - (activeLine.start || 0)) / lineDur);
-      const activeIdx = Math.min(words.length - 1, Math.floor(lineProg * words.length));
-      subtitleEl.innerHTML = words
-        .map((w, idx) => {
-          const cls = idx < activeIdx ? 'spoken' : idx === activeIdx ? 'active' : '';
-          return `<span class="sub-word ${cls}">${escapeHtml(w)}</span>`;
+      // Weight by word length so long words hold the highlight longer
+      const weights = words.map((x) => 1 + x.w.length * 0.18);
+      const total = weights.reduce((a, b) => a + b, 0);
+      let acc = 0;
+      let activeIdx = words.length - 1;
+      for (let i = 0; i < words.length; i++) {
+        acc += weights[i] / total;
+        if (lineProg <= acc) {
+          activeIdx = i;
+          break;
+        }
+      }
+      // Shorts-style chunks: show only the phrase being spoken (max ~2 short lines)
+      const chunks = [];
+      let cur = [];
+      let curLen = 0;
+      words.forEach((x, idx) => {
+        cur.push(idx);
+        curLen += x.w.length + 1;
+        const breakAfterPunct = /[,.:;!?]$/.test(x.w) && curLen >= 14;
+        const next = words[idx + 1];
+        if (breakAfterPunct || (next && curLen + next.w.length > 30)) {
+          chunks.push(cur);
+          cur = [];
+          curLen = 0;
+        }
+      });
+      if (cur.length) chunks.push(cur);
+      const chunk = chunks.find((c) => c.includes(activeIdx)) || chunks[chunks.length - 1];
+      subtitleEl.innerHTML = chunk
+        .map((idx) => [words[idx], idx])
+        .map(([x, idx]) => {
+          const state = idx < activeIdx ? 'spoken' : idx === activeIdx ? 'active' : 'upcoming';
+          return `<span class="sub-word ${state}${x.en ? ' en-term' : ''}">${escapeHtml(x.w)}</span>`;
         })
         .join(' ');
     }

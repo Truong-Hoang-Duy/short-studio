@@ -12,16 +12,26 @@
       "cut": true,
       "lead_pad": 0.12,
       "tail_pad": 0.18,
-      "sfx": ["whoosh"],
-      "banner": { "tone": "info", "text": "Chủ đề Quán cà phê" },
-      "learner": { "pose": "confident_talk", "emotion": "confident" },
-      "examiner": { "pose": "examiner_listen", "emotion": "happy" },
+      "sfx": [
+        "whoosh"
+      ],
+      "banner": {
+        "tone": "info",
+        "text": "Chủ đề Quán cà phê"
+      },
+      "learner": {
+        "pose": "confident_talk",
+        "emotion": "confident"
+      },
+      "examiner": {
+        "pose": "examiner_listen",
+        "emotion": "happy"
+      },
       "voice_lines": [
         {
           "lang": "vi",
           "speaker": "narrator",
-          "text": "Giám khảo OPIc hỏi về quán cà phê quen thuộc, nhiều bạn buột miệng nói ngay:",
-          "tts_text": "Giám khảo ô pích hỏi về quán cà phê quen thuộc, nhiều bạn buột miệng nói ngay:"
+          "text": "Giám khảo {OPIc} hỏi về quán cà phê quen thuộc, nhiều bạn buột miệng nói ngay:"
         }
       ]
     },
@@ -32,14 +42,24 @@
       "camera": "learner_focus",
       "lead_pad": 0.1,
       "tail_pad": 0.2,
-      "sfx": ["pop"],
-      "learner": { "pose": "point_up", "emotion": "proud" },
-      "examiner": { "pose": "examiner_listen", "emotion": "happy" },
+      "sfx": [
+        "pop"
+      ],
+      "learner": {
+        "pose": "point_up",
+        "emotion": "proud"
+      },
+      "examiner": {
+        "pose": "examiner_listen",
+        "emotion": "happy"
+      },
       "card": {
         "type": "quote_bad",
         "kicker": "Câu nói rất hay gặp",
         "quote": "I went to a cafe with my friend. It was very funny!",
-        "highlights": ["funny"],
+        "highlights": [
+          "funny"
+        ],
         "note": "Nghe có vẻ đúng... nhưng khoan đã!"
       },
       "voice_lines": [
@@ -58,17 +78,39 @@
       "cut": true,
       "lead_pad": 0.15,
       "tail_pad": 0.18,
-      "sfx": [{ "name": "buzzer", "offset": 0.0, "volume": 0.78 }],
-      "banner": { "tone": "bad", "text": "Ủa khoan đã?!" },
-      "props": ["question_marks"],
-      "learner": { "pose": "awkward_sweat", "emotion": "awkward", "clown_nose": true },
-      "examiner": { "pose": "examiner_confused", "emotion": "confused" },
+      "sfx": [
+        {
+          "name": "buzzer",
+          "offset": 0.0,
+          "volume": 0.78
+        }
+      ],
+      "banner": {
+        "tone": "bad",
+        "text": "Ủa khoan đã?!"
+      },
+      "props": [
+        "question_marks",
+        "burst_examiner"
+      ],
+      "learner": {
+        "pose": "awkward_sweat",
+        "emotion": "awkward",
+        "clown_nose": true
+      },
+      "examiner": {
+        "pose": "examiner_confused",
+        "emotion": "confused"
+      },
       "voice_lines": [
         {
           "lang": "vi",
           "speaker": "narrator",
           "text": "Khoan đã! Hai bạn đi uống cà phê hay đi xem diễn hài vậy?"
         }
+      ],
+      "fx": [
+        "flash"
       ]
     },
     {
@@ -79,29 +121,53 @@
       "cut": true,
       "lead_pad": 0.12,
       "tail_pad": 0.22,
-      "sfx": [{ "name": "boing", "offset": 0.02, "volume": 0.75 }],
-      "banner": { "tone": "bad", "text": "Lỗi Vietlish kinh điển!" },
-      "props": ["red_cross"],
-      "learner": { "pose": "shocked", "emotion": "shocked", "clown_nose": true },
-      "examiner": { "pose": "examiner_confused", "emotion": "confused" },
+      "sfx": [
+        {
+          "name": "boing",
+          "offset": 0.02,
+          "volume": 0.75
+        }
+      ],
+      "banner": {
+        "tone": "bad",
+        "text": "Lỗi Vietlish kinh điển!"
+      },
+      "props": [
+        "red_cross",
+        "burst"
+      ],
+      "learner": {
+        "pose": "shocked",
+        "emotion": "shocked",
+        "clown_nose": true
+      },
+      "examiner": {
+        "pose": "examiner_confused",
+        "emotion": "confused"
+      },
       "card": {
         "type": "quote_bad",
         "kicker": "Nhầm nghĩa từ vựng",
         "quote": "funny = buồn cười, gây cười",
-        "highlights": ["funny"],
+        "highlights": [
+          "funny"
+        ],
         "note": "Muốn nói đi chơi vui vẻ thì tuyệt đối đừng dùng funny!"
       },
       "voice_lines": [
         {
           "lang": "vi",
           "speaker": "narrator",
-          "text": "Trong tiếng Anh, funny nghĩa là buồn cười, không phải vui vẻ."
+          "text": "Trong tiếng Anh, {funny} nghĩa là buồn cười, không phải vui vẻ."
         },
         {
           "lang": "vi",
           "speaker": "narrator",
-          "text": "Lỗi Vietlish này dễ khiến giám khảo bối rối lắm!"
+          "text": "Lỗi {Vietlish} này dễ khiến giám khảo bối rối lắm!"
         }
+      ],
+      "fx": [
+        "focus_lines"
       ]
     },
     {
@@ -111,29 +177,54 @@
       "camera": "upgrade_hero",
       "lead_pad": 0.14,
       "tail_pad": 0.22,
-      "sfx": [{ "name": "ding", "offset": 0.02, "volume": 0.72 }],
-      "banner": { "tone": "good", "text": "Sửa nhanh lên IM" },
-      "props": ["lightbulb"],
-      "learner": { "pose": "eureka", "emotion": "eureka", "clown_nose": false },
-      "examiner": { "pose": "examiner_listen", "emotion": "happy" },
+      "sfx": [
+        {
+          "name": "ding",
+          "offset": 0.02,
+          "volume": 0.72
+        }
+      ],
+      "banner": {
+        "tone": "good",
+        "text": "Sửa nhanh lên IM"
+      },
+      "props": [
+        "lightbulb",
+        "burst"
+      ],
+      "learner": {
+        "pose": "eureka",
+        "emotion": "eureka",
+        "clown_nose": false
+      },
+      "examiner": {
+        "pose": "examiner_listen",
+        "emotion": "happy"
+      },
       "card": {
         "type": "quote_good",
         "kicker": "Mức IM · Chuẩn xác hơn",
         "quote": "It was really fun hanging out there.",
-        "highlights": ["really fun", "hanging out"],
+        "highlights": [
+          "really fun",
+          "hanging out"
+        ],
         "note": "fun = vui vẻ, thích thú · hang out = tụ tập đi chơi"
       },
       "voice_lines": [
         {
           "lang": "vi",
           "speaker": "narrator",
-          "text": "Đổi nhẹ sang mức IM, chỉ cần dùng fun:"
+          "text": "Muốn lên {IM}, chỉ cần đổi sang {fun}:"
         },
         {
           "lang": "en",
           "speaker": "learner",
           "text": "It was really fun hanging out there."
         }
+      ],
+      "fx": [
+        "flash"
       ]
     },
     {
@@ -143,23 +234,46 @@
       "camera": "celebrate_wide",
       "lead_pad": 0.14,
       "tail_pad": 0.26,
-      "sfx": [{ "name": "levelup", "offset": 0.02, "volume": 0.72 }],
-      "banner": { "tone": "good", "text": "Bứt tốc lên IH và AL!" },
-      "props": ["confetti"],
-      "learner": { "pose": "celebrate", "emotion": "proud", "clown_nose": false },
-      "examiner": { "pose": "examiner_impressed", "emotion": "happy" },
+      "sfx": [
+        {
+          "name": "levelup",
+          "offset": 0.02,
+          "volume": 0.72
+        }
+      ],
+      "banner": {
+        "tone": "good",
+        "text": "Bứt tốc lên IH và AL!"
+      },
+      "props": [
+        "confetti",
+        "stars"
+      ],
+      "learner": {
+        "pose": "celebrate",
+        "emotion": "proud",
+        "clown_nose": false
+      },
+      "examiner": {
+        "pose": "examiner_impressed",
+        "emotion": "happy"
+      },
       "card": {
         "type": "quote_good",
         "kicker": "Mức IH – AL · Tự nhiên, giàu cảm xúc",
         "quote": "We had such a blast catching up over iced coffee. The vibe was super cozy!",
-        "highlights": ["had such a blast", "catching up", "super cozy"],
+        "highlights": [
+          "had such a blast",
+          "catching up",
+          "super cozy"
+        ],
         "note": "have a blast = vui hết nấc · catch up = hàn huyên"
       },
       "voice_lines": [
         {
           "lang": "vi",
           "speaker": "narrator",
-          "text": "Còn muốn bứt lên IH và AL, thêm cụm tự nhiên và chi tiết ngay:"
+          "text": "Muốn bứt lên {IH} và {AL}, thêm cụm tự nhiên và chi tiết:"
         },
         {
           "lang": "en",
@@ -176,39 +290,48 @@
       "lead_pad": 0.12,
       "tail_pad": 0.2,
       "line_gap": 0.08,
-      "sfx": ["pop"],
-      "learner": { "pose": "confident_talk", "emotion": "happy" },
-      "examiner": { "pose": "examiner_impressed", "emotion": "happy" },
+      "sfx": [
+        "pop"
+      ],
+      "learner": {
+        "pose": "confident_talk",
+        "emotion": "happy"
+      },
+      "examiner": {
+        "pose": "examiner_impressed",
+        "emotion": "happy"
+      },
       "card": {
         "type": "compare",
         "kicker": "Chụp màn hình nhớ nhanh",
         "rows": [
-          { "tone": "bad", "text": "funny = buồn cười, gây cười", "highlights": ["funny"] },
-          { "tone": "good", "text": "fun / have a blast = vui vẻ, hào hứng", "highlights": ["fun", "have a blast"] }
+          {
+            "tone": "bad",
+            "text": "funny = buồn cười, gây cười",
+            "highlights": [
+              "funny"
+            ]
+          },
+          {
+            "tone": "good",
+            "text": "fun / have a blast = vui vẻ, hào hứng",
+            "highlights": [
+              "fun",
+              "have a blast"
+            ]
+          }
         ]
       },
       "voice_lines": [
         {
           "lang": "vi",
           "speaker": "narrator",
-          "text": "Nhớ nhanh nhé: buồn cười là"
-        },
-        {
-          "lang": "en",
-          "speaker": "learner",
-          "text": "funny!",
-          "subtitle": "funny! (buồn cười)"
+          "text": "Nhớ nhanh nhé: buồn cười là {funny}."
         },
         {
           "lang": "vi",
           "speaker": "narrator",
-          "text": "Còn vui vẻ thì dùng:"
-        },
-        {
-          "lang": "en",
-          "speaker": "learner",
-          "text": "fun, or have a blast!",
-          "subtitle": "fun, or have a blast! (vui vẻ)"
+          "text": "Còn vui vẻ thì dùng {fun}, hoặc {have a blast}!"
         }
       ]
     },
@@ -219,10 +342,24 @@
       "camera": "outro_clean",
       "lead_pad": 0.12,
       "tail_pad": 0.5,
-      "sfx": [{ "name": "ding", "offset": 0.05, "volume": 0.65 }],
-      "props": ["confetti"],
-      "learner": { "pose": "celebrate", "emotion": "happy" },
-      "examiner": { "pose": "examiner_impressed", "emotion": "happy" },
+      "sfx": [
+        {
+          "name": "ding",
+          "offset": 0.05,
+          "volume": 0.65
+        }
+      ],
+      "props": [
+        "confetti"
+      ],
+      "learner": {
+        "pose": "celebrate",
+        "emotion": "happy"
+      },
+      "examiner": {
+        "pose": "examiner_impressed",
+        "emotion": "happy"
+      },
       "card": {
         "type": "cta",
         "brand": "OPIc Practice",
@@ -233,8 +370,7 @@
         {
           "lang": "vi",
           "speaker": "narrator",
-          "text": "Lưu lại mẹo này và luyện nói mỗi ngày trên OPIc Practice nhé!",
-          "tts_text": "Lưu lại mẹo này và luyện nói mỗi ngày trên ô pích practice nhé!"
+          "text": "Lưu lại mẹo này và luyện nói mỗi ngày trên {OPIc Practice} nhé!"
         }
       ]
     }

@@ -27,7 +27,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 
 from critique_sheet import build_contact_sheet
 from sfx_synth import ensure_bgm_bed, ensure_sfx_pack
-from tts_engine import probe_duration, synthesize_line
+from tts_engine import display_text, probe_duration, synthesize_mixed_line
 
 
 def _find_free_port() -> int:
@@ -103,7 +103,7 @@ def build_audio_and_timeline(
         # Synthesize each spoken line in the beat
         for ln in beat.get("voice_lines", []):
             spoken_text = ln.get("tts_text") or ln["text"]
-            wav_path, dur, cached = synthesize_line(
+            wav_path, dur, cached, segments = synthesize_mixed_line(
                 text=spoken_text,
                 lang=ln.get("lang", "vi"),
                 speaker=ln.get("speaker", "narrator"),
@@ -111,8 +111,15 @@ def build_audio_and_timeline(
                 tempo=ln.get("tempo"),
                 en_provider=en_provider,
             )
+            ln["text"] = display_text(ln["text"])
+            if ln.get("subtitle"):
+                ln["subtitle"] = display_text(ln["subtitle"])
+            ln["segments"] = [{"lang": l, "text": t} for l, t in segments]
             tag = "cache" if cached else "synth"
+            mix = " + ".join(f"{l}:{t}" for l, t in segments) if len(segments) > 1 else ""
             print(f"      [TTS {tag}] ({ln.get('lang','vi')}/{ln.get('speaker','narrator')}, {dur:.2f}s) {ln['text'][:52]}")
+            if mix:
+                print(f"                  {mix}")
             ln["start"] = round(line_cursor, 4)
             ln["end"] = round(line_cursor + dur, 4)
             audio_events.append({"path": wav_path, "start": line_cursor, "volume": 1.0})

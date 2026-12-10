@@ -19,18 +19,17 @@ TikTok / YouTube Shorts / Instagram Reels phủ các nút tương tác ở mép 
 
 ---
 
-## 2. Hệ màu (High-Contrast Studio Palette)
+## 2. Phong cách hình (Cartoon cel-shading, tham chiếu Rick Clips)
 
-- **Chế độ Sân khấu chính (Warm Daylight / Studio Navy-Slate):**
-  - Cảnh mở đầu / phòng thi: nền studio xanh đêm ấm `#0f172a → #1e293b`, sàn lưới mềm `#334155`, ánh sáng key ấm `#fff7ed`, rim light xanh ngọc `#38bdf8`.
-  - Cảnh lỗi Vietlish (Buzzer / Comedy Shock): nền chuyển nhẹ sang ánh đỏ kịch tính `#2b0f18`, đèn cảnh báo `#f43f5e`, camera rung nhẹ (`shake`).
-  - Cảnh nâng cấp `IH / AL` (Eureka / Level Up): nền bừng sáng xanh ngọc – indigo `#0c2438 → #0f3b4c`, ánh sáng vàng ấm `#fbbf24`, hạt sáng bay lên và pháo giấy 3D nhẹ.
-- **Nhân vật 3D Stickman (dễ nhận diện ngay ở kích thước điện thoại):**
-  - **Học viên (Minh):** đầu và thân trắng ngà `#f8fafc` bóng mượt (`roughness: 0.35`), viền bóng đổ mềm, đeo tai nghe hoặc áo hoodie/cà vạt nhỏ màu xanh dương `#38bdf8` để tạo nét riêng thương hiệu.
-  - **Giám khảo (Claire/Brian):** thân trắng ngà kèm cà vạt/kính màu tím indigo `#818cf8` và kẹp bảng chấm điểm 3D trên tay.
-  - **Biểu cảm tối giản nhưng phóng đại (Rick Clips style):** 2 mắt đen bóng tròn to, lông mày nghiêng rõ nét (`happy`, `confident`, `shocked`, `confused`, `sweat`, `eureka`, `proud`), miệng hoạt họa mở theo nhịp nói.
-
----
+- **Vật liệu:** `MeshToonMaterial` 3 bậc sáng + viền mực đen dày (`engine/toon.js`, inverted hull giữ độ dày gần như cố định trên màn hình). Không dùng chất liệu bóng/kim loại.
+- **Bối cảnh mặc định:** quán cà phê ấm (giấy dán tường vàng mù tạt, ốp gỗ, cửa sổ trời xanh có mây và phố, bảng menu phấn, kệ cốc, đèn thả, cây xanh, bàn tròn có 2 ly cà phê đá).
+- **Đổi tông theo cảm xúc của beat** (đèn, không đổi nền): `error` = đèn đỏ nhấp nháy + viền đỏ; `upgrade` = ánh vàng; `celebrate` = sáng rực.
+- **Nhân vật:**
+  - **Học viên (Minh):** đầu tròn màu da, tóc đen có mái và một sợi tóc vểnh, hoodie xanh `#3b82f6`, quần tối, giày trắng, tay tròn đen.
+  - **Giám khảo:** hói, tóc bạc hai bên, kính tròn, ria mép, vest xám, cà vạt tím `#7c3aed`, kẹp bảng điểm.
+  - Mắt chấm đen có mí trên (vẻ mặt "tỉnh bơ"), lông mày dày, miệng nhép theo lời. Cảm xúc: `happy`, `confident`, `proud`, `eureka`, `shocked` (có vạch sốc trên đầu), `confused`, `awkward` (miệng lượn sóng + giọt mồ hôi), `sad`.
+- **Hiệu ứng truyện tranh:** `props`: `burst` / `burst_examiner` (tia bung nền xoay theo màu mood), `question_marks`, `red_cross`, `lightbulb`, `stars`, `confetti`; `fx`: `flash` (chớp trắng khi cắt vào punchline), `focus_lines` (tia tập trung giật 12 hình/giây).
+- **Chữ trên hình:** thẻ giấy kem viền mực + bóng đổ cứng; phụ đề trắng viền đen kiểu Shorts, hiện từng cụm ngắn, từ đang đọc vàng, từ tiếng Anh trong câu Việt màu xanh.
 
 ## 3. Nhịp dựng (30–40 giây chuẩn giữ chân)
 

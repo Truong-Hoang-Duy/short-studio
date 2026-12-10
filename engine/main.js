@@ -37,12 +37,11 @@ const renderer = new THREE.WebGLRenderer({
 });
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
+// Flat cartoon colours: no filmic tone mapping (it washes out the cel bands)
+renderer.toneMapping = THREE.NoToneMapping;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0f172a);
-scene.fog = new THREE.FogExp2(0x0f172a, 0.055);
+scene.background = new THREE.Color(0xf2c56b);
 
 const camera = new THREE.PerspectiveCamera(42, 9 / 16, 0.1, 60);
 
@@ -57,48 +56,61 @@ function syncRendererSize() {
   syncHudScale();
 }
 
-// Three-point studio lighting + mood rim light
-const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x1e293b, 0.95);
+// Warm café lighting: soft sky/ground fill + one sun key light through the window
+const hemiLight = new THREE.HemisphereLight(0xfff4e0, 0x9a7458, 1.55);
 scene.add(hemiLight);
 
-const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.9);
-keyLight.position.set(2.4, 5.2, 4.2);
+const keyLight = new THREE.DirectionalLight(0xfff1dc, 2.1);
+keyLight.position.set(2.2, 5.0, 4.4);
 keyLight.castShadow = true;
-keyLight.shadow.mapSize.set(1024, 1024);
+keyLight.shadow.mapSize.set(2048, 2048);
 keyLight.shadow.camera.near = 0.5;
 keyLight.shadow.camera.far = 16;
-keyLight.shadow.camera.left = -4;
-keyLight.shadow.camera.right = 4;
-keyLight.shadow.camera.top = 4;
+keyLight.shadow.camera.left = -4.5;
+keyLight.shadow.camera.right = 4.5;
+keyLight.shadow.camera.top = 4.5;
 keyLight.shadow.camera.bottom = -2;
-keyLight.shadow.bias = -0.0008;
+keyLight.shadow.bias = -0.0006;
+keyLight.shadow.normalBias = 0.02;
 scene.add(keyLight);
 
-const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.55);
-rimLight.position.set(-2.6, 3.6, -3.5);
-scene.add(rimLight);
-
-const fillLight = new THREE.PointLight(0x818cf8, 1.1, 10);
-fillLight.position.set(0, 2.2, 2.8);
+const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.55);
+fillLight.position.set(-3, 2.5, 3);
 scene.add(fillLight);
 
-// Environment + 2 Stickman characters
+// Mood accent light (red alarm / golden level-up) washing over the set
+const moodLight = new THREE.PointLight(0xffffff, 0, 9, 1.2);
+moodLight.position.set(0, 2.6, 1.6);
+scene.add(moodLight);
+
+// Fonts must be ready before painted signs (menu board) are drawn
+try {
+  await Promise.race([
+    Promise.all([
+      document.fonts.load('900 46px "Be Vietnam Pro"'),
+      document.fonts.load('700 27px "Be Vietnam Pro"'),
+    ]),
+    new Promise((r) => setTimeout(r, 4000)),
+  ]);
+} catch (_) {}
+
+// Environment + 2 cartoon characters
 const env = createStudioEnvironment(scene);
-const learner = createStickman({ role: 'learner', accentColor: 0x38bdf8 });
-learner.root.position.set(-0.78, 0, -0.08);
+const learner = createStickman({ role: 'learner' });
+learner.root.position.set(-0.72, 0, -0.08);
 scene.add(learner.root);
 
-const examiner = createStickman({ role: 'examiner', accentColor: 0x818cf8 });
-examiner.root.position.set(0.84, 0, -0.14);
+const examiner = createStickman({ role: 'examiner' });
+examiner.root.position.set(0.78, 0, -0.14);
 scene.add(examiner.root);
 
 const hud = createHudController();
 
 const MOOD_PALETTES = {
-  neutral: { bg: 0x0f172a, rim: 0x38bdf8, fill: 0x818cf8 },
-  error: { bg: 0x260d18, rim: 0xf43f5e, fill: 0xfb7185 },
-  upgrade: { bg: 0x0a2534, rim: 0x34d399, fill: 0xfbbf24 },
-  celebrate: { bg: 0x10223b, rim: 0xfde047, fill: 0x34d399 },
+  neutral: { key: 0xfff1dc, hemi: 0xfff4e0, accent: 0xffffff, accentPower: 0 },
+  error: { key: 0xffc9c2, hemi: 0xf6b3b3, accent: 0xff3b3b, accentPower: 5.5 },
+  upgrade: { key: 0xfff3c4, hemi: 0xfff6dc, accent: 0xffc53d, accentPower: 3.5 },
+  celebrate: { key: 0xfff8e1, hemi: 0xfffaf0, accent: 0xffd166, accentPower: 3.0 },
 };
 
 let episodeData = null;
@@ -161,15 +173,16 @@ function renderAt(timeSec) {
     if (t >= last.start) activeLine = last;
   }
 
-  // Smooth mood background & rim light shift
+  // Smooth mood lighting shift (red alarm on mistakes, golden glow on upgrades)
   const palCurr = MOOD_PALETTES[beat.mood || 'neutral'] || MOOD_PALETTES.neutral;
   const palPrev = MOOD_PALETTES[prevBeat.mood || 'neutral'] || MOOD_PALETTES.neutral;
-  const mBlend = Math.min(1, beatLocalTime / 0.38);
-  const bgColor = new THREE.Color(palPrev.bg).lerp(new THREE.Color(palCurr.bg), mBlend);
-  scene.background.copy(bgColor);
-  scene.fog.color.copy(bgColor);
-  rimLight.color.copy(new THREE.Color(palPrev.rim).lerp(new THREE.Color(palCurr.rim), mBlend));
-  fillLight.color.copy(new THREE.Color(palPrev.fill).lerp(new THREE.Color(palCurr.fill), mBlend));
+  const mBlend = Math.min(1, beatLocalTime / 0.3);
+  keyLight.color.copy(new THREE.Color(palPrev.key).lerp(new THREE.Color(palCurr.key), mBlend));
+  hemiLight.color.copy(new THREE.Color(palPrev.hemi).lerp(new THREE.Color(palCurr.hemi), mBlend));
+  moodLight.color.copy(new THREE.Color(palPrev.accent).lerp(new THREE.Color(palCurr.accent), mBlend));
+  const alarmPulse = beat.mood === 'error' ? 0.75 + 0.25 * Math.sin(t * 9) : 1;
+  moodLight.intensity =
+    (palPrev.accentPower + (palCurr.accentPower - palPrev.accentPower) * mBlend) * alarmPulse;
 
   // Determine who is actively speaking right now for lip-sync
   const activeSpeaker = activeLine && t >= activeLine.start && t <= activeLine.end ? activeLine.speaker : null;
@@ -192,6 +205,7 @@ function renderAt(timeSec) {
     speaking: activeSpeaker === 'learner',
     clownNoseTime,
     facingY: 0.34,
+    poseAge: beatLocalTime,
   });
 
   examiner.update({
@@ -203,6 +217,7 @@ function renderAt(timeSec) {
     speaking: activeSpeaker === 'examiner',
     clownNoseTime: -1,
     facingY: -0.38,
+    poseAge: beatLocalTime,
   });
 
   env.update({

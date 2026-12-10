@@ -11,6 +11,7 @@ import asyncio
 import hashlib
 import os
 import platform
+import re
 import shutil
 import subprocess
 import time
@@ -38,6 +39,82 @@ EDGE_VOICE_MAP: Dict[str, Dict[str, List[str]]] = {
         "female": ["ko-KR-SunHiNeural", "ko-KR-InJoonNeural"],
     },
 }
+
+# Spellings that make the English Neural voice say exam terms the way learners hear them
+# on test day (verified by transcribing edge-tts output with Whisper): bare "IL" reads
+# as "I'll", "AL" as "Hail", "OPIc Practice" as "Hope it practice".
+EN_PRONUNCIATION: List[tuple[str, str]] = [
+    (r"\bOPIc\b", "OPIC"),  # read as one word "oh-pick", not spelled letters
+    (r"\bIM([123])\b", r"I-M \1"),
+    (r"\b(N|I|A)(L|M|H)\b", r"\1-\2"),
+]
+
+# Terms that must always leave the Vietnamese voice and be spoken by the English voice,
+# even when the script forgets to wrap them in {braces}. Longest first.
+AUTO_EN_TERMS: List[str] = [
+    r"OPIc Practice",
+    r"OPIc",
+    r"Vietlish",
+    r"(?:NL|NM|NH|IL|IM[123]?|IH|AL)",
+]
+
+_BRACE_RE = re.compile(r"\{([^{}|]+)(?:\|([^{}]+))?\}")
+
+
+def display_text(text: str) -> str:
+    """Script text with {english|spoken} markers removed, for subtitles and the HUD."""
+    return _BRACE_RE.sub(lambda m: m.group(1), text or "")
+
+
+def apply_en_pronunciation(text: str) -> str:
+    out = text
+    for pattern, repl in EN_PRONUNCIATION:
+        out = re.sub(pattern, repl, out)
+    return out
+
+
+def split_mixed_segments(text: str, base_lang: str) -> List[tuple[str, str]]:
+    """Split a line into (lang, spoken_text) segments.
+
+    `{word}` or `{display|spoken}` marks an English segment inside a Vietnamese line.
+    Known exam terms (OPIc, IL/IM/IH/AL, Vietlish) are marked automatically.
+    English lines are returned whole, with the pronunciation fixes applied.
+    """
+    if base_lang != "vi":
+        spoken = _BRACE_RE.sub(lambda m: m.group(2) or m.group(1), text)
+        return [(base_lang, apply_en_pronunciation(spoken) if base_lang == "en" else spoken)]
+
+    auto_re = re.compile(r"(?<![\w{|])(" + "|".join(AUTO_EN_TERMS) + r")(?![\w}|])")
+    marked = auto_re.sub(lambda m: "{" + m.group(1) + "}", text)
+
+    segments: List[tuple[str, str]] = []
+    pos = 0
+    for m in _BRACE_RE.finditer(marked):
+        before = marked[pos : m.start()]
+        if before.strip():
+            segments.append(("vi", before.strip()))
+        en_spoken = (m.group(2) or m.group(1)).strip()
+        # Keep trailing punctuation that hugs the English word with that segment
+        tail = re.match(r"^[,.:;!?]+", marked[m.end() :])
+        if tail:
+            en_spoken += tail.group(0)
+            pos = m.end() + len(tail.group(0))
+        else:
+            pos = m.end()
+        segments.append(("en", apply_en_pronunciation(en_spoken)))
+    rest = marked[pos:]
+    if rest.strip():
+        segments.append(("vi", rest.strip()))
+
+    # Merge neighbours of the same language
+    merged: List[tuple[str, str]] = []
+    for lang, seg in segments:
+        if merged and merged[-1][0] == lang:
+            merged[-1] = (lang, f"{merged[-1][1]} {seg}")
+        else:
+            merged.append((lang, seg))
+    return merged or [("vi", text)]
+
 
 KOKORO_VOICE_MAP: Dict[str, str] = {
     "learner": "am_fenrir",
@@ -194,3 +271,86 @@ def synthesize_line(
         pass
 
     return wav_path, probe_duration(wav_path), False
+
+
+def _segment_gap(prev_text: str) -> float:
+    """Pause inserted between two language segments, longer after punctuation."""
+    if re.search(r"[.!?]$", prev_text):
+        return 0.22
+    if re.search(r"[,:;]$", prev_text):
+        return 0.14
+    return 0.045
+
+
+def synthesize_mixed_line(
+    *,
+    text: str,
+    lang: str,
+    speaker: str,
+    cache_dir: Path,
+    tempo: Optional[float] = None,
+    en_provider: str = "edge",
+    kokoro_url: Optional[str] = None,
+) -> tuple[Path, float, bool, List[tuple[str, str]]]:
+    """Like `synthesize_line`, but a Vietnamese line can carry English segments.
+
+    Each segment is spoken by the voice of its own language (Vietnamese narrator voice,
+    then the US English voice for `{OPIc Practice}`, `{IM}`, `{funny}`...) and the
+    pieces are joined with short natural pauses. Returns (wav, duration, cached, segments).
+    """
+    segments = split_mixed_segments(text, (lang or "vi").lower())
+    if len(segments) == 1:
+        seg_lang, seg_text = segments[0]
+        wav, dur, cached = synthesize_line(
+            text=seg_text,
+            lang=seg_lang,
+            speaker=speaker,
+            cache_dir=cache_dir,
+            tempo=tempo,
+            en_provider=en_provider,
+            kokoro_url=kokoro_url,
+        )
+        return wav, dur, cached, segments
+
+    sig = hashlib.md5(
+        ("mix-v1|" + speaker + "|" + f"{tempo}" + "|" + "||".join(f"{l}:{t}" for l, t in segments)).encode("utf-8")
+    ).hexdigest()[:16]
+    out_wav = cache_dir / f"mix_{speaker}_{sig}.wav"
+    if out_wav.exists() and out_wav.stat().st_size > 1000:
+        return out_wav, probe_duration(out_wav), True, segments
+
+    parts: List[Path] = []
+    gaps: List[float] = []
+    for idx, (seg_lang, seg_text) in enumerate(segments):
+        wav, _, _ = synthesize_line(
+            text=seg_text,
+            lang=seg_lang,
+            # English words inside narration are read by the matching English narrator voice
+            speaker=speaker if seg_lang == lang else "narrator",
+            cache_dir=cache_dir,
+            tempo=tempo if seg_lang == lang else None,
+            en_provider=en_provider,
+            kokoro_url=kokoro_url,
+        )
+        parts.append(wav)
+        if idx < len(segments) - 1:
+            gaps.append(_segment_gap(seg_text))
+
+    cmd: List[str] = ["ffmpeg", "-y", "-v", "error"]
+    for p in parts:
+        cmd.extend(["-i", str(p)])
+    filters: List[str] = []
+    labels: List[str] = []
+    for idx in range(len(parts)):
+        lbl = f"[p{idx}]"
+        if idx < len(gaps):
+            # Segment WAVs already end with 0.05s pad; add the rest of the pause
+            pad = max(0.0, gaps[idx] - 0.05)
+            filters.append(f"[{idx}:a]apad=pad_dur={pad:.3f}{lbl}")
+        else:
+            filters.append(f"[{idx}:a]anull{lbl}")
+        labels.append(lbl)
+    filters.append(f"{''.join(labels)}concat=n={len(parts)}:v=0:a=1[out]")
+    cmd.extend(["-filter_complex", ";".join(filters), "-map", "[out]", "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(out_wav)])
+    subprocess.run(cmd, check=True)
+    return out_wav, probe_duration(out_wav), False, segments

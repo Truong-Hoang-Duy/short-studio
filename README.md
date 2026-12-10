@@ -85,6 +85,19 @@ KOKORO_URL=http://127.0.0.1:8002 ../.venv/bin/python scripts/render_short.py epi
 
 ---
 
+### Câu tiếng Việt có chèn từ tiếng Anh
+
+Trong `voice_lines[].text` của câu tiếng Việt, bọc từ tiếng Anh bằng `{...}` để giọng Mỹ đọc đoạn đó, phần còn lại vẫn là giọng Việt (ghép tự động, có ngắt nghỉ):
+
+```json
+{ "lang": "vi", "speaker": "narrator", "text": "Muốn lên {IM}, chỉ cần đổi sang {fun}:" }
+```
+
+- `{chữ hiển thị|cách đọc}` khi cần đọc khác chữ hiển thị.
+- `OPIc`, `OPIc Practice`, `IL/IM/IH/AL`, `Vietlish` luôn được tách sang giọng Anh kể cả khi quên `{}`.
+- Từ điển phát âm `EN_PRONUNCIATION` trong `scripts/tts_engine.py`: `OPIc` → `OPIC` (đọc "Ô-pick"), `IL` → `I-L`, `AL` → `A-L`... (nếu để nguyên, giọng Mỹ đọc `IL` thành "I'll", `AL` thành "Hail").
+- Không dùng `tts_text` kiểu phiên âm Việt ("ô pích") nữa.
+
 ## 5. Đẩy repo `shorts-studio` lên GitHub riêng
 
 Repo này đã có `.git` độc lập và được chặn trong `.gitignore` của repo cha. Luôn `cd shorts-studio` trước khi thao tác Git:

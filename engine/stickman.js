@@ -1,507 +1,519 @@
 import * as THREE from 'three';
+import { INK, addOutline, clamp01, flatMat, inked, toonMat } from './toon.js';
 
-const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 
+// Shoulder rotations are [x, y, z] with arms hanging along -Y at rest.
 const POSE_LIBRARY = {
   idle: {
-    bodyY: 0,
-    torsoLean: 0,
-    torsoTwist: 0,
-    headNod: 0,
-    headTilt: 0,
-    headYaw: 0,
-    lShoulder: [0.18, 0, 0.25],
-    lElbow: -0.35,
-    rShoulder: [0.18, 0, -0.25],
-    rElbow: -0.35,
+    bodyY: 0, torsoLean: 0, torsoTwist: 0, headNod: 0, headTilt: 0, headYaw: 0,
+    lShoulder: [0.1, 0, -0.16], lElbow: -0.3,
+    rShoulder: [0.1, 0, 0.16], rElbow: -0.3,
   },
   confident_talk: {
-    bodyY: 0.03,
-    torsoLean: -0.06,
-    torsoTwist: 0.14,
-    headNod: -0.05,
-    headTilt: 0.08,
-    headYaw: 0.12,
-    lShoulder: [-0.55, 0.2, 0.52],
-    lElbow: -0.85,
-    rShoulder: [-0.82, -0.25, -0.45],
-    rElbow: -0.95,
+    bodyY: 0.02, torsoLean: -0.05, torsoTwist: 0.14, headNod: -0.05, headTilt: 0.08, headYaw: 0.12,
+    lShoulder: [-0.2, 0.1, -0.5], lElbow: -1.5,
+    rShoulder: [-0.9, -0.25, 0.42], rElbow: -1.0,
   },
   point_up: {
-    bodyY: 0.04,
-    torsoLean: -0.04,
-    torsoTwist: 0.08,
-    headNod: -0.05,
-    headTilt: -0.06,
-    headYaw: 0.06,
-    lShoulder: [0.15, 0, -0.32],
-    lElbow: -0.35,
-    rShoulder: [-0.32, 0, 2.48],
-    rElbow: -0.18,
+    bodyY: 0.03, torsoLean: -0.04, torsoTwist: 0.08, headNod: -0.06, headTilt: -0.06, headYaw: 0.06,
+    lShoulder: [0.1, 0, -0.2], lElbow: -0.3,
+    rShoulder: [-0.25, 0, 2.55], rElbow: -0.15,
   },
   shocked: {
-    bodyY: 0.08,
-    torsoLean: -0.14,
-    torsoTwist: -0.06,
-    headNod: -0.12,
-    headTilt: -0.12,
-    headYaw: 0.02,
-    lShoulder: [-0.45, 0, -1.95],
-    lElbow: -0.65,
-    rShoulder: [-0.45, 0, 1.95],
-    rElbow: -0.65,
+    bodyY: 0.06, torsoLean: -0.16, torsoTwist: -0.05, headNod: -0.12, headTilt: -0.1, headYaw: 0.02,
+    lShoulder: [-0.4, 0, -2.2], lElbow: -0.9,
+    rShoulder: [-0.4, 0, 2.2], rElbow: -0.9,
   },
   awkward_sweat: {
-    bodyY: -0.04,
-    torsoLean: 0.08,
-    torsoTwist: -0.1,
-    headNod: 0.08,
-    headTilt: 0.14,
-    headYaw: -0.12,
-    lShoulder: [0.22, 0, -0.28],
-    lElbow: -0.35,
-    rShoulder: [-0.35, 0, 2.15],
-    rElbow: -1.15,
+    bodyY: -0.04, torsoLean: 0.08, torsoTwist: -0.1, headNod: 0.08, headTilt: 0.16, headYaw: -0.12,
+    lShoulder: [0.15, 0, -0.18], lElbow: -0.3,
+    rShoulder: [-0.4, 0, 2.3], rElbow: -1.55,
   },
   facepalm: {
-    bodyY: -0.05,
-    torsoLean: 0.15,
-    torsoTwist: 0.04,
-    headNod: 0.24,
-    headTilt: -0.1,
-    headYaw: 0,
-    lShoulder: [0.18, 0, -0.25],
-    lElbow: -0.3,
-    rShoulder: [-1.82, 0.55, -0.12],
-    rElbow: -1.45,
+    bodyY: -0.05, torsoLean: 0.15, torsoTwist: 0.04, headNod: 0.24, headTilt: -0.1, headYaw: 0,
+    lShoulder: [0.1, 0, -0.16], lElbow: -0.3,
+    rShoulder: [-1.8, 0.55, 0.12], rElbow: -1.5,
   },
   eureka: {
-    bodyY: 0.06,
-    torsoLean: -0.06,
-    torsoTwist: 0.08,
-    headNod: -0.08,
-    headTilt: 0.08,
-    headYaw: 0.06,
-    lShoulder: [-0.35, 0, -0.52],
-    lElbow: -0.55,
-    rShoulder: [-0.26, 0, 2.58],
-    rElbow: -0.14,
+    bodyY: 0.06, torsoLean: -0.06, torsoTwist: 0.08, headNod: -0.1, headTilt: 0.08, headYaw: 0.06,
+    lShoulder: [-0.3, 0, -0.45], lElbow: -1.2,
+    rShoulder: [-0.2, 0, 2.7], rElbow: -0.1,
   },
   celebrate: {
-    bodyY: 0.1,
-    torsoLean: -0.06,
-    torsoTwist: 0,
-    headNod: -0.08,
-    headTilt: 0.05,
-    headYaw: 0,
-    lShoulder: [-0.24, 0, -2.56],
-    lElbow: -0.14,
-    rShoulder: [-0.24, 0, 2.56],
-    rElbow: -0.14,
+    bodyY: 0.08, torsoLean: -0.06, torsoTwist: 0, headNod: -0.1, headTilt: 0.05, headYaw: 0,
+    lShoulder: [-0.2, 0, -2.6], lElbow: -0.2,
+    rShoulder: [-0.2, 0, 2.6], rElbow: -0.2,
   },
   examiner_listen: {
-    bodyY: 0,
-    torsoLean: 0.06,
-    torsoTwist: -0.1,
-    headNod: 0.04,
-    headTilt: -0.08,
-    headYaw: -0.15,
-    lShoulder: [-0.52, 0.2, 0.24],
-    lElbow: -0.95,
-    rShoulder: [-0.28, -0.1, -0.26],
-    rElbow: -0.65,
+    bodyY: 0, torsoLean: 0.05, torsoTwist: -0.1, headNod: 0.04, headTilt: -0.08, headYaw: -0.15,
+    lShoulder: [-0.55, 0.2, -0.2], lElbow: -1.25,
+    rShoulder: [-0.15, 0, 0.18], rElbow: -0.45,
   },
   examiner_confused: {
-    bodyY: 0.02,
-    torsoLean: 0.12,
-    torsoTwist: -0.14,
-    headNod: 0.02,
-    headTilt: 0.26,
-    headYaw: -0.18,
-    lShoulder: [-0.65, 0.2, 0.35],
-    lElbow: -1.0,
-    rShoulder: [-1.15, -0.35, -0.78],
-    rElbow: -0.75,
+    bodyY: 0.02, torsoLean: 0.12, torsoTwist: -0.14, headNod: 0.02, headTilt: 0.28, headYaw: -0.18,
+    lShoulder: [-0.55, 0.2, -0.2], lElbow: -1.25,
+    rShoulder: [-1.25, -0.3, 0.55], rElbow: -1.55,
   },
   examiner_impressed: {
-    bodyY: 0.05,
-    torsoLean: -0.05,
-    torsoTwist: -0.08,
-    headNod: -0.06,
-    headTilt: -0.1,
-    headYaw: -0.12,
-    lShoulder: [-0.55, 0.15, 0.25],
-    lElbow: -0.9,
-    rShoulder: [-1.35, -0.2, -0.42],
-    rElbow: -0.85,
+    bodyY: 0.05, torsoLean: -0.05, torsoTwist: -0.08, headNod: -0.08, headTilt: -0.1, headYaw: -0.12,
+    lShoulder: [-0.55, 0.2, -0.2], lElbow: -1.25,
+    rShoulder: [-1.5, -0.2, 0.35], rElbow: -0.7,
   },
 };
 
-function makeLimbSegment(radius, length, mat) {
-  const geo = new THREE.CapsuleGeometry(radius, length, 8, 16);
+const LOOKS = {
+  learner: {
+    skin: 0xf6d3b3,
+    top: 0x3b82f6,
+    topDark: 0x2563eb,
+    pants: 0x2f2b3a,
+    shoes: 0xf8fafc,
+    hands: 0x2a211c,
+    hair: 0x2b1d16,
+  },
+  examiner: {
+    skin: 0xf2c9a5,
+    top: 0x5b6473,
+    topDark: 0x48505d,
+    pants: 0x3a3f4b,
+    shoes: 0x6b3f26,
+    hands: 0x2a211c,
+    hair: 0xb8bcc4,
+    tie: 0x7c3aed,
+  },
+};
+
+function limb(radius, length, color, outline = 0.0055) {
+  const geo = new THREE.CapsuleGeometry(radius, length, 6, 14);
   geo.translate(0, -length / 2, 0);
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  return mesh;
+  return inked(geo, color, { outline });
 }
 
-export function createStickman({ role = 'learner', accentColor = 0x38bdf8 } = {}) {
+export function createStickman({ role = 'learner' } = {}) {
+  const look = LOOKS[role] || LOOKS.learner;
   const root = new THREE.Group();
-
-  const bodyMat = new THREE.MeshStandardMaterial({
-    color: 0xf8fafc,
-    roughness: 0.28,
-    metalness: 0.06,
-  });
-  const accentMat = new THREE.MeshStandardMaterial({
-    color: accentColor,
-    roughness: 0.32,
-    metalness: 0.18,
-  });
-  const darkMat = new THREE.MeshStandardMaterial({
-    color: 0x0f172a,
-    roughness: 0.2,
-    metalness: 0.1,
-  });
-  const whiteGlossMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const body = new THREE.Group(); // squash & stretch container
+  root.add(body);
 
   const hips = new THREE.Group();
-  hips.position.y = 0.86;
-  root.add(hips);
+  hips.position.y = 0.8;
+  body.add(hips);
 
-  // Legs (seated or standing cleanly)
-  const lLeg = makeLimbSegment(0.075, 0.72, bodyMat);
-  lLeg.position.set(-0.14, 0, 0);
-  hips.add(lLeg);
+  // Legs + shoes
+  for (const side of [-1, 1]) {
+    const leg = limb(0.062, 0.62, look.pants);
+    leg.position.set(side * 0.11, 0, 0);
+    hips.add(leg);
+    const shoeGeo = new THREE.SphereGeometry(0.1, 18, 12);
+    shoeGeo.scale(1.0, 0.62, 1.5);
+    const shoe = inked(shoeGeo, look.shoes, { outline: 0.005 });
+    shoe.position.set(side * 0.11, -0.73, 0.05);
+    hips.add(shoe);
+  }
 
-  const rLeg = makeLimbSegment(0.075, 0.72, bodyMat);
-  rLeg.position.set(0.14, 0, 0);
-  hips.add(rLeg);
-
-  // Shoes (gives grounded weight and comic silhouette)
-  const shoeGeo = new THREE.SphereGeometry(0.11, 16, 12);
-  shoeGeo.scale(1.0, 0.65, 1.45);
-  const lShoe = new THREE.Mesh(shoeGeo, accentMat);
-  lShoe.position.set(-0.14, -0.78, 0.06);
-  lShoe.castShadow = true;
-  hips.add(lShoe);
-  const rShoe = new THREE.Mesh(shoeGeo, accentMat);
-  rShoe.position.set(0.14, -0.78, 0.06);
-  rShoe.castShadow = true;
-  hips.add(rShoe);
-
-  // Torso pivot
+  // Torso (bean shaped clothing)
   const torsoPivot = new THREE.Group();
   hips.add(torsoPivot);
+  const torsoGeo = new THREE.CapsuleGeometry(0.2, 0.3, 10, 20);
+  torsoGeo.scale(1.05, 1, 0.82);
+  const torso = inked(torsoGeo, look.top);
+  torso.position.y = 0.33;
+  torsoPivot.add(torso);
 
-  const torsoGeo = new THREE.CapsuleGeometry(0.16, 0.44, 10, 20);
-  const torsoMesh = new THREE.Mesh(torsoGeo, bodyMat);
-  torsoMesh.position.y = 0.34;
-  torsoMesh.castShadow = true;
-  torsoMesh.receiveShadow = true;
-  torsoPivot.add(torsoMesh);
-
-  // Signature tie / scarf / collar accent on chest
-  if (role === 'examiner') {
-    const tieGeo = new THREE.ConeGeometry(0.068, 0.34, 4);
-    tieGeo.rotateX(Math.PI);
-    const tie = new THREE.Mesh(tieGeo, accentMat);
-    tie.position.set(0, 0.42, 0.165);
-    tie.rotation.y = Math.PI / 4;
-    tie.castShadow = true;
-    torsoPivot.add(tie);
+  if (role === 'learner') {
+    // Hoodie: hood roll behind the neck, drawstrings and front pocket
+    const hood = inked(new THREE.TorusGeometry(0.15, 0.065, 10, 22), look.topDark, { outline: 0.005 });
+    hood.rotation.x = Math.PI / 2 - 0.35;
+    hood.position.set(0, 0.66, -0.06);
+    torsoPivot.add(hood);
+    for (const side of [-1, 1]) {
+      const str = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.16, 8), flatMat(0xf8fafc));
+      str.position.set(side * 0.06, 0.5, 0.17);
+      str.rotation.x = -0.25;
+      torsoPivot.add(str);
+    }
+    const pocketGeo = new THREE.CapsuleGeometry(0.06, 0.2, 6, 12).rotateZ(Math.PI / 2);
+    pocketGeo.scale(1, 1, 0.35);
+    const pocket = inked(pocketGeo, look.topDark, { outline: 0.004, shadow: false });
+    pocket.position.set(0, 0.18, 0.15);
+    torsoPivot.add(pocket);
   } else {
-    const collarGeo = new THREE.TorusGeometry(0.155, 0.042, 12, 24);
-    collarGeo.rotateX(Math.PI / 2);
-    const collar = new THREE.Mesh(collarGeo, accentMat);
-    collar.position.set(0, 0.62, 0.01);
-    collar.castShadow = true;
-    torsoPivot.add(collar);
+    // Suit: white shirt V, tie, buttons
+    const shirtGeo = new THREE.ConeGeometry(0.1, 0.26, 3);
+    shirtGeo.rotateX(Math.PI);
+    shirtGeo.scale(1, 1, 0.3);
+    const shirt = new THREE.Mesh(shirtGeo, toonMat(0xf8fafc));
+    shirt.position.set(0, 0.55, 0.155);
+    shirt.rotation.x = -0.18;
+    torsoPivot.add(shirt);
+    const tieGeo = new THREE.ConeGeometry(0.045, 0.26, 4);
+    tieGeo.rotateX(Math.PI);
+    tieGeo.scale(1, 1, 0.4);
+    const tie = inked(tieGeo, look.tie, { outline: 0.004, shadow: false });
+    tie.position.set(0, 0.5, 0.175);
+    tie.rotation.x = -0.15;
+    torsoPivot.add(tie);
+    for (const by of [0.24, 0.12]) {
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), flatMat(INK));
+      b.position.set(0.05, by, 0.17);
+      torsoPivot.add(b);
+    }
   }
 
-  // Head pivot
+  // Head
   const headPivot = new THREE.Group();
-  headPivot.position.y = 0.72;
+  headPivot.position.y = 0.64;
   torsoPivot.add(headPivot);
 
-  const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.35, 32, 32), bodyMat);
-  headMesh.position.y = 0.33;
-  headMesh.castShadow = true;
-  headMesh.receiveShadow = true;
-  headPivot.add(headMesh);
+  const HEAD_R = 0.44;
+  const HEAD_SCALE = new THREE.Vector3(1, 0.96, 0.92);
+  const HEAD_Y = 0.4;
+  const headGeo = new THREE.SphereGeometry(HEAD_R, 40, 32);
+  headGeo.scale(HEAD_SCALE.x, HEAD_SCALE.y, HEAD_SCALE.z);
+  const head = inked(headGeo, look.skin, { outline: 0.0062 });
+  head.position.y = HEAD_Y;
+  headPivot.add(head);
 
-  // Face container positioned on front of head
-  const faceGroup = new THREE.Group();
-  faceGroup.position.set(0, 0.33, 0.315);
-  headPivot.add(faceGroup);
+  // Places a face feature on the (scaled) head surface; returns [x, y, z] in headPivot space.
+  const onFace = (x, y, lift = 0) => {
+    const nx = x / (HEAD_R * HEAD_SCALE.x);
+    const ny = y / (HEAD_R * HEAD_SCALE.y);
+    const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+    const z = nz * HEAD_R * HEAD_SCALE.z + lift;
+    return [x, HEAD_Y + y, z];
+  };
+  const faceYaw = (x) => Math.asin(clamp01(Math.abs(x) / (HEAD_R * HEAD_SCALE.x))) * Math.sign(x);
 
+  const inkMat = flatMat(INK);
+  const skinMat = toonMat(look.skin);
+
+  // Eyes with upper lids (lids give the deadpan / smug cartoon look)
   const makeEye = (x) => {
     const g = new THREE.Group();
-    g.position.set(x, 0.04, 0);
-    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.056, 18, 18), darkMat);
-    pupil.scale.set(0.95, 1.15, 0.5);
+    g.position.set(...onFace(x, 0.05, -0.012));
+    g.rotation.y = faceYaw(x);
+    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.05, 18, 16), inkMat);
+    pupil.scale.set(0.82, 1.18, 0.45);
     g.add(pupil);
-    const shine = new THREE.Mesh(new THREE.SphereGeometry(0.019, 10, 10), whiteGlossMat);
-    shine.position.set(0.018, 0.022, 0.026);
+    const shine = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 8), flatMat(0xffffff));
+    shine.position.set(0.012, 0.024, 0.022);
     g.add(shine);
-    return g;
+    const lid = new THREE.Group();
+    const lidSkin = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), skinMat);
+    lidSkin.scale.set(1.15, 1.3, 0.62);
+    lid.add(lidSkin);
+    const lidLine = new THREE.Mesh(new THREE.CapsuleGeometry(0.011, 0.1, 4, 8).rotateZ(Math.PI / 2), inkMat);
+    lidLine.position.z = 0.012;
+    lid.add(lidLine);
+    lid.position.z = 0.006;
+    g.add(lid);
+    return { g, pupil, shine, lid };
   };
-  const leftEye = makeEye(-0.115);
-  const rightEye = makeEye(0.115);
-  faceGroup.add(leftEye, rightEye);
+  const eyeL = makeEye(-0.135);
+  const eyeR = makeEye(0.135);
+  headPivot.add(eyeL.g, eyeR.g);
 
-  const browGeo = new THREE.CapsuleGeometry(0.018, 0.095, 6, 12);
-  browGeo.rotateZ(Math.PI / 2);
-  const leftBrow = new THREE.Mesh(browGeo, darkMat);
-  leftBrow.position.set(-0.115, 0.145, 0.01);
-  const rightBrow = new THREE.Mesh(browGeo, darkMat);
-  rightBrow.position.set(0.115, 0.145, 0.01);
-  faceGroup.add(leftBrow, rightBrow);
+  // Thick eyebrows
+  const browGeo = new THREE.CapsuleGeometry(0.024, 0.11, 4, 10).rotateZ(Math.PI / 2);
+  const makeBrow = (x) => {
+    const b = new THREE.Mesh(browGeo, flatMat(role === 'examiner' ? 0x6b7280 : INK));
+    b.position.set(...onFace(x, 0.2, 0.004));
+    b.rotation.y = faceYaw(x);
+    headPivot.add(b);
+    return b;
+  };
+  const browL = makeBrow(-0.14);
+  const browR = makeBrow(0.14);
 
-  // Expressive mouth (curved arc / oval scaled by state)
-  const mouthGroup = new THREE.Group();
-  mouthGroup.position.set(0, -0.095, 0.012);
-  faceGroup.add(mouthGroup);
+  // Mouth variants
+  const mouthY = role === 'examiner' ? -0.17 : -0.13;
+  const mouth = new THREE.Group();
+  mouth.position.set(...onFace(0, mouthY, 0.0));
+  mouth.rotation.x = -Math.asin(clamp01(Math.abs(mouthY) / HEAD_R)) * Math.sign(mouthY) * 0.9;
+  headPivot.add(mouth);
 
-  const smileGeo = new THREE.TorusGeometry(0.075, 0.018, 10, 22, Math.PI);
-  const smileMesh = new THREE.Mesh(smileGeo, darkMat);
-  smileMesh.rotation.z = Math.PI;
-  smileMesh.position.y = 0.02;
-  mouthGroup.add(smileMesh);
+  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.015, 8, 20, Math.PI), inkMat);
+  smile.rotation.z = Math.PI;
+  smile.position.y = 0.035;
+  mouth.add(smile);
 
-  const openMouthMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(0.068, 16, 14),
-    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 })
+  const openMouth = new THREE.Group();
+  const openGeo = new THREE.SphereGeometry(0.06, 18, 14);
+  openGeo.scale(1.2, 1, 0.4);
+  const openMesh = new THREE.Mesh(openGeo, flatMat(0x4a1010));
+  addOutline(openMesh, 0.004);
+  const tongue = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 10), flatMat(0xe86a6a));
+  tongue.scale.set(1.3, 0.7, 0.4);
+  tongue.position.set(0, -0.03, 0.012);
+  openMouth.add(openMesh, tongue);
+  openMouth.visible = false;
+  mouth.add(openMouth);
+
+  const flatMouth = new THREE.Mesh(new THREE.CapsuleGeometry(0.014, 0.1, 4, 8).rotateZ(Math.PI / 2), inkMat);
+  flatMouth.visible = false;
+  mouth.add(flatMouth);
+
+  // Wavy nervous mouth
+  const wavePts = [];
+  for (let i = 0; i <= 24; i++) {
+    const u = i / 24;
+    wavePts.push(new THREE.Vector3((u - 0.5) * 0.17, Math.sin(u * Math.PI * 4) * 0.014, 0));
+  }
+  const wavyMouth = new THREE.Mesh(
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(wavePts), 40, 0.012, 6, false),
+    inkMat
   );
-  openMouthMesh.scale.set(1.15, 0.85, 0.45);
-  openMouthMesh.visible = false;
-  mouthGroup.add(openMouthMesh);
+  wavyMouth.visible = false;
+  mouth.add(wavyMouth);
 
-  const flatMouthMesh = new THREE.Mesh(
-    new THREE.CapsuleGeometry(0.016, 0.12, 6, 10).rotateZ(Math.PI / 2),
-    darkMat
-  );
-  flatMouthMesh.visible = false;
-  mouthGroup.add(flatMouthMesh);
-
-  // Cute comic blush cheeks
-  const blushMat = new THREE.MeshBasicMaterial({
-    color: 0xfb7185,
-    transparent: true,
-    opacity: 0.35,
-  });
-  const blushGeo = new THREE.CircleGeometry(0.055, 16);
-  const lBlush = new THREE.Mesh(blushGeo, blushMat);
-  lBlush.position.set(-0.19, -0.035, -0.01);
-  lBlush.rotation.y = -0.35;
-  const rBlush = new THREE.Mesh(blushGeo, blushMat);
-  rBlush.position.set(0.19, -0.035, -0.01);
-  rBlush.rotation.y = 0.35;
-  faceGroup.add(lBlush, rBlush);
-
-  // Comic Clown Nose (hidden by default; pops out on funny-vs-fun joke!)
-  const clownNose = new THREE.Mesh(
-    new THREE.SphereGeometry(0.088, 22, 22),
-    new THREE.MeshStandardMaterial({
-      color: 0xef4444,
-      emissive: 0x7f1d1d,
-      emissiveIntensity: 0.35,
-      roughness: 0.18,
-      metalness: 0.1,
-    })
-  );
-  clownNose.position.set(0, -0.01, 0.06);
-  clownNose.scale.setScalar(0.0001);
-  clownNose.visible = false;
-  faceGroup.add(clownNose);
-
-  // Sweat drop on temple for awkward emotion
-  const sweatGroup = new THREE.Group();
-  sweatGroup.position.set(0.28, 0.46, 0.21);
-  const sweatMat = new THREE.MeshStandardMaterial({
-    color: 0x38bdf8,
-    emissive: 0x0284c7,
-    emissiveIntensity: 0.45,
-    roughness: 0.12,
-  });
-  const dropBottom = new THREE.Mesh(new THREE.SphereGeometry(0.042, 14, 14), sweatMat);
-  const dropTop = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.095, 14), sweatMat);
-  dropTop.position.y = 0.055;
-  sweatGroup.add(dropBottom, dropTop);
-  sweatGroup.visible = false;
-  headPivot.add(sweatGroup);
-
-  // Character headwear accessories
-  if (role === 'learner') {
-    // Sleek studio headphones
-    const band = new THREE.Mesh(
-      new THREE.TorusGeometry(0.365, 0.034, 12, 32, Math.PI),
-      accentMat
-    );
-    band.position.y = 0.34;
-    band.castShadow = true;
-    headPivot.add(band);
-
-    const cupGeo = new THREE.CylinderGeometry(0.115, 0.115, 0.075, 20);
-    cupGeo.rotateZ(Math.PI / 2);
-    const lCup = new THREE.Mesh(cupGeo, darkMat);
-    lCup.position.set(-0.365, 0.33, 0);
-    const rCup = new THREE.Mesh(cupGeo, darkMat);
-    rCup.position.set(0.365, 0.33, 0);
-    const ringGeo = new THREE.TorusGeometry(0.09, 0.016, 10, 20);
-    ringGeo.rotateY(Math.PI / 2);
-    const lRing = new THREE.Mesh(ringGeo, accentMat);
-    lRing.position.set(-0.405, 0.33, 0);
-    const rRing = new THREE.Mesh(ringGeo, accentMat);
-    rRing.position.set(0.405, 0.33, 0);
-    headPivot.add(lCup, rCup, lRing, rRing);
-  } else {
-    // Examiner stylish glasses
-    const frameGeo = new THREE.TorusGeometry(0.098, 0.015, 10, 24);
-    const lFrame = new THREE.Mesh(frameGeo, accentMat);
-    lFrame.position.set(-0.115, 0.04, 0.035);
-    const rFrame = new THREE.Mesh(frameGeo, accentMat);
-    rFrame.position.set(0.115, 0.04, 0.035);
-    const bridge = new THREE.Mesh(
-      new THREE.BoxGeometry(0.055, 0.016, 0.016),
-      accentMat
-    );
-    bridge.position.set(0, 0.05, 0.035);
-    faceGroup.add(lFrame, rFrame, bridge);
+  // Cheeks
+  const blushMat = flatMat(0xf47c7c, { transparent: true, opacity: 0.35, depthWrite: false });
+  for (const x of [-0.25, 0.25]) {
+    const c = new THREE.Mesh(new THREE.CircleGeometry(0.05, 18), blushMat);
+    c.position.set(...onFace(x, -0.06, 0.004));
+    c.rotation.y = faceYaw(x);
+    c.scale.set(1.3, 0.8, 1);
+    headPivot.add(c);
   }
 
-  // Arms (shoulder -> upper -> elbow -> forearm -> hand)
+  // Clown nose gag
+  const clownNose = inked(new THREE.SphereGeometry(0.075, 20, 16), 0xef4444, { outline: 0.005, shadow: false });
+  clownNose.position.set(...onFace(0, -0.03, 0.04));
+  clownNose.visible = false;
+  headPivot.add(clownNose);
+
+  // Sweat drop
+  const sweat = new THREE.Group();
+  const dropBall = inked(new THREE.SphereGeometry(0.045, 14, 12), 0x7dd3fc, { outline: 0.004, shadow: false });
+  const dropTip = inked(new THREE.ConeGeometry(0.042, 0.09, 14), 0x7dd3fc, { outline: 0.004, shadow: false });
+  dropTip.position.y = 0.06;
+  sweat.add(dropBall, dropTip);
+  sweat.visible = false;
+  headPivot.add(sweat);
+
+  // Shock lines (emanata) above the head
+  const shock = new THREE.Group();
+  for (const [x, rz] of [[-0.24, 0.5], [0, 0], [0.24, -0.5]]) {
+    const l = new THREE.Mesh(new THREE.CapsuleGeometry(0.016, 0.12, 4, 8), inkMat);
+    l.position.set(x, HEAD_Y + HEAD_R + 0.16 - Math.abs(x) * 0.25, 0.05);
+    l.rotation.z = rz;
+    shock.add(l);
+  }
+  shock.visible = false;
+  headPivot.add(shock);
+
+  // Hair / accessories
+  if (role === 'learner') {
+    const hairGeo = new THREE.SphereGeometry(HEAD_R * 1.035, 36, 20, 0, Math.PI * 2, 0, 1.2);
+    hairGeo.scale(HEAD_SCALE.x, HEAD_SCALE.y, HEAD_SCALE.z);
+    const hair = inked(hairGeo, look.hair, { outline: 0.006 });
+    hair.position.y = HEAD_Y;
+    hair.rotation.x = -0.42;
+    headPivot.add(hair);
+    // Fringe tufts
+    for (const [x, rz, s] of [[-0.2, 0.5, 1], [-0.06, 0.15, 1.15], [0.1, -0.25, 1.05], [0.23, -0.6, 0.9]]) {
+      const tuftGeo = new THREE.ConeGeometry(0.085, 0.2, 10);
+      tuftGeo.rotateX(Math.PI);
+      const tuft = inked(tuftGeo, look.hair, { outline: 0.0045, shadow: false });
+      const p = onFace(x, 0.27, -0.02);
+      tuft.position.set(p[0], p[1], p[2] - 0.04);
+      tuft.rotation.set(-0.55, 0, rz);
+      tuft.scale.setScalar(s);
+      headPivot.add(tuft);
+    }
+    // Cowlick
+    const curl = inked(new THREE.TorusGeometry(0.06, 0.018, 6, 14, Math.PI * 1.3), look.hair, { outline: 0.004, shadow: false });
+    curl.position.set(0.03, HEAD_Y + HEAD_R * 0.98 + 0.05, -0.02);
+    curl.rotation.set(0, Math.PI / 2, 0.4);
+    headPivot.add(curl);
+  } else {
+    // Grey side hair, bald top, round glasses, moustache, little nose
+    for (const side of [-1, 1]) {
+      const tuftGeo = new THREE.SphereGeometry(0.15, 16, 12);
+      tuftGeo.scale(0.55, 0.85, 1.05);
+      const tuft = inked(tuftGeo, look.hair, { outline: 0.005 });
+      tuft.position.set(side * 0.41, HEAD_Y + 0.06, -0.08);
+      headPivot.add(tuft);
+    }
+    const backHair = inked(
+      new THREE.SphereGeometry(HEAD_R * 1.025, 30, 16, Math.PI * 1.1, Math.PI * 0.8, Math.PI * 0.4, Math.PI * 0.22),
+      look.hair,
+      { outline: 0.005 }
+    );
+    backHair.position.y = HEAD_Y;
+    headPivot.add(backHair);
+
+    const frameGeo = new THREE.TorusGeometry(0.082, 0.012, 8, 26);
+    for (const x of [-0.135, 0.135]) {
+      const f = new THREE.Mesh(frameGeo, inkMat);
+      f.position.set(...onFace(x, 0.05, 0.03));
+      f.rotation.y = faceYaw(x);
+      headPivot.add(f);
+    }
+    const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.014, 0.014), inkMat);
+    bridge.position.set(...onFace(0, 0.06, 0.045));
+    headPivot.add(bridge);
+
+    const nose = inked(new THREE.SphereGeometry(0.045, 14, 12), 0xeab48e, { outline: 0.004, shadow: false });
+    nose.position.set(...onFace(0, -0.04, 0.02));
+    headPivot.add(nose);
+
+    for (const side of [-1, 1]) {
+      const mGeo = new THREE.SphereGeometry(0.06, 14, 10);
+      mGeo.scale(1.25, 0.5, 0.5);
+      const m = inked(mGeo, 0x6b4a32, { outline: 0.004, shadow: false });
+      const p = onFace(side * 0.065, -0.1, 0.01);
+      m.position.set(...p);
+      m.rotation.z = side * -0.22;
+      headPivot.add(m);
+    }
+  }
+
+  // Arms
   const makeArm = (side) => {
     const shoulder = new THREE.Group();
-    shoulder.position.set(side * 0.21, 0.56, 0);
+    shoulder.position.set(side * 0.2, 0.53, 0);
     torsoPivot.add(shoulder);
-
-    const upper = makeLimbSegment(0.062, 0.34, bodyMat);
-    shoulder.add(upper);
-
+    shoulder.add(limb(0.052, 0.3, look.top));
     const elbow = new THREE.Group();
-    elbow.position.y = -0.34;
+    elbow.position.y = -0.3;
     shoulder.add(elbow);
-
-    const lower = makeLimbSegment(0.058, 0.31, bodyMat);
-    elbow.add(lower);
-
-    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.082, 16, 16), bodyMat);
-    hand.position.y = -0.34;
-    hand.castShadow = true;
+    elbow.add(limb(0.048, 0.26, look.top));
+    const hand = inked(new THREE.SphereGeometry(0.072, 16, 12), look.hands, { outline: 0.004 });
+    hand.position.y = -0.3;
     elbow.add(hand);
-
     return { shoulder, elbow, hand };
   };
+  const armL = makeArm(-1);
+  const armR = makeArm(1);
 
-  const leftArm = makeArm(-1);
-  const rightArm = makeArm(1);
-
-  // Examiner clipboard in left hand
   if (role === 'examiner') {
-    const board = new THREE.Mesh(
-      new THREE.BoxGeometry(0.32, 0.42, 0.03),
-      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 })
-    );
-    board.position.set(0.06, -0.05, 0.11);
-    board.rotation.set(-0.45, 0.25, 0.15);
-    board.castShadow = true;
-    const paper = new THREE.Mesh(
-      new THREE.BoxGeometry(0.26, 0.34, 0.012),
-      new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.7 })
-    );
-    paper.position.set(0, -0.01, 0.018);
+    const board = inked(new THREE.BoxGeometry(0.3, 0.4, 0.025), 0x9a6b3f, { outline: 0.004 });
+    const paper = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.32, 0.01), toonMat(0xfffbf0));
+    paper.position.set(0, -0.02, 0.016);
     board.add(paper);
-    leftArm.hand.add(board);
+    for (let i = 0; i < 4; i++) {
+      const line = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.012, 0.004), flatMat(0x94a3b8));
+      line.position.set(0, 0.07 - i * 0.055, 0.023);
+      board.add(line);
+    }
+    const clip = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.04, 0.03), toonMat(0x9ca3af));
+    clip.position.set(0, 0.2, 0.015);
+    board.add(clip);
+    board.position.set(0.1, -0.02, 0.1);
+    board.rotation.set(-0.35, 0.35, 0.1);
+    armL.hand.add(board);
   }
 
   function applyEmotion(emotion, t, speaking) {
-    // Natural blink every ~3.4s
-    const blinkCycle = (t + (role === 'examiner' ? 1.3 : 0.0)) % 3.6;
-    const blinking = blinkCycle > 3.46;
-    let eyeScaleY = blinking ? 0.12 : 1.0;
-    let eyeScaleX = 1.0;
+    const blinkCycle = (t + (role === 'examiner' ? 1.3 : 0)) % 3.6;
+    const blinking = blinkCycle > 3.47;
 
-    smileMesh.visible = true;
-    openMouthMesh.visible = false;
-    flatMouthMesh.visible = false;
-    smileMesh.rotation.z = Math.PI;
-    smileMesh.position.y = 0.02;
-    sweatGroup.visible = false;
+    let eyeSX = 1;
+    let eyeSY = 1;
+    let lidAmt = role === 'examiner' ? 0.35 : 0.12; // resting deadpan lids
+    let browLZ = 0.0;
+    let browRZ = 0.0;
+    let browLY = 0;
+    let browRY = 0;
+    let mouthKind = 'smile';
+    let smileFlip = false;
+    let mouthScale = 1;
 
-    let lBrowZ = 0;
-    let rBrowZ = 0;
-    let browY = 0.145;
+    sweat.visible = false;
+    shock.visible = false;
 
     switch (emotion) {
-      case 'confident':
       case 'happy':
-        lBrowZ = 0.12;
-        rBrowZ = -0.12;
-        browY = 0.16;
+        browLZ = -0.12; browRZ = 0.12; browLY = browRY = 0.01;
+        break;
+      case 'confident':
+        lidAmt = 0.45; browLZ = 0.1; browRZ = -0.25; browRY = 0.02;
+        mouthScale = 0.85;
         break;
       case 'proud':
+        lidAmt = 0.5; browLZ = 0.18; browRZ = -0.18; browLY = browRY = 0.02;
+        mouthScale = 1.15;
+        break;
       case 'eureka':
-        lBrowZ = 0.22;
-        rBrowZ = -0.22;
-        browY = 0.175;
-        eyeScaleY = blinking ? 0.12 : 1.15;
+        lidAmt = 0; eyeSX = 1.15; eyeSY = 1.25; browLZ = -0.2; browRZ = 0.2; browLY = browRY = 0.05;
+        mouthKind = 'open';
         break;
       case 'shocked':
-        lBrowZ = 0.28;
-        rBrowZ = -0.28;
-        browY = 0.19;
-        eyeScaleX = 1.32;
-        eyeScaleY = 1.38;
-        smileMesh.visible = false;
-        openMouthMesh.visible = true;
-        openMouthMesh.scale.set(0.95, 1.35, 0.45);
+        lidAmt = 0; eyeSX = 1.35; eyeSY = 1.45; browLZ = -0.25; browRZ = 0.25; browLY = browRY = 0.07;
+        mouthKind = 'open';
+        shock.visible = true;
         break;
       case 'confused':
-        // Classic Pixar / Rick Clips asymmetric eyebrow raise!
-        lBrowZ = -0.28;
-        rBrowZ = -0.32;
-        leftBrow.position.y = 0.135;
-        rightBrow.position.y = 0.185;
-        smileMesh.visible = false;
-        flatMouthMesh.visible = true;
-        flatMouthMesh.rotation.z = 0.14;
+        lidAmt = 0.4; browLZ = 0.28; browRZ = 0.3; browLY = -0.02; browRY = 0.06;
+        mouthKind = 'flat';
         break;
       case 'awkward':
       case 'sweat':
-        lBrowZ = 0.34;
-        rBrowZ = -0.34;
-        browY = 0.165;
-        smileMesh.visible = false;
-        flatMouthMesh.visible = true;
-        flatMouthMesh.rotation.z = -0.06;
-        sweatGroup.visible = true;
-        sweatGroup.position.y = 0.48 - ((t * 0.45) % 0.16);
+        lidAmt = 0.2; browLZ = 0.3; browRZ = -0.3; browLY = browRY = 0.02;
+        mouthKind = 'wavy';
+        sweat.visible = true;
+        break;
+      case 'sad':
+        browLZ = 0.3; browRZ = -0.3;
+        smileFlip = true;
         break;
       default:
         break;
     }
 
-    leftEye.scale.set(eyeScaleX, eyeScaleY, 1);
-    rightEye.scale.set(eyeScaleX, eyeScaleY, 1);
-    leftBrow.rotation.z = lBrowZ;
-    rightBrow.rotation.z = rBrowZ;
-    if (emotion !== 'confused') {
-      leftBrow.position.y = browY;
-      rightBrow.position.y = browY;
+    if (blinking) {
+      eyeSY = 0.1;
+      lidAmt = 0;
     }
 
-    // Talking lip-sync
-    if (speaking && emotion !== 'shocked') {
-      const talkAmt = Math.abs(Math.sin(t * 17.5));
-      if (talkAmt > 0.28) {
-        smileMesh.visible = false;
-        flatMouthMesh.visible = false;
-        openMouthMesh.visible = true;
-        openMouthMesh.scale.set(1.1, 0.45 + talkAmt * 0.78, 0.45);
-      }
+    for (const e of [eyeL, eyeR]) {
+      e.pupil.scale.set(0.82 * eyeSX, 1.18 * eyeSY, 0.45);
+      e.shine.visible = eyeSY > 0.4;
+      const a = clamp01(lidAmt);
+      e.lid.visible = a > 0.03;
+      // Lid slides down over the top of the pupil
+      e.lid.position.y = lerp(0.075, 0.01, a) * eyeSY;
+      e.lid.scale.set(eyeSX, 1, 1);
+    }
+
+    browL.rotation.z = browLZ;
+    browR.rotation.z = browRZ;
+    browL.position.y = HEAD_Y + 0.2 + browLY;
+    browR.position.y = HEAD_Y + 0.2 + browRY;
+
+    if (sweat.visible) {
+      const k = (t * 0.6) % 1;
+      sweat.position.set(0.36, HEAD_Y + 0.22 - k * 0.12, 0.2);
+      sweat.scale.setScalar(0.9 + 0.1 * Math.sin(t * 6));
+    }
+    if (shock.visible) {
+      const pulse = 1 + 0.12 * Math.sin(t * 20);
+      shock.scale.setScalar(pulse);
+    }
+
+    // Lip-sync: pseudo syllables while speaking
+    let talkOpen = 0;
+    if (speaking) {
+      const syl = Math.abs(Math.sin(t * 15.5)) * (0.65 + 0.35 * Math.sin(t * 4.3 + 1.1));
+      talkOpen = syl > 0.22 ? syl : 0;
+    }
+    if (talkOpen > 0 && mouthKind !== 'open') mouthKind = 'talk';
+
+    smile.visible = mouthKind === 'smile';
+    smile.rotation.z = smileFlip ? 0 : Math.PI;
+    smile.position.y = smileFlip ? -0.02 : 0.035;
+    smile.scale.setScalar(mouthScale);
+    flatMouth.visible = mouthKind === 'flat';
+    flatMouth.rotation.z = 0.15;
+    wavyMouth.visible = mouthKind === 'wavy';
+    openMouth.visible = mouthKind === 'open' || mouthKind === 'talk';
+    if (mouthKind === 'open') {
+      const extra = speaking ? talkOpen * 0.4 : 0;
+      openMouth.scale.set(1.0, 1.35 + extra, 1);
+    } else if (mouthKind === 'talk') {
+      openMouth.scale.set(0.95, 0.35 + talkOpen * 0.9, 1);
     }
   }
 
@@ -514,53 +526,63 @@ export function createStickman({ role = 'learner', accentColor = 0x38bdf8 } = {}
     speaking = false,
     clownNoseTime = -1,
     facingY = 0,
+    poseAge = 10,
   }) {
     const p0 = POSE_LIBRARY[prevPose] || POSE_LIBRARY.idle;
     const p1 = POSE_LIBRARY[pose] || POSE_LIBRARY.idle;
     const k = clamp01(blend);
-    const e = 1 - Math.pow(1 - k, 3);
+    // easeOutBack gives a snappy cartoon overshoot into the new pose
+    const c1 = 1.5;
+    const e = prevPose === pose ? 1 : 1 + (c1 + 1) * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2);
 
-    const breathe = Math.sin(timeSec * 3.1 + (role === 'examiner' ? 1.5 : 0)) * 0.018;
-    const talkBounce = speaking ? Math.abs(Math.sin(timeSec * 9.5)) * 0.032 : 0;
-    const celebrateHop =
-      pose === 'celebrate' ? Math.abs(Math.sin(timeSec * 7.2)) * 0.14 : 0;
+    const phase = role === 'examiner' ? 1.5 : 0;
+    const breathe = Math.sin(timeSec * 3.1 + phase) * 0.014;
+    const talkBounce = speaking ? Math.abs(Math.sin(timeSec * 9.5)) * 0.026 : 0;
+    const hop = pose === 'celebrate' ? Math.abs(Math.sin(timeSec * 7.2)) * 0.16 : 0;
 
     root.rotation.y = facingY;
-    hips.position.y = 0.86 + lerp(p0.bodyY, p1.bodyY, e) + breathe + talkBounce + celebrateHop;
+    hips.position.y = 0.8 + lerp(p0.bodyY, p1.bodyY, e) + breathe + talkBounce + hop;
+
+    // Squash & stretch when a new pose lands
+    if (prevPose !== pose && poseAge < 0.45) {
+      const s = Math.sin(clamp01(poseAge / 0.45) * Math.PI * 2) * (1 - poseAge / 0.45) * 0.09;
+      body.scale.set(1 - s * 0.6, 1 + s, 1 - s * 0.6);
+    } else if (pose === 'celebrate') {
+      const s = Math.sin(timeSec * 14.4) * 0.03;
+      body.scale.set(1 - s, 1 + s, 1 - s);
+    } else {
+      body.scale.set(1, 1, 1);
+    }
 
     torsoPivot.rotation.x = lerp(p0.torsoLean, p1.torsoLean, e);
     torsoPivot.rotation.y = lerp(p0.torsoTwist, p1.torsoTwist, e);
 
-    const talkNod = speaking ? Math.sin(timeSec * 8.4) * 0.065 : 0;
+    const talkNod = speaking ? Math.sin(timeSec * 8.4) * 0.06 : 0;
     headPivot.rotation.x = lerp(p0.headNod, p1.headNod, e) + talkNod;
-    headPivot.rotation.z = lerp(p0.headTilt, p1.headTilt, e);
+    headPivot.rotation.z = lerp(p0.headTilt, p1.headTilt, e) + (speaking ? Math.sin(timeSec * 3.7) * 0.04 : 0);
     headPivot.rotation.y = lerp(p0.headYaw, p1.headYaw, e);
 
-    const gestureWave = speaking ? Math.sin(timeSec * 7.5) * 0.14 : 0;
-    leftArm.shoulder.rotation.set(
-      lerp(p0.lShoulder[0], p1.lShoulder[0], e) - gestureWave * 0.5,
+    const gesture = speaking ? Math.sin(timeSec * 7.5) * 0.16 : 0;
+    armL.shoulder.rotation.set(
+      lerp(p0.lShoulder[0], p1.lShoulder[0], e) - gesture * 0.5,
       lerp(p0.lShoulder[1], p1.lShoulder[1], e),
       lerp(p0.lShoulder[2], p1.lShoulder[2], e)
     );
-    leftArm.elbow.rotation.x = lerp(p0.lElbow, p1.lElbow, e);
-
-    rightArm.shoulder.rotation.set(
-      lerp(p0.rShoulder[0], p1.rShoulder[0], e) + gestureWave,
+    armL.elbow.rotation.x = lerp(p0.lElbow, p1.lElbow, e);
+    armR.shoulder.rotation.set(
+      lerp(p0.rShoulder[0], p1.rShoulder[0], e) + gesture,
       lerp(p0.rShoulder[1], p1.rShoulder[1], e),
       lerp(p0.rShoulder[2], p1.rShoulder[2], e)
     );
-    rightArm.elbow.rotation.x = lerp(p0.rElbow, p1.rElbow, e);
+    armR.elbow.rotation.x = lerp(p0.rElbow, p1.rElbow, e) + (pose === 'celebrate' ? Math.sin(timeSec * 9) * 0.25 : 0);
 
     applyEmotion(emotion, timeSec, speaking);
 
-    // Spring-bounce red clown nose when gag is active
     if (clownNoseTime >= 0) {
       clownNose.visible = true;
-      const s = clamp01(clownNoseTime / 0.28);
-      // easeOutBack spring overshoot
-      const c1 = 2.4;
-      const c3 = c1 + 1;
-      const spring = 1 + c3 * Math.pow(s - 1, 3) + c1 * Math.pow(s - 1, 2);
+      const s = clamp01(clownNoseTime / 0.3);
+      const c3 = 3.4;
+      const spring = 1 + c3 * Math.pow(s - 1, 3) + 2.4 * Math.pow(s - 1, 2);
       clownNose.scale.setScalar(Math.max(0.001, spring));
     } else {
       clownNose.visible = false;
