@@ -1,4 +1,11 @@
+import { drawLetter, drawOldPhoto } from './oldPhoto.js';
+
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const easeOut = (k) => 1 - Math.pow(1 - clamp01(k), 3);
+const backOut = (k, c1 = 1.9) => {
+  const x = clamp01(k) - 1;
+  return 1 + (c1 + 1) * x * x * x + c1 * x * x;
+};
 
 function escapeHtml(str) {
   return String(str || '')
@@ -16,6 +23,9 @@ function renderHighlightedQuote(text, highlights = [], cls = 'hl-good') {
   }
   return out;
 }
+
+// Compare-card rows: bad = mistake, good = correct, info = neutral meaning
+const ROW_TONES = { bad: { icon: '✕' }, good: { icon: '✓' }, info: { icon: '★' } };
 
 const BRACE_RE = /\{([^{}|]+)(?:\|([^{}]+))?\}/g;
 
@@ -68,6 +78,47 @@ export function createHudController() {
   const fxFlash = document.getElementById('fx-flash');
   const fxLines = document.getElementById('fx-lines');
   const fxAlarm = document.getElementById('fx-alarm');
+  const fxDreamy = document.getElementById('fx-dreamy');
+  const fxTbc = document.getElementById('fx-tbc');
+  const nameTagEl = document.getElementById('name-tag');
+  const transEl = document.getElementById('subtitle-trans');
+  const subtitleSlotEl = subtitleEl.parentElement;
+  const canvasEl = document.getElementById('webgl-canvas');
+  const bandMeterEl = document.getElementById('band-meter');
+  const titleCardEl = document.getElementById('title-card');
+  const titleSeriesEl = document.getElementById('tc-series');
+  const titleEpEl = document.getElementById('tc-ep');
+  const titleSubEl = document.getElementById('tc-sub');
+
+  const fxBlack = document.getElementById('fx-black');
+  const fxNight = document.getElementById('fx-night');
+  const brandScreen = document.getElementById('brand-screen');
+  const bsParts = Array.from(brandScreen.querySelectorAll('[data-k]'));
+  const bsSeries = document.getElementById('bs-series');
+  const bsEp = document.getElementById('bs-ep');
+  const bsNextK = document.getElementById('bs-next-k');
+  const bsNext = document.getElementById('bs-next');
+  const bsCta = document.getElementById('bs-cta');
+  const bsTag = document.getElementById('bs-tag');
+  const locChip = document.getElementById('loc-chip');
+  const locMain = document.getElementById('loc-main');
+  const locSub = document.getElementById('loc-sub');
+  const bigText = document.getElementById('big-text');
+  const bigTextSpan = document.getElementById('big-text-span');
+  const phoneUi = document.getElementById('phone-ui');
+  const phFrom = document.getElementById('ph-from');
+  const phTo = document.getElementById('ph-to');
+  const phSrc = document.getElementById('ph-src');
+  const phOut = document.getElementById('ph-out');
+  const photoInsert = document.getElementById('photo-insert');
+  const photoCap = document.getElementById('photo-cap');
+  const photoCanvas = document.getElementById('photo-canvas');
+  drawOldPhoto(photoCanvas.getContext('2d'), photoCanvas.width, photoCanvas.height);
+  const recapChip = document.getElementById('recap-chip');
+  const recapTxt = document.getElementById('recap-txt');
+  const letterInsert = document.getElementById('letter-insert');
+  const letterCanvas = document.getElementById('letter-canvas');
+  drawLetter(letterCanvas.getContext('2d'), letterCanvas.width, letterCanvas.height);
 
   let lastCardSig = '';
   let lastBannerSig = '';
@@ -104,8 +155,8 @@ export function createHudController() {
       const rowsHtml = (card.rows || [])
         .map(
           (r) => `
-          <div class="compare-row ${r.tone === 'bad' ? 'row-bad' : 'row-good'}">
-            <span class="card-icon ${r.tone === 'bad' ? 'bad' : 'good'}">${r.tone === 'bad' ? '✕' : '✓'}</span>
+          <div class="compare-row row-${ROW_TONES[r.tone] ? r.tone : 'good'}">
+            <span class="card-icon ${ROW_TONES[r.tone] ? r.tone : 'good'}">${(ROW_TONES[r.tone] || ROW_TONES.good).icon}</span>
             <span>${renderHighlightedQuote(r.text, r.highlights || [], r.tone === 'bad' ? 'hl-bad' : 'hl-good')}</span>
           </div>`
         )
@@ -125,6 +176,7 @@ export function createHudController() {
     if (card.type === 'cta') {
       cardSlotEl.innerHTML = `
         <div class="learning-card cta">
+          ${card.logo ? '<img class="cta-logo" src="assets/logo-op.png" alt="" />' : ''}
           <div class="cta-brand">${escapeHtml(card.brand || 'OPIc Practice')}</div>
           <div class="cta-title">${escapeHtml(card.title || '')}</div>
           <div class="cta-pill">${escapeHtml(card.button || 'Thử luyện nói ngay')}</div>
@@ -135,18 +187,23 @@ export function createHudController() {
 
   function update({ episode, beat, timeSec, totalDuration, beatLocalTime, activeLine }) {
     topicLabelEl.textContent = episode.topic_badge || 'OPIc Mẹo Nhanh';
+    // Story episodes (mini-drama series): no band meter, progress bar or topic pill; the
+    // OPIc Practice logo replaces the text footer
+    const story = episode.hud_mode === 'story';
+    bandMeterEl.style.display = story ? 'none' : '';
+    document.body.classList.toggle('story-mode', story);
     if (episode.footer_text) {
       brandFooterEl.textContent = episode.footer_text;
     }
 
     const moodColor =
-      beat.mood === 'error'
-        ? '#f43f5e'
-        : beat.mood === 'upgrade'
-          ? '#10b981'
-          : beat.mood === 'celebrate'
-            ? '#facc15'
-            : '#38bdf8';
+      {
+        error: '#f43f5e',
+        upgrade: '#10b981',
+        celebrate: '#facc15',
+        romance: '#f472b6',
+        sad: '#64748b',
+      }[beat.mood] || '#38bdf8';
     topicDotEl.style.background = moodColor;
     topicDotEl.style.boxShadow = `0 0 14px ${moodColor}`;
 
@@ -212,8 +269,199 @@ export function createHudController() {
       fxLines.style.opacity = '0';
     }
     fxAlarm.style.opacity = beat.mood === 'error' ? String(0.55 + 0.35 * Math.sin(timeSec * 9)) : '0';
+    // Opening title card: series name + episode title, fades out after ~2.8s
+    if (fx.includes('title_card')) {
+      titleSeriesEl.textContent = episode.series_title || '';
+      titleEpEl.textContent = episode.episode_title || '';
+      titleSubEl.textContent = episode.series_subtitle || '';
+      const tIn = clamp01(beatLocalTime / 0.35);
+      const tOut = 1 - clamp01((beatLocalTime - 2.6) / 0.4);
+      const k = Math.min(tIn, tOut);
+      const pop = 1 + 2.2 * Math.pow(tIn - 1, 3) + 1.2 * Math.pow(tIn - 1, 2);
+      titleCardEl.style.opacity = String(k);
+      titleCardEl.style.transform = `scale(${pop.toFixed(3)})`;
+    } else {
+      titleCardEl.style.opacity = '0';
+    }
+    // Soft pink K-drama glow
+    fxDreamy.style.opacity = fx.includes('dreamy') ? String(Math.min(1, beatLocalTime / 0.4)) : '0';
+    // Freeze frame: sepia once the action stops, then the "To be continued" arrow slides in
+    const frozen = typeof beat.freeze_at === 'number' && beatLocalTime >= beat.freeze_at;
+    const sepia = frozen ? Math.min(1, (beatLocalTime - beat.freeze_at) / 0.12) : 0;
+    canvasEl.style.filter = sepia > 0 ? `sepia(${(0.85 * sepia).toFixed(3)}) contrast(1.08) saturate(0.85)` : '';
+    if (fx.includes('to_be_continued') && frozen) {
+      const k = Math.min(1, (beatLocalTime - beat.freeze_at) / 0.3);
+      const e = 1 - Math.pow(1 - k, 3);
+      fxTbc.style.opacity = '1';
+      fxTbc.style.transform = `translateX(${((1 - e) * -620).toFixed(1)}px)`;
+    } else {
+      fxTbc.style.opacity = '0';
+    }
+
+    // Night grade: dark room, warm pool around `night_at` (screen %, default the middle)
+    if (fx.includes('night')) {
+      const at = beat.night_at || '52% 62%';
+      const r = beat.night_radius || 30;
+      fxNight.style.background = `radial-gradient(circle at ${at}, rgba(255,170,80,0.10) 0%, rgba(6,8,22,0.25) ${r * 0.55}%, rgba(6,8,22,0.86) ${r * 1.5}%)`;
+      fxNight.style.opacity = '1';
+    } else {
+      fxNight.style.opacity = '0';
+    }
+
+    // Fades through black: fade_in at the start of the beat, fade_out at its end
+    const dur = beat.duration || 3;
+    let black = 0;
+    if (fx.includes('fade_in')) black = Math.max(black, 1 - clamp01(beatLocalTime / 0.45));
+    if (fx.includes('fade_out')) black = Math.max(black, clamp01((beatLocalTime - (dur - 0.45)) / 0.45));
+    fxBlack.style.opacity = black.toFixed(3);
+
+    // OPIc Practice intro (brand_intro) and outro (brand_outro) screens
+    const intro = fx.includes('brand_intro');
+    const outro = fx.includes('brand_outro');
+    brandScreen.classList.toggle('on', intro || outro);
+    if (intro || outro) {
+      const b = beat.brand || {};
+      bsSeries.textContent = b.series ?? episode.series_title ?? '';
+      bsEp.textContent = b.episode ?? episode.episode_title ?? '';
+      bsNext.textContent = b.next || '';
+      bsCta.textContent = b.button || 'Theo dõi để xem tiếp';
+      bsTag.textContent = b.tagline || 'Luyện nói tiếng Anh mỗi ngày cùng OPIc Practice';
+      const showIntro = [bsSeries, bsEp];
+      const showOutro = [bsNextK, bsNext, bsCta, bsTag];
+      for (const el of showIntro) el.style.display = intro ? '' : 'none';
+      for (const el of showOutro) el.style.display = outro ? '' : 'none';
+      if (!b.next) {
+        bsNextK.style.display = 'none';
+        bsNext.style.display = 'none';
+      }
+      const fadeOut = intro ? 1 - clamp01((beatLocalTime - (dur - 0.25)) / 0.25) : 1;
+      brandScreen.style.opacity = String(Math.min(clamp01(beatLocalTime / 0.18), fadeOut));
+      const at = { logo: 0.05, name: 0.35, a: 0.6, b: 0.85, c: 1.2 };
+      for (const el of bsParts) {
+        const k = (beatLocalTime - at[el.dataset.k]) / 0.35;
+        el.style.opacity = clamp01(k * 1.6).toFixed(3);
+        const sc = el.dataset.k === 'logo' ? backOut(k, 2.6) : 0.9 + 0.1 * backOut(k);
+        const lift = (1 - easeOut(k)) * 30;
+        el.style.transform = `translateY(${lift.toFixed(1)}px) scale(${Math.max(0, sc).toFixed(3)})`;
+      }
+      // The follow button pulses on the outro
+      if (outro && beatLocalTime > 1.3) {
+        const pulse = 1 + 0.045 * Math.sin((beatLocalTime - 1.3) * 7);
+        bsCta.style.transform = `scale(${pulse.toFixed(3)})`;
+      }
+    } else {
+      brandScreen.style.opacity = '0';
+    }
+
+    // Location and time chip
+    if (beat.location) {
+      const [main, sub] = Array.isArray(beat.location) ? beat.location : [beat.location, ''];
+      locMain.textContent = main;
+      locSub.textContent = sub || '';
+      locSub.style.display = sub ? '' : 'none';
+      const k = easeOut((beatLocalTime - 0.2) / 0.35);
+      const out = clamp01((beatLocalTime - Math.min(dur - 0.3, 3.2)) / 0.3);
+      locChip.style.opacity = String(Math.min(k, 1 - out));
+      locChip.style.transform = `translateX(${((1 - k) * -80).toFixed(1)}px) rotate(-2deg)`;
+    } else {
+      locChip.style.opacity = '0';
+    }
+
+    // Big centred text, typed out
+    if (beat.big_text) {
+      const txt = beat.big_text;
+      const n = Math.ceil(clamp01((beatLocalTime - 0.15) / Math.max(0.4, txt.length * 0.045)) * txt.length);
+      bigTextSpan.textContent = txt.slice(0, n);
+      const out = beat.big_text_hold ? 0 : clamp01((beatLocalTime - (dur - 0.3)) / 0.3);
+      bigText.style.opacity = String(Math.min(clamp01(beatLocalTime / 0.12), 1 - out));
+    } else {
+      bigText.style.opacity = '0';
+    }
+
+    // Phone screen: translation app (source text typed, then the result)
+    if (beat.phone) {
+      const ph = beat.phone;
+      phFrom.textContent = ph.from || '한국어';
+      phTo.textContent = ph.to || 'English';
+      const typeK = clamp01((beatLocalTime - 0.3) / (ph.type_dur || 1.0));
+      phSrc.textContent = (ph.src || '').slice(0, Math.ceil(typeK * (ph.src || '').length));
+      const outAt = ph.out_at ?? 1.5;
+      phOut.textContent = ph.out || '';
+      phOut.style.opacity = clamp01((beatLocalTime - outAt) / 0.2).toFixed(3);
+      const k = backOut(beatLocalTime / 0.35, 1.4);
+      phoneUi.style.opacity = clamp01(beatLocalTime / 0.15).toFixed(3);
+      phoneUi.style.transform = `translateY(${((1 - k) * 260).toFixed(1)}px) rotate(${(2 - 2 * clamp01(beatLocalTime / 0.5)).toFixed(2)}deg)`;
+    } else {
+      phoneUi.style.opacity = '0';
+    }
+
+    // "Previously" chip (first beat of an episode)
+    if (beat.recap) {
+      recapTxt.textContent = beat.recap;
+      const k = easeOut((beatLocalTime - 0.15) / 0.35);
+      const out = clamp01((beatLocalTime - (dur - 0.35)) / 0.3);
+      recapChip.style.opacity = String(Math.min(k, 1 - out));
+      recapChip.style.transform = `translateY(${((1 - k) * -40).toFixed(1)}px)`;
+    } else {
+      recapChip.style.opacity = '0';
+    }
+
+    // Insert: grandma's letter (envelope with the café address)
+    if (beat.insert === 'letter') {
+      const k = backOut(beatLocalTime / 0.4, 1.4);
+      letterInsert.style.opacity = clamp01(beatLocalTime / 0.15).toFixed(3);
+      letterInsert.style.transform = `rotate(${(2.5 - 1.5 * clamp01(beatLocalTime / dur)).toFixed(2)}deg) scale(${(k * (1 + 0.03 * clamp01(beatLocalTime / dur))).toFixed(3)})`;
+    } else {
+      letterInsert.style.opacity = '0';
+    }
+
+    // Insert: grandma's old photo
+    if (beat.insert === 'photo') {
+      photoCap.textContent = beat.insert_caption || '';
+      const k = backOut(beatLocalTime / 0.4, 1.5);
+      photoInsert.style.opacity = clamp01(beatLocalTime / 0.15).toFixed(3);
+      const drift = 1 + 0.03 * clamp01(beatLocalTime / dur);
+      photoInsert.style.transform = `rotate(${(-3 + 1.2 * clamp01(beatLocalTime / dur)).toFixed(2)}deg) scale(${(k * drift).toFixed(3)})`;
+    } else {
+      photoInsert.style.opacity = '0';
+    }
 
     // Captions for the currently spoken voice line (word-by-word pop)
+    // Speaker name tag + Vietnamese translation under an English line
+    // Once the line is over and "To be continued" slides in, the captions clear so they never
+    // sit on top of the banner.
+    if (activeLine && fx.includes('to_be_continued') && frozen && timeSec > (activeLine.end ?? Infinity)) {
+      activeLine = null;
+    }
+    const cast = episode.cast || {};
+    // No name tag while a learning card is up (it would sit on the card's bottom edge)
+    const tag = activeLine && !beat.card ? activeLine.tag ?? cast[activeLine.speaker]?.tag : null;
+    if (tag) {
+      nameTagEl.textContent = tag;
+      nameTagEl.style.background = activeLine.tag_color || cast[activeLine.speaker]?.tag_color || '#2563eb';
+      nameTagEl.style.opacity = '1';
+    } else {
+      nameTagEl.style.opacity = '0';
+    }
+    const hasTrans = Boolean(activeLine && activeLine.translation);
+    if (hasTrans) {
+      transEl.textContent = activeLine.translation;
+      transEl.style.opacity = '1';
+    } else {
+      transEl.style.opacity = '0';
+    }
+    // Make room for the translation line, staying above the platform UI zone. Story episodes
+    // target YouTube Shorts, whose title, channel and subscribe button cover the bottom ~460px.
+    const storyMode = episode.hud_mode === 'story';
+    if (storyMode) {
+      subtitleSlotEl.style.bottom = hasTrans ? '540px' : '500px';
+      nameTagEl.style.bottom = hasTrans ? '690px' : '650px';
+    } else {
+      subtitleSlotEl.style.bottom = hasTrans ? '392px' : '';
+      nameTagEl.style.bottom = hasTrans ? '538px' : '';
+    }
+    brandFooterEl.style.opacity = hasTrans ? '0' : '';
+
     if (!activeLine) {
       subtitleEl.style.opacity = '0';
       subtitleEl.innerHTML = '';

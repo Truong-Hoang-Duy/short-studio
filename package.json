@@ -1,10 +1,14 @@
 {
-  "name": "opic-shorts-studio",
-  "version": "0.1.0",
+  "name": "opic-social-studio",
+  "version": "0.2.0",
   "private": true,
-  "description": "Code-driven 3D Stickman short-video studio (9:16) using Three.js, Playwright, FFmpeg and Neural TTS.",
+  "description": "Multi-platform social content hub (YouTube, Facebook, TikTok) and 3D Stickman short-video studio (9:16) for OPIc Practice.",
   "scripts": {
-    "preview": "python3 -m http.server 8765"
+    "preview": "python -m http.server 8765",
+    "check:copy": "python scripts/check_copy.py",
+    "art": "python scripts/generate_channel_art.py",
+    "trailer": "python scripts/render_channel_trailer.py",
+    "build:tnn": "python scripts/build_tnn_episodes.py"
   },
   "dependencies": {
     "three": "^0.172.0"

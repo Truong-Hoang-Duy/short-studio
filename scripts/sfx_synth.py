@@ -126,6 +126,254 @@ def gen_snore(dur: float = 1.7) -> list[float]:
     return out
 
 
+# --- K-drama pack -----------------------------------------------------------
+
+
+def _piano(freq: float, lt: float, decay: float = 2.6) -> float:
+    """Soft piano-ish note: fast attack, a few decaying harmonics, slight detune shimmer."""
+    if lt < 0:
+        return 0.0
+    env = math.sin(min(1.0, lt / 0.004) * math.pi / 2) * math.exp(-lt * decay)
+    return env * (
+        0.62 * math.sin(2 * math.pi * freq * lt)
+        + 0.22 * math.sin(2 * math.pi * freq * 2.001 * lt) * math.exp(-lt * 2.0)
+        + 0.1 * math.sin(2 * math.pi * freq * 3.003 * lt) * math.exp(-lt * 3.5)
+        + 0.06 * math.sin(2 * math.pi * freq * 0.998 * lt)
+    )
+
+
+def synth_drama_piano(t: float, p: float) -> float:
+    # Rising Fmaj7 arpeggio that lands on a soft high C: the "confession" cue
+    notes = [(0.0, 174.61), (0.16, 261.63), (0.32, 329.63), (0.48, 440.0), (0.64, 523.25), (0.9, 659.25)]
+    return 0.42 * sum(_piano(f, t - s, 2.2) for s, f in notes)
+
+
+def synth_record_scratch(t: float, p: float) -> float:
+    # Needle dragged back then forward: two noisy pitch sweeps
+    rng = random.Random(int(t * SAMPLE_RATE) * 2246822519 & 0xFFFFFFFF)
+    noise = rng.uniform(-1.0, 1.0)
+    if t < 0.22:
+        lt = t / 0.22
+        f = 900 - 700 * lt
+    else:
+        lt = min(1.0, (t - 0.22) / 0.2)
+        f = 300 + 1100 * lt
+    env = math.sin(math.pi * min(1.0, p * 1.05)) ** 0.6
+    return 0.5 * env * (0.55 * math.sin(2 * math.pi * f * t) * (0.6 + 0.4 * noise) + 0.25 * noise)
+
+
+def synth_zoom_hit(t: float, p: float) -> float:
+    # Low "dun" impact for a snap zoom: thump + short dark string stab
+    thump = math.sin(2 * math.pi * (55 + 90 * math.exp(-t * 30)) * t) * math.exp(-t * 9)
+    stab = sum(math.sin(2 * math.pi * f * t) for f in (110.0, 130.81, 164.81)) * math.exp(-t * 5) / 3
+    env = math.sin(min(1.0, t / 0.004) * math.pi / 2)
+    return 0.62 * env * (0.7 * thump + 0.45 * stab)
+
+
+def synth_heart_crack(t: float, p: float) -> float:
+    # Glassy crack: bright noise burst + two falling pings
+    rng = random.Random(int(t * SAMPLE_RATE) * 3266489917 & 0xFFFFFFFF)
+    burst = rng.uniform(-1.0, 1.0) * math.exp(-t * 38)
+    ping = sum(
+        math.sin(2 * math.pi * (f - 600 * t) * t) * math.exp(-t * 7) for f in (2350.0, 3120.0)
+    ) / 2
+    return 0.5 * (0.7 * burst + 0.45 * ping)
+
+
+def synth_sparkle(t: float, p: float) -> float:
+    # Twinkling chime run
+    notes = [(0.0, 2093.0), (0.06, 2637.0), (0.12, 3136.0), (0.18, 4186.0)]
+    out = 0.0
+    for s, f in notes:
+        lt = t - s
+        if lt >= 0:
+            out += math.sin(2 * math.pi * f * lt) * math.exp(-lt * 9) * math.sin(min(1.0, lt / 0.003) * math.pi / 2)
+    return 0.22 * out
+
+
+def gen_crickets(dur: float = 2.6) -> list[float]:
+    """Awkward-silence crickets: trains of short 4.6 kHz chirps from two 'crickets'."""
+    out: list[float] = []
+    for i in range(int(dur * SAMPLE_RATE)):
+        t = i / SAMPLE_RATE
+        v = 0.0
+        for period, offset, f, amp in ((0.62, 0.0, 4600.0, 1.0), (0.81, 0.29, 4200.0, 0.6)):
+            lt = (t + offset) % period
+            if lt < 0.16:
+                pulse = 0.5 - 0.5 * math.cos(2 * math.pi * min(1.0, (lt % 0.04) / 0.04))
+                v += amp * pulse * math.sin(2 * math.pi * f * t)
+        fade = min(1.0, t / 0.2, (dur - t) / 0.4)
+        out.append(0.16 * v * fade)
+    return out
+
+
+def gen_plane(dur: float = 3.4) -> list[float]:
+    """Jet passing overhead: filtered noise rumble swelling and fading, slight pitch drop."""
+    rnd = random.Random(7)
+    out: list[float] = []
+    lp1 = lp2 = 0.0
+    for i in range(int(dur * SAMPLE_RATE)):
+        t = i / SAMPLE_RATE
+        p = t / dur
+        n = rnd.uniform(-1, 1)
+        a = 0.02 + 0.03 * (1 - p)  # opens up as it comes close, darker as it leaves
+        lp1 += a * (n - lp1)
+        lp2 += 0.05 * (lp1 - lp2)
+        env = math.sin(math.pi * min(1.0, p)) ** 1.5
+        whine = 0.05 * math.sin(2 * math.pi * (1900 - 500 * p) * t) * env
+        out.append((lp2 * 5.5 + whine) * env * 0.9)
+    return out
+
+
+def gen_steps(dur: float = 2.4, step: float = 0.29, seed: int = 3) -> list[float]:
+    """Footsteps on concrete stairs: short low thumps with a little scuff."""
+    rnd = random.Random(seed)
+    out = [0.0] * int(dur * SAMPLE_RATE)
+    k = 0
+    t0 = 0.02
+    while t0 < dur - 0.1:
+        i0 = int(t0 * SAMPLE_RATE)
+        amp = 0.5 if k % 2 == 0 else 0.4
+        for j in range(int(0.12 * SAMPLE_RATE)):
+            idx = i0 + j
+            if idx >= len(out):
+                break
+            lt = j / SAMPLE_RATE
+            thump = math.sin(2 * math.pi * (95 + 60 * math.exp(-lt * 40)) * lt) * math.exp(-lt * 38)
+            scuff = rnd.uniform(-1, 1) * math.exp(-lt * 70) * 0.25
+            out[idx] += amp * (thump + scuff)
+        t0 += step * rnd.uniform(0.92, 1.08)
+        k += 1
+    return out
+
+
+def synth_keypad_ok(t: float, p: float) -> float:
+    """Digital door lock: four quick key beeps, then the two-note 'open' chime."""
+    v = 0.0
+    for i in range(4):
+        lt = t - i * 0.11
+        if 0 <= lt < 0.06:
+            v += 0.3 * math.sin(2 * math.pi * 1760 * lt) * (1 - lt / 0.06)
+    for at, f in ((0.52, 1318.5), (0.66, 1568.0)):
+        lt = t - at
+        if lt >= 0:
+            v += 0.3 * math.sin(2 * math.pi * f * lt) * math.exp(-lt * 9)
+    return v
+
+
+def synth_door(t: float, p: float) -> float:
+    """Steel door opening: latch click, then a short creak."""
+    v = 0.0
+    if t < 0.03:
+        v += 0.6 * math.sin(2 * math.pi * 2400 * t) * (1 - t / 0.03)
+    lt = t - 0.08
+    if lt > 0:
+        f = 210 + 90 * math.sin(lt * 9) + 40 * math.sin(lt * 31)
+        saw = 2 * ((f * lt) % 1.0) - 1
+        v += 0.22 * saw * math.sin(math.pi * min(1.0, lt / 0.5)) * math.exp(-lt * 1.4)
+    return v
+
+
+def synth_brand_sting(t: float, p: float) -> float:
+    """Short bright logo sting: rising arpeggio C-E-G-C with a soft shimmer."""
+    v = 0.0
+    for i, f in enumerate((523.25, 659.25, 783.99, 1046.5)):
+        lt = t - i * 0.075
+        if lt >= 0:
+            v += 0.2 * _piano(f, lt, 3.0)
+    v += 0.04 * math.sin(2 * math.pi * 2093 * t) * math.sin(math.pi * min(1.0, t / 1.2)) * (1 if t < 1.2 else 0)
+    return v
+
+
+def gen_steam(dur: float = 1.6) -> list[float]:
+    """Broken espresso machine: a pop, then hissing steam that sputters out."""
+    rnd = random.Random(11)
+    out: list[float] = []
+    hp_prev = 0.0
+    lp = 0.0
+    for i in range(int(dur * SAMPLE_RATE)):
+        t = i / SAMPLE_RATE
+        n = rnd.uniform(-1, 1)
+        hp = n - hp_prev  # crude high-pass: hiss
+        hp_prev = n
+        lp += 0.35 * (hp - lp)
+        sputter = 0.55 + 0.45 * math.sin(2 * math.pi * 9 * t) * math.sin(2 * math.pi * 2.3 * t)
+        env = min(1.0, t / 0.05) * math.exp(-max(0.0, t - 0.5) * 2.2)
+        bang = 0.7 * math.sin(2 * math.pi * 120 * t) * math.exp(-t * 28) if t < 0.2 else 0.0
+        out.append(0.42 * lp * sputter * env + bang)
+    return out
+
+
+def synth_shop_bell(t: float, p: float) -> float:
+    """Little brass bell over a shop door: two quick strikes ringing out."""
+    v = 0.0
+    for at, amp in ((0.0, 1.0), (0.13, 0.7)):
+        lt = t - at
+        if lt >= 0:
+            for f, a in ((2637.0, 0.5), (3951.0, 0.3), (5274.0, 0.15)):
+                v += amp * a * math.sin(2 * math.pi * f * lt) * math.exp(-lt * 6.5)
+    return 0.32 * v
+
+
+def gen_crash(dur: float = 0.9) -> list[float]:
+    """Ceramic cup hitting the floor: a thud and a spray of bright shards."""
+    rnd = random.Random(5)
+    out = [0.0] * int(dur * SAMPLE_RATE)
+    for j in range(int(0.12 * SAMPLE_RATE)):
+        lt = j / SAMPLE_RATE
+        out[j] += 0.6 * math.sin(2 * math.pi * 160 * lt) * math.exp(-lt * 30)
+    for _ in range(18):
+        t0 = rnd.uniform(0.0, 0.35) ** 1.6
+        f = rnd.uniform(2500, 6500)
+        amp = rnd.uniform(0.15, 0.4)
+        i0 = int(t0 * SAMPLE_RATE)
+        for j in range(int(0.08 * SAMPLE_RATE)):
+            idx = i0 + j
+            if idx >= len(out):
+                break
+            lt = j / SAMPLE_RATE
+            out[idx] += amp * math.sin(2 * math.pi * f * lt) * math.exp(-lt * 55)
+    peak = max(abs(v) for v in out) or 1.0
+    return [0.8 * v / peak for v in out]
+
+
+def gen_drip(dur: float = 2.0, every: float = 0.42) -> list[float]:
+    """Coffee dripping through a phin filter: soft plinks."""
+    out = [0.0] * int(dur * SAMPLE_RATE)
+    t0 = 0.05
+    k = 0
+    while t0 < dur - 0.1:
+        i0 = int(t0 * SAMPLE_RATE)
+        f0 = 900 + 120 * (k % 3)
+        for j in range(int(0.09 * SAMPLE_RATE)):
+            idx = i0 + j
+            if idx >= len(out):
+                break
+            lt = j / SAMPLE_RATE
+            out[idx] += 0.3 * math.sin(2 * math.pi * (f0 + 1400 * lt * 10) * lt) * math.exp(-lt * 45)
+        t0 += every
+        k += 1
+    return out
+
+
+def gen_tape(dur: float = 0.7) -> list[float]:
+    """Paper slapped onto glass, then a strip of tape pulled and pressed."""
+    rnd = random.Random(9)
+    out: list[float] = []
+    lp = 0.0
+    for i in range(int(dur * SAMPLE_RATE)):
+        t = i / SAMPLE_RATE
+        v = 0.0
+        if t < 0.08:
+            v += 0.7 * rnd.uniform(-1, 1) * math.exp(-t * 60) + 0.4 * math.sin(2 * math.pi * 180 * t) * math.exp(-t * 40)
+        lt = t - 0.28
+        if 0 <= lt < 0.3:
+            lp += 0.5 * (rnd.uniform(-1, 1) - lp)
+            v += 0.25 * lp * (0.6 + 0.4 * math.sin(2 * math.pi * 60 * lt)) * math.sin(math.pi * lt / 0.3)
+        out.append(0.78 * v)
+    return out
+
+
 def ensure_sfx_pack(cache_dir: Path) -> dict[str, Path]:
     specs = {
         "pop": (0.20, synth_pop),
@@ -134,6 +382,15 @@ def ensure_sfx_pack(cache_dir: Path) -> dict[str, Path]:
         "ding": (0.72, synth_ding),
         "levelup": (0.85, synth_levelup),
         "whoosh": (0.30, synth_whoosh),
+        "drama_piano": (2.4, synth_drama_piano),
+        "record_scratch": (0.46, synth_record_scratch),
+        "zoom_hit": (0.7, synth_zoom_hit),
+        "heart_crack": (0.6, synth_heart_crack),
+        "sparkle": (0.7, synth_sparkle),
+        "keypad_ok": (1.1, synth_keypad_ok),
+        "door": (0.9, synth_door),
+        "brand_sting": (1.4, synth_brand_sting),
+        "shop_bell": (0.9, synth_shop_bell),
     }
     paths: dict[str, Path] = {}
     for name, (dur, fn) in specs.items():
@@ -145,7 +402,77 @@ def ensure_sfx_pack(cache_dir: Path) -> dict[str, Path]:
     if not snore.exists():
         _write_wav(snore, gen_snore())
     paths["snore"] = snore
+    crickets = cache_dir / "sfx_crickets.wav"
+    if not crickets.exists():
+        _write_wav(crickets, gen_crickets())
+    paths["crickets"] = crickets
+    for name, gen in (("plane", gen_plane), ("steps", gen_steps), ("steam", gen_steam),
+                      ("crash", gen_crash), ("drip", gen_drip), ("tape", gen_tape)):
+        p = cache_dir / f"sfx_{name}.wav"
+        if not p.exists():
+            _write_wav(p, gen())
+        paths[name] = p
     return paths
+
+
+BGM_STYLES = ("upbeat", "romance")
+
+
+def ensure_romance_bed(cache_dir: Path, duration_sec: float) -> Path:
+    """Slow K-drama piano loop (Fmaj7 -> Em7 -> Dm7 -> Cmaj7) over a soft pad, 68 BPM."""
+    dur = max(5.0, math.ceil(duration_sec + 1.0))
+    out_path = cache_dir / f"bgm_romance_{int(dur)}s.wav"
+    if out_path.exists():
+        return out_path
+    beat = 60.0 / 68.0
+    chords = [
+        (87.31, [174.61, 220.0, 261.63, 329.63]),  # Fmaj7
+        (82.41, [164.81, 196.0, 246.94, 293.66]),  # Em7
+        (73.42, [146.83, 174.61, 220.0, 261.63]),  # Dm7
+        (65.41, [130.81, 164.81, 196.0, 246.94]),  # Cmaj7
+    ]
+    total = int(dur * SAMPLE_RATE)
+    buf = [0.0] * total
+    bar = beat * 4
+    n_bars = int(dur / bar) + 1
+    arp = [0, 1, 2, 3, 2, 1, 2, 3]  # eighth notes
+    for b in range(n_bars):
+        root, notes = chords[b % 4]
+        t0 = b * bar
+        events = [(t0, root, 0.32, 1.4)]
+        for i, idx in enumerate(arp):
+            events.append((t0 + i * beat / 2, notes[idx] * 2, 0.17, 2.4))
+        for start, f, amp, decay in events:
+            i0 = int(start * SAMPLE_RATE)
+            n = int(min(2.2, dur - start) * SAMPLE_RATE)
+            for k in range(max(0, n)):
+                idx = i0 + k
+                if idx >= total:
+                    break
+                buf[idx] += amp * _piano(f, k / SAMPLE_RATE, decay)
+        # Soft pad under the bar
+        i0 = int(t0 * SAMPLE_RATE)
+        n = int(bar * SAMPLE_RATE)
+        for k in range(n):
+            idx = i0 + k
+            if idx >= total:
+                break
+            lt = k / SAMPLE_RATE
+            env = math.sin(math.pi * lt / bar) ** 0.7
+            buf[idx] += 0.035 * env * sum(math.sin(2 * math.pi * f * lt) for f in notes)
+    fade_in = int(0.6 * SAMPLE_RATE)
+    fade_out = int(1.2 * SAMPLE_RATE)
+    for i in range(min(fade_in, total)):
+        buf[i] *= i / max(1, fade_in)
+    for i in range(min(fade_out, total)):
+        buf[total - 1 - i] *= i / max(1, fade_out)
+    return _write_wav(out_path, buf)
+
+
+def ensure_bgm(cache_dir: Path, style: str, duration_sec: float) -> Path:
+    if style == "romance":
+        return ensure_romance_bed(cache_dir, duration_sec)
+    return ensure_bgm_bed(cache_dir, duration_sec)
 
 
 def ensure_bgm_bed(cache_dir: Path, duration_sec: float) -> Path:

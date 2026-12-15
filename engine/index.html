@@ -291,6 +291,7 @@
       .compare-row:first-of-type { margin-top: 0; }
       .compare-row.row-bad { background: #ffe4e6; }
       .compare-row.row-good { background: #dcfce7; }
+      .compare-row.row-info { background: #dbeafe; }
 
       .cta-brand {
         display: inline-block;
@@ -362,6 +363,35 @@
       .sub-word.en-term { color: #7dd3fc; }
       .sub-word.en-term.active { color: #fde047; }
 
+      /* Logo watermark (story episodes): top-left, below the platform's top UI */
+      .brand-logo {
+        position: absolute;
+        top: 170px;
+        left: 48px;
+        height: 92px;
+        display: none;
+        filter: drop-shadow(0 4px 0 rgba(17, 24, 39, 0.55));
+        opacity: 0.95;
+      }
+      /* YouTube Shorts safe area: top 288px (search, menu), right 190px (like, comment, share),
+         bottom 460px (channel, title, subscribe) */
+      body.story-mode .brand-logo { top: 300px; }
+      body.story-mode #title-card { top: 410px; right: 190px; left: 60px; }
+      body.story-mode #tc-series { font-size: 68px; }
+      body.story-mode .subtitle-slot { left: 60px; right: 190px; }
+      body.story-mode .subtitle-trans { left: 60px; right: 190px; bottom: 476px; }
+      body.story-mode .name-tag { left: calc(50% - 65px); }
+      body.story-mode .card-slot { left: 60px; right: 190px; bottom: 720px; }
+      body.story-mode .progress-track,
+      body.story-mode .top-bar,
+      body.story-mode .brand-footer { display: none; }
+      .cta-logo {
+        display: block;
+        height: 110px;
+        margin: 0 auto 14px;
+        filter: drop-shadow(0 5px 0 rgba(17, 24, 39, 0.45));
+      }
+
       /* Small brand watermark */
       .brand-footer {
         position: absolute;
@@ -424,6 +454,289 @@
         background: #fff;
         opacity: 0;
       }
+      #fx-dreamy {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        background:
+          radial-gradient(ellipse at 50% 38%, rgba(255, 255, 255, 0) 38%, rgba(255, 170, 210, 0.42) 100%),
+          radial-gradient(circle at 50% 30%, rgba(255, 236, 246, 0.22) 0%, rgba(255, 236, 246, 0) 55%);
+      }
+
+      /* "To be continued" arrow (freeze-frame cliffhanger) */
+      #fx-tbc {
+        position: absolute;
+        left: 46px;
+        bottom: 560px;
+        opacity: 0;
+        display: flex;
+        align-items: center;
+        padding: 14px 70px 14px 30px;
+        font-size: 46px;
+        font-weight: 900;
+        font-style: italic;
+        color: #f5e6c8;
+        background: #3b2414;
+        border: 5px solid var(--ink);
+        clip-path: polygon(0 0, calc(100% - 52px) 0, 100% 50%, calc(100% - 52px) 100%, 0 100%);
+        letter-spacing: 0.01em;
+      }
+
+      /* Story series opening title card */
+      #title-card {
+        position: absolute;
+        top: 300px;
+        left: 40px;
+        right: 40px;
+        text-align: center;
+        opacity: 0;
+        transform-origin: 50% 40%;
+      }
+      #tc-series {
+        display: inline-block;
+        font-size: 82px;
+        line-height: 1.05;
+        font-weight: 900;
+        color: #fde68a;
+        -webkit-text-stroke: 14px var(--ink);
+        paint-order: stroke fill;
+        text-shadow: 0 9px 0 var(--ink);
+        transform: rotate(-3deg);
+      }
+      #tc-sub {
+        display: block;
+        margin-top: 10px;
+        font-size: 34px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        color: #fff7ed;
+        -webkit-text-stroke: 8px var(--ink);
+        paint-order: stroke fill;
+      }
+      #tc-sub:empty { display: none; }
+      #tc-ep {
+        display: inline-block;
+        margin-top: 22px;
+        padding: 10px 28px 12px;
+        font-size: 36px;
+        font-weight: 900;
+        color: var(--ink);
+        background: var(--paper);
+        border: 5px solid var(--ink);
+        border-radius: 999px;
+        box-shadow: 0 7px 0 var(--ink);
+      }
+
+      /* Night: everything dark except a warm pool of lamp light */
+      #fx-night { position: absolute; inset: 0; opacity: 0; }
+      /* Fade through black between places */
+      #fx-black { position: absolute; inset: 0; background: #05060d; opacity: 0; }
+
+      /* OPIc Practice intro / outro screens (story episodes): the logo lives here, never
+         over the dialogue. Content stays inside the Shorts safe area (y 288..1460, x < 890). */
+      #brand-screen {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        display: none;
+        background:
+          radial-gradient(circle at 30% 30%, rgba(59, 91, 255, 0.55) 0%, rgba(59, 91, 255, 0) 45%),
+          radial-gradient(circle at 75% 65%, rgba(16, 185, 129, 0.45) 0%, rgba(16, 185, 129, 0) 48%),
+          linear-gradient(160deg, #0b1030 0%, #141a4a 55%, #0c2a33 100%);
+      }
+      #brand-screen.on { display: block; }
+      #brand-screen .bs-col {
+        position: absolute;
+        top: 330px;
+        bottom: 480px;
+        left: 60px;
+        right: 190px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 22px;
+      }
+      #brand-screen .bs-logo { width: 430px; filter: drop-shadow(0 18px 40px rgba(56, 189, 248, 0.45)); }
+      #brand-screen .bs-name { font-size: 78px; font-weight: 900; color: #f8fafc; letter-spacing: 0.01em; }
+      #brand-screen .bs-line { width: 120px; height: 8px; border-radius: 8px; background: linear-gradient(90deg, #4f6bff, #10b981); }
+      #brand-screen .bs-series {
+        font-size: 76px;
+        line-height: 1.1;
+        font-weight: 900;
+        color: #fde68a;
+        -webkit-text-stroke: 10px #0b1030;
+        paint-order: stroke fill;
+      }
+      #brand-screen .bs-ep {
+        padding: 12px 34px 14px;
+        font-size: 44px;
+        font-weight: 800;
+        color: #0b1030;
+        background: #f8fafc;
+        border-radius: 999px;
+      }
+      #brand-screen .bs-next-k { font-size: 38px; font-weight: 800; color: #93c5fd; letter-spacing: 0.06em; }
+      #brand-screen .bs-next { font-size: 62px; line-height: 1.15; font-weight: 900; color: #f8fafc; }
+      #brand-screen .bs-cta {
+        margin-top: 8px;
+        padding: 20px 46px 22px;
+        font-size: 46px;
+        font-weight: 900;
+        color: #ffffff;
+        background: #ef4444;
+        border-radius: 999px;
+        box-shadow: 0 10px 0 #991b1b;
+      }
+      #brand-screen .bs-tag { font-size: 38px; line-height: 1.3; font-weight: 700; color: #cbd5e1; max-width: 760px; }
+      #brand-screen [data-k] { opacity: 0; }
+
+      /* Location / time chip ("Hà Nội · 5:00 sáng") */
+      #loc-chip {
+        position: absolute;
+        top: 312px;
+        left: 52px;
+        opacity: 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 30px 16px 22px;
+        font-size: 40px;
+        font-weight: 900;
+        color: #111827;
+        background: #fef3c7;
+        border: 5px solid var(--ink);
+        border-radius: 18px;
+        box-shadow: 0 7px 0 var(--ink);
+      }
+      #loc-chip .pin {
+        width: 26px;
+        height: 26px;
+        border-radius: 50% 50% 50% 0;
+        background: #ef4444;
+        border: 4px solid var(--ink);
+        transform: rotate(-45deg);
+      }
+      #loc-chip .sub { font-size: 30px; font-weight: 800; color: #b45309; }
+
+      /* "Previously" chip at the start of an episode */
+      #recap-chip {
+        position: absolute;
+        top: 312px;
+        left: 52px;
+        right: 210px;
+        opacity: 0;
+        padding: 16px 26px 20px;
+        background: rgba(17, 24, 39, 0.88);
+        border: 5px solid var(--ink);
+        border-radius: 20px;
+        box-shadow: 0 7px 0 var(--ink);
+      }
+      #recap-chip .lbl { display: block; font-size: 28px; font-weight: 900; letter-spacing: 0.08em; color: #fbbf24; margin-bottom: 6px; }
+      #recap-chip .txt { font-size: 38px; line-height: 1.25; font-weight: 800; color: #f8fafc; }
+
+      /* Letter insert (grandma's envelope) */
+      #letter-insert {
+        position: absolute;
+        top: 420px;
+        left: 50%;
+        width: 640px;
+        margin-left: -385px;
+        opacity: 0;
+        border: 5px solid var(--ink);
+        box-shadow: 0 18px 0 rgba(17, 24, 39, 0.55);
+      }
+      #letter-insert canvas { display: block; width: 100%; height: auto; }
+
+      /* Big centred text ("12 tiếng trước...") */
+      #big-text {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 190px 0 60px;
+        opacity: 0;
+        background: rgba(5, 6, 13, 0.82);
+      }
+      #big-text span {
+        font-size: 88px;
+        font-weight: 900;
+        font-style: italic;
+        color: #f8fafc;
+        text-align: center;
+        letter-spacing: 0.01em;
+      }
+
+      /* Phone screen insert: translation app */
+      #phone-ui {
+        position: absolute;
+        top: 330px;
+        left: 50%;
+        width: 500px;
+        margin-left: -310px;
+        opacity: 0;
+        padding: 22px 20px 30px;
+        background: #111827;
+        border-radius: 56px;
+        border: 6px solid var(--ink);
+        box-shadow: 0 16px 0 rgba(17, 24, 39, 0.6);
+      }
+      #phone-ui .screen { background: #f8fafc; border-radius: 38px; padding: 26px 26px 30px; min-height: 470px; }
+      #phone-ui .notch { width: 150px; height: 24px; margin: 0 auto 18px; border-radius: 0 0 18px 18px; background: #111827; }
+      #phone-ui .langs { display: flex; justify-content: space-between; font-size: 28px; font-weight: 800; color: #2563eb; padding: 0 6px 16px; border-bottom: 3px solid #e5e7eb; }
+      #phone-ui .src { margin-top: 20px; font-size: 36px; line-height: 1.3; font-weight: 700; color: #1f2937; min-height: 96px; }
+      #phone-ui .out { margin-top: 18px; padding: 20px 20px 22px; font-size: 38px; line-height: 1.25; font-weight: 800; color: #0f172a; background: #dbeafe; border-radius: 22px; }
+      #phone-ui .mic { width: 84px; height: 84px; margin: 22px auto 0; border-radius: 50%; background: #2563eb; border: 6px solid #bfdbfe; }
+
+      /* Old photo insert (grandma's photo) */
+      #photo-insert {
+        position: absolute;
+        top: 400px;
+        left: 50%;
+        width: 600px;
+        margin-left: -365px;
+        padding: 22px 22px 70px;
+        opacity: 0;
+        background: #f5ecd7;
+        border: 5px solid var(--ink);
+        box-shadow: 0 18px 0 rgba(17, 24, 39, 0.55);
+      }
+      #photo-insert canvas { display: block; width: 100%; height: auto; }
+      #photo-insert .cap { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 34px; font-weight: 700; font-style: italic; color: #6b4f2a; }
+
+      /* Speaker name tag above the captions */
+      .name-tag {
+        position: absolute;
+        left: 50%;
+        bottom: 500px;
+        transform: translateX(-50%) rotate(-2deg);
+        padding: 6px 24px 8px;
+        border-radius: 14px;
+        font-size: 32px;
+        font-weight: 900;
+        color: #fff;
+        border: 4px solid var(--ink);
+        box-shadow: 0 5px 0 var(--ink);
+        opacity: 0;
+        white-space: nowrap;
+      }
+      /* Vietnamese translation under an English caption */
+      .subtitle-trans {
+        position: absolute;
+        left: 60px;
+        right: 110px;
+        bottom: 332px;
+        text-align: center;
+        font-size: 33px;
+        font-weight: 800;
+        line-height: 1.25;
+        color: #fde68a;
+        -webkit-text-stroke: 7px var(--ink);
+        paint-order: stroke fill;
+        opacity: 0;
+      }
 
       /* Optional TikTok/Reels/Shorts Safe-Zone debug guide (?safezone=1) */
       #safezone-overlay {
@@ -477,7 +790,26 @@
         <div id="fx-vignette"></div>
         <div id="fx-alarm"></div>
         <div id="fx-lines"></div>
+        <div id="fx-dreamy"></div>
+        <div id="fx-night"></div>
         <div id="fx-flash"></div>
+        <div id="fx-tbc">To be continued</div>
+        <div id="big-text"><span id="big-text-span"></span></div>
+        <div id="loc-chip"><span class="pin"></span><span id="loc-main"></span><span class="sub" id="loc-sub"></span></div>
+        <div id="phone-ui">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="langs"><span id="ph-from"></span><span>→</span><span id="ph-to"></span></div>
+            <div class="src" id="ph-src"></div>
+            <div class="out" id="ph-out"></div>
+            <div class="mic"></div>
+          </div>
+        </div>
+        <div id="recap-chip"><span class="lbl">TẬP TRƯỚC</span><span class="txt" id="recap-txt"></span></div>
+        <div id="letter-insert"><canvas id="letter-canvas" width="640" height="400"></canvas></div>
+        <div id="photo-insert"><canvas id="photo-canvas" width="640" height="480"></canvas><div class="cap" id="photo-cap"></div></div>
+        <div id="title-card"><div id="tc-series"></div><br /><div id="tc-sub"></div><div id="tc-ep"></div></div>
+        <img class="brand-logo" id="brand-logo" src="assets/logo-op.png" alt="OPIc Practice" />
         <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
 
         <div class="top-bar">
@@ -496,16 +828,36 @@
         <div class="reaction-banner" id="reaction-banner"></div>
         <div class="card-slot" id="card-slot"></div>
 
+        <div class="name-tag" id="name-tag"></div>
         <div class="subtitle-slot">
           <div class="subtitle-box" id="subtitle-box"></div>
         </div>
+        <div class="subtitle-trans" id="subtitle-trans"></div>
 
         <div class="brand-footer" id="brand-footer">OPIc Practice · Luyện nói 9 bậc</div>
+
+        <div id="fx-black"></div>
+        <div id="brand-screen">
+          <div class="bs-col">
+            <img class="bs-logo" id="bs-logo" data-k="logo" src="assets/logo-op.png" alt="OPIc Practice" />
+            <div class="bs-name" data-k="name">OPIc Practice</div>
+            <div class="bs-line" data-k="name"></div>
+            <div class="bs-series" id="bs-series" data-k="a"></div>
+            <div class="bs-ep" id="bs-ep" data-k="b"></div>
+            <div class="bs-next-k" id="bs-next-k" data-k="a">TẬP SAU</div>
+            <div class="bs-next" id="bs-next" data-k="a"></div>
+            <div class="bs-cta" id="bs-cta" data-k="b">Theo dõi để xem tiếp</div>
+            <div class="bs-tag" id="bs-tag" data-k="c">Luyện nói tiếng Anh mỗi ngày cùng OPIc Practice</div>
+          </div>
+        </div>
 
         <div id="safezone-overlay">
           <div class="sz-danger" style="top: 0; left: 0; right: 0; height: 155px"></div>
           <div class="sz-danger" style="bottom: 0; left: 0; right: 0; height: 320px"></div>
           <div class="sz-danger" style="bottom: 320px; right: 0; width: 100px; height: 680px"></div>
+          <div class="sz-danger sz-story" style="top: 0; left: 0; right: 0; height: 288px"></div>
+          <div class="sz-danger sz-story" style="bottom: 0; left: 0; right: 0; height: 460px"></div>
+          <div class="sz-danger sz-story" style="bottom: 460px; right: 0; width: 190px; height: 900px"></div>
         </div>
       </div>
     </div>

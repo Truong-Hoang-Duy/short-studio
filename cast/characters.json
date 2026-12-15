@@ -1,0 +1,284 @@
+{
+  "_doc": "Character voice library. Episodes pick characters by id (voice_lines[].speaker) and may override them in their own \"cast\". See README section 4.",
+  "characters": {
+    "narrator": {
+      "name": "Người dẫn",
+      "gender": "male",
+      "figure": null,
+      "voice": {
+        "vi": [
+          "vi-VN-NamMinhNeural",
+          "vi-VN-HoaiMyNeural"
+        ],
+        "en": [
+          "en-US-GuyNeural",
+          "en-US-JennyNeural"
+        ],
+        "ko": [
+          "ko-KR-InJoonNeural",
+          "ko-KR-SunHiNeural"
+        ],
+        "kokoro": "am_michael"
+      }
+    },
+    "female": {
+      "name": "Người dẫn nữ",
+      "gender": "female",
+      "figure": null,
+      "voice": {
+        "vi": [
+          "vi-VN-HoaiMyNeural",
+          "vi-VN-NamMinhNeural"
+        ],
+        "en": [
+          "en-US-AvaNeural",
+          "en-US-JennyNeural"
+        ],
+        "ko": [
+          "ko-KR-SunHiNeural",
+          "ko-KR-InJoonNeural"
+        ],
+        "kokoro": "af_bella"
+      }
+    },
+    "learner": {
+      "name": "Minh",
+      "tag": "Minh",
+      "tag_color": "#2563eb",
+      "gender": "male",
+      "figure": "learner",
+      "voice": {
+        "vi": [
+          "vi-VN-NamMinhNeural",
+          "vi-VN-HoaiMyNeural"
+        ],
+        "en": [
+          "en-US-GuyNeural",
+          "en-US-JennyNeural",
+          "en-US-AvaNeural"
+        ],
+        "kokoro": "am_fenrir"
+      }
+    },
+    "examiner": {
+      "name": "Giám khảo",
+      "tag": "Giám khảo",
+      "tag_color": "#7c3aed",
+      "gender": "male",
+      "figure": "examiner",
+      "voice": {
+        "vi": {
+          "voice": "vi-VN-NamMinhNeural",
+          "pitch": "-20Hz",
+          "rate": "-6%"
+        },
+        "en": "en-US-ChristopherNeural",
+        "kokoro": "am_onyx"
+      }
+    },
+    "jiho": {
+      "name": "Ji-ho (con nhà chaebol)",
+      "tag": "Ji-ho",
+      "tag_color": "#111827",
+      "gender": "male",
+      "figure": null,
+      "voice": {
+        "en": {
+          "voice": "en-US-AndrewNeural",
+          "pitch": "-8Hz",
+          "rate": "-6%"
+        },
+        "vi": {
+          "voice": "ko-KR-HyunsuMultilingualNeural",
+          "rate": "-4%"
+        },
+        "ko": "ko-KR-HyunsuMultilingualNeural",
+        "kokoro": "am_liam"
+      }
+    },
+    "sooah": {
+      "name": "Soo-ah (nữ chính lạc quan)",
+      "tag": "Soo-ah",
+      "tag_color": "#e11d48",
+      "gender": "female",
+      "figure": null,
+      "voice": {
+        "en": "en-US-EmmaNeural",
+        "vi": "en-US-EmmaMultilingualNeural",
+        "ko": {
+          "voice": "ko-KR-SunHiNeural",
+          "pitch": "+10Hz",
+          "rate": "+4%"
+        },
+        "kokoro": "af_bella"
+      }
+    },
+    "kang": {
+      "name": "Phu nhân Kang (mẹ chồng giàu có)",
+      "tag": "Phu nhân Kang",
+      "tag_color": "#7e22ce",
+      "gender": "female",
+      "figure": null,
+      "voice": {
+        "vi": {
+          "voice": "vi-VN-HoaiMyNeural",
+          "pitch": "-30Hz",
+          "rate": "-12%"
+        },
+        "en": {
+          "voice": "en-GB-SoniaNeural",
+          "pitch": "-15Hz",
+          "rate": "-8%"
+        },
+        "ko": {
+          "voice": "ko-KR-SunHiNeural",
+          "pitch": "-25Hz",
+          "rate": "-10%"
+        },
+        "kokoro": "bf_emma"
+      }
+    },
+    "lan": {
+      "name": "Bà Lan (vợ ông Park, ở viện dưỡng lão)",
+      "tag": "Bà Lan",
+      "tag_color": "#7c3aed",
+      "gender": "female",
+      "figure": null,
+      "voice": {
+        "vi": {
+          "voice": "vi-VN-HoaiMyNeural",
+          "pitch": "-26Hz",
+          "rate": "-18%"
+        },
+        "ko": {
+          "voice": "ko-KR-SunHiNeural",
+          "pitch": "-20Hz",
+          "rate": "-14%"
+        },
+        "kokoro": "af_heart"
+      }
+    },
+    "chris": {
+      "name": "Chris (bạn người Úc)",
+      "tag": "Chris",
+      "tag_color": "#0f766e",
+      "gender": "male",
+      "figure": null,
+      "voice": {
+        "en": "en-AU-WilliamMultilingualNeural",
+        "vi": "en-AU-WilliamMultilingualNeural",
+        "kokoro": "bm_george"
+      }
+    },
+    "minh": {
+      "name": "Minh (chàng trai Việt mới sang Seoul)",
+      "tag": "Minh",
+      "tag_color": "#2563eb",
+      "gender": "male",
+      "figure": null,
+      "voice": {
+        "en": {
+          "voice": "en-US-BrianNeural",
+          "rate": "+2%"
+        },
+        "vi": [
+          "vi-VN-NamMinhNeural"
+        ],
+        "kokoro": "am_fenrir"
+      }
+    },
+    "park": {
+      "name": "Ông Park (chủ tòa nhà số 37, chồng bà Lan)",
+      "tag": "Ông Park",
+      "tag_color": "#b45309",
+      "gender": "male",
+      "figure": null,
+      "voice": {
+        "en": {
+          "voice": "ko-KR-HyunsuMultilingualNeural",
+          "pitch": "-18Hz",
+          "rate": "-10%"
+        },
+        "vi": {
+          "voice": "ko-KR-HyunsuMultilingualNeural",
+          "pitch": "-18Hz",
+          "rate": "-10%"
+        },
+        "ko": {
+          "voice": "ko-KR-InJoonNeural",
+          "pitch": "-15Hz",
+          "rate": "-8%"
+        },
+        "kokoro": "am_onyx"
+      }
+    },
+    "mom": {
+      "name": "Mẹ của Minh",
+      "tag": "Mẹ",
+      "tag_color": "#be185d",
+      "gender": "female",
+      "figure": null,
+      "voice": {
+        "vi": {
+          "voice": "vi-VN-HoaiMyNeural",
+          "pitch": "-14Hz",
+          "rate": "-10%"
+        },
+        "en": "en-US-JennyNeural",
+        "kokoro": "af_heart"
+      }
+    },
+    "officer": {
+      "name": "Nhân viên xuất nhập cảnh",
+      "tag": "Nhân viên",
+      "tag_color": "#0f2a5f",
+      "gender": "male",
+      "figure": null,
+      "voice": {
+        "en": {
+          "voice": "ko-KR-HyunsuMultilingualNeural",
+          "rate": "-4%"
+        },
+        "ko": "ko-KR-InJoonNeural",
+        "kokoro": "am_michael"
+      }
+    },
+    "phone": {
+      "name": "Ứng dụng dịch trên điện thoại",
+      "tag": "Ứng dụng dịch",
+      "tag_color": "#2563eb",
+      "gender": "female",
+      "figure": null,
+      "voice": {
+        "en": {
+          "voice": "en-US-MichelleNeural",
+          "rate": "-6%",
+          "pitch": "+6Hz"
+        },
+        "kokoro": "af_bella"
+      }
+    },
+    "tourist_f": {
+      "name": "Khách du lịch (cô gái Úc)",
+      "tag": "Khách",
+      "tag_color": "#0284c7",
+      "gender": "female",
+      "figure": null,
+      "voice": {
+        "en": "en-AU-NatashaNeural",
+        "kokoro": "af_bella"
+      }
+    },
+    "tourist_m": {
+      "name": "Khách du lịch (chàng trai Anh)",
+      "tag": "Khách",
+      "tag_color": "#15803d",
+      "gender": "male",
+      "figure": null,
+      "voice": {
+        "en": "en-GB-RyanNeural",
+        "kokoro": "bm_george"
+      }
+    }
+  }
+}

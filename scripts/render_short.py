@@ -1,9 +1,9 @@
 """Deterministic 3D Stickman Short-Video Renderer (9:16 MP4 + TTS + SFX + SRT + Contact Sheet).
 
 Usage:
-    python scripts/render_short.py episodes/ep01-funny-vs-fun.json
-    python scripts/render_short.py episodes/ep01-funny-vs-fun.json --draft
-    python scripts/render_short.py episodes/ep01-funny-vs-fun.json --en-provider kokoro
+    python scripts/render_short.py episodes/tnn01-la-thu-gui-ba-lan.json
+    python scripts/render_short.py episodes/tnn01-la-thu-gui-ba-lan.json --draft
+    python scripts/render_short.py episodes/tnn01-la-thu-gui-ba-lan.json --en-provider kokoro
 """
 from __future__ import annotations
 
@@ -19,15 +19,52 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 STUDIO_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
+import staging
 from critique_sheet import build_contact_sheet
-from sfx_synth import ensure_bgm_bed, ensure_sfx_pack
-from tts_engine import display_text, probe_duration, synthesize_mixed_line
+from sfx_synth import BGM_STYLES, ensure_bgm, ensure_bgm_bed, ensure_sfx_pack
+from tts_engine import VoiceCast, display_text, probe_duration, split_mixed_segments, synthesize_mixed_line
+
+
+def load_voice_cast(episode: Dict[str, Any]) -> VoiceCast:
+    """Loads the episode's characters and checks every voice line before any TTS call,
+    so a typo in a speaker id or voice setting fails in a second, not mid-render."""
+    cast = VoiceCast.load(episode)
+    errors: List[str] = []
+    warnings: List[str] = []
+    used: Dict[tuple, str] = {}
+    for beat in episode.get("beats", []):
+        for ln in beat.get("voice_lines", []):
+            speaker = ln.get("speaker", "narrator")
+            lang = (ln.get("lang") or "vi").lower()
+            for seg_lang, seg_text in split_mixed_segments(ln.get("tts_text") or ln.get("text", ""), lang):
+                try:
+                    choice = cast.resolve(speaker, seg_lang)
+                except ValueError as exc:
+                    errors.append(f"beat '{beat.get('id')}': {exc}")
+                    continue
+                used[(speaker, seg_lang)] = choice.describe()
+                # A Multilingual voice from another locale guesses the language from the text:
+                # short pieces ("Ủa, đi", "hả anh?") come out in the wrong language or tone.
+                if not choice.primary.lower().startswith(seg_lang + "-") and len(seg_text.split()) < 5:
+                    warnings.append(
+                        f"beat '{beat.get('id')}': {speaker} reads \"{seg_text}\" ({seg_lang}) with "
+                        f"{choice.primary}; pieces under 5 words may be misread. Lengthen it or move "
+                        "{English} words to their own line."
+                    )
+    if errors:
+        raise ValueError("Voice cast errors:\n  " + "\n  ".join(dict.fromkeys(errors)))
+    print("      Cast:")
+    for (speaker, lang), desc in sorted(used.items()):
+        print(f"        {speaker:10} {lang}  {desc}   · {cast.name(speaker)}")
+    for w in dict.fromkeys(warnings):
+        print(f"      [WARN] {w}")
+    return cast
 
 
 def _find_free_port() -> int:
@@ -37,6 +74,14 @@ def _find_free_port() -> int:
 
 
 class _QuietHandler(http.server.SimpleHTTPRequestHandler):
+    # Windows can map .js to text/plain in the registry, which browsers refuse for ES modules
+    extensions_map = {
+        **http.server.SimpleHTTPRequestHandler.extensions_map,
+        ".js": "text/javascript",
+        ".mjs": "text/javascript",
+        ".json": "application/json",
+    }
+
     def log_message(self, format: str, *args: Any) -> None:
         return
 
@@ -59,6 +104,36 @@ def _format_srt_ts(sec: float) -> str:
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
+ENV_FPS = 50  # loudness samples per second for lip sync
+
+
+def loudness_envelope(wav_path: Path) -> List[float]:
+    """Per-20ms loudness (0..1, peak-normalized) of a mono 16-bit TTS wav: drives the mouth."""
+    import array
+    import math
+    import wave
+
+    with wave.open(str(wav_path), "rb") as w:
+        if w.getsampwidth() != 2:
+            return []
+        rate, ch = w.getframerate(), w.getnchannels()
+        data = array.array("h", w.readframes(w.getnframes()))
+    if ch > 1:
+        data = data[::ch]
+    hop = max(1, rate // ENV_FPS)
+    rms = []
+    for i in range(0, len(data), hop):
+        chunk = data[i:i + hop]
+        if not chunk:
+            break
+        rms.append(math.sqrt(sum(x * x for x in chunk) / len(chunk)))
+    peak = max(rms) if rms else 0
+    if peak <= 0:
+        return [0.0] * len(rms)
+    # soft knee so quiet consonants still move the lips a little
+    return [round(min(1.0, (v / peak) ** 0.6), 2) for v in rms]
+
+
 def build_audio_and_timeline(
     episode: Dict[str, Any],
     cache_dir: Path,
@@ -68,8 +143,12 @@ def build_audio_and_timeline(
     tts_cache = cache_dir / "tts"
     sfx_cache = cache_dir / "sfx"
     sfx_paths = ensure_sfx_pack(sfx_cache)
+    cast = load_voice_cast(episode)
 
     resolved = json.loads(json.dumps(episode))
+    # Blocking: walk paths around furniture and people, and beats long enough to finish walking
+    for warning in staging.annotate(resolved):
+        print(f"      [WARN staging] {warning}")
     audio_events: List[Dict[str, Any]] = []
     sfx_events: List[Dict[str, Any]] = []
 
@@ -103,14 +182,20 @@ def build_audio_and_timeline(
         # Synthesize each spoken line in the beat
         for ln in beat.get("voice_lines", []):
             spoken_text = ln.get("tts_text") or ln["text"]
+            speaker = ln.get("speaker", "narrator")
             wav_path, dur, cached, segments = synthesize_mixed_line(
                 text=spoken_text,
                 lang=ln.get("lang", "vi"),
-                speaker=ln.get("speaker", "narrator"),
+                speaker=speaker,
                 cache_dir=tts_cache,
                 tempo=ln.get("tempo"),
                 en_provider=en_provider,
+                cast=cast,
             )
+            # Which on-stage 3D character moves its mouth for this line (None = off-screen voice)
+            ln["figure"] = cast.figure(speaker)
+            if resolved.get("name_tags") and cast.tag(speaker):
+                ln["tag"], ln["tag_color"] = cast.tag(speaker)
             ln["text"] = display_text(ln["text"])
             if ln.get("subtitle"):
                 ln["subtitle"] = display_text(ln["subtitle"])
@@ -120,6 +205,7 @@ def build_audio_and_timeline(
             print(f"      [TTS {tag}] ({ln.get('lang','vi')}/{ln.get('speaker','narrator')}, {dur:.2f}s) {ln['text'][:52]}")
             if mix:
                 print(f"                  {mix}")
+            ln["env"] = loudness_envelope(Path(wav_path))
             ln["start"] = round(line_cursor, 4)
             ln["end"] = round(line_cursor + dur, 4)
             audio_events.append({"path": wav_path, "start": line_cursor, "volume": 1.0})
@@ -133,7 +219,27 @@ def build_audio_and_timeline(
         cursor = beat_end
 
     resolved["total_duration"] = round(cursor, 4)
+    resolved["music_segments"] = music_segments(resolved)
     return resolved, audio_events, sfx_events
+
+
+def music_segments(resolved: Dict[str, Any]) -> List[Dict[str, Any]] | None:
+    """Background music per stretch of beats: a beat's "music" ("upbeat" | "romance" | "none")
+    holds until another beat changes it. None = the episode never sets music (classic bed)."""
+    beats = resolved["beats"]
+    if "music" not in resolved and not any("music" in b for b in beats):
+        return None
+    style = resolved.get("music", "upbeat")
+    segs: List[Dict[str, Any]] = []
+    for b in beats:
+        style = b.get("music", style)
+        if style not in (*BGM_STYLES, "none"):
+            raise ValueError(f"beat '{b.get('id')}': music must be one of {', '.join((*BGM_STYLES, 'none'))}")
+        if segs and segs[-1]["style"] == style:
+            segs[-1]["end"] = b["end"]
+        else:
+            segs.append({"style": style, "start": b["start"], "end": b["end"]})
+    return [sg for sg in segs if sg["style"] != "none"]
 
 
 def mix_master_audio(
@@ -144,22 +250,50 @@ def mix_master_audio(
     cache_dir: Path,
     out_wav: Path,
     bgm_volume: float = 0.14,
+    music: List[Dict[str, Any]] | None = None,
 ) -> Path:
     """Mixes voiceover + timed SFX + quiet procedural BGM and normalizes to -16 LUFS."""
-    bgm_path = ensure_bgm_bed(cache_dir / "sfx", total_duration)
-
     cmd: List[str] = ["ffmpeg", "-y", "-v", "error"]
-    cmd.extend(["-i", str(bgm_path)])
+    filters: List[str] = []
+    mix_labels: List[str] = []
+    n_inputs = 0
+    if music is None:
+        # Classic single upbeat bed, trimmed to the video and kept gently under narration
+        cmd.extend(["-i", str(ensure_bgm_bed(cache_dir / "sfx", total_duration))])
+        filters.append(f"[0:a]atrim=0:{total_duration:.3f},volume={bgm_volume:.3f}[bgm]")
+        mix_labels.append("[bgm]")
+        n_inputs = 1
+    else:
+        # One bed per music stretch, cut from the same timeline position with short fades
+        for i, seg in enumerate(music):
+            cmd.extend(["-i", str(ensure_bgm(cache_dir / "sfx", seg["style"], total_duration))])
+            s0, s1 = seg["start"], seg["end"]
+            length = max(0.05, s1 - s0)
+            fade_in = 0.0 if s0 <= 0.01 else 0.25
+            fade_out = 0.0 if s1 >= total_duration - 0.01 else min(0.35, length / 3)
+            chain = f"[{i}:a]atrim={s0:.3f}:{s1:.3f},asetpts=PTS-STARTPTS"
+            if fade_in:
+                chain += f",afade=t=in:d={fade_in}"
+            if fade_out:
+                chain += f",afade=t=out:st={length - fade_out:.3f}:d={fade_out:.3f}"
+            delay = int(round(s0 * 1000))
+            vol = bgm_volume * (1.25 if seg["style"] == "romance" else 1.0)
+            chain += f",adelay={delay}|{delay},volume={vol:.3f}[bgm{i}]"
+            filters.append(chain)
+            mix_labels.append(f"[bgm{i}]")
+        n_inputs = len(music)
+        if not music:
+            # Whole episode silent: a silent bed keeps the mix the right length
+            cmd.extend(["-f", "lavfi", "-t", f"{total_duration:.3f}", "-i", "anullsrc=r=48000:cl=mono"])
+            filters.append("[0:a]anull[bgm0]")
+            mix_labels.append("[bgm0]")
+            n_inputs = 1
+
     all_events = audio_events + sfx_events
     for ev in all_events:
         cmd.extend(["-i", str(ev["path"])])
 
-    filters: List[str] = []
-    # Trim BGM to exact video length and keep gently under narration
-    filters.append(f"[0:a]atrim=0:{total_duration:.3f},volume={bgm_volume:.3f}[bgm]")
-
-    mix_labels = ["[bgm]"]
-    for idx, ev in enumerate(all_events, start=1):
+    for idx, ev in enumerate(all_events, start=n_inputs):
         delay_ms = max(0, int(round(ev["start"] * 1000)))
         vol = float(ev.get("volume", 1.0))
         lbl = f"[a{idx}]"
@@ -167,8 +301,8 @@ def mix_master_audio(
         mix_labels.append(lbl)
 
     filters.append(
-        f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:dropout_transition=0:normalize=0,"
-        f"atrim=0:{total_duration:.3f},"
+        f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=longest:dropout_transition=0:normalize=0,"
+        f"asetpts=N/SR/TB,apad,atrim=0:{total_duration:.3f},"
         "loudnorm=I=-16:TP=-1.5:LRA=11[out]"
     )
 
@@ -291,11 +425,14 @@ def render_video(
         sfx_events=sfx_events,
         cache_dir=cache_dir,
         out_wav=master_wav,
+        music=resolved.get("music_segments"),
     )
     write_srt(resolved, out_dir / "subtitles.srt")
 
     total_frames = int(round(total_dur * fps))
     final_mp4 = out_dir / "final.mp4"
+    # Encode into a temp file: a failed render must never replace the last good final.mp4.
+    partial_mp4 = out_dir / "final.partial.mp4"
     print(f"[3/4] Rendering {total_frames} deterministic 3D frames via Playwright + FFmpeg...")
 
     server, port = _start_static_server(STUDIO_ROOT)
@@ -331,7 +468,7 @@ def render_video(
         "-movflags",
         "+faststart",
         "-shortest",
-        str(final_mp4),
+        str(partial_mp4),
     ]
 
     ff_proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE)
@@ -355,19 +492,32 @@ def render_video(
             for frame_idx in range(total_frames):
                 t = frame_idx / fps
                 page.evaluate("(ts) => window.__renderAt(ts)", t)
-                jpg_bytes = page.screenshot(type="jpeg", quality=92)
+                try:
+                    jpg_bytes = page.screenshot(type="jpeg", quality=92)
+                except PlaywrightTimeoutError:
+                    # A stalled GPU (sleep, lock screen) can miss one capture; retry once.
+                    print(f"      ... frame {frame_idx}: screenshot timed out, retrying")
+                    page.evaluate("(ts) => window.__renderAt(ts)", t)
+                    jpg_bytes = page.screenshot(type="jpeg", quality=92, timeout=120000)
                 ff_proc.stdin.write(jpg_bytes)
                 if frame_idx > 0 and frame_idx % (fps * 5) == 0:
                     pct = (frame_idx / total_frames) * 100
                     print(f"      ... {frame_idx}/{total_frames} frames ({pct:.0f}%)")
 
             browser.close()
+        rendered_all = True
+    except BaseException:
+        rendered_all = False
+        raise
     finally:
         ff_proc.stdin.close()
         ret = ff_proc.wait()
         server.shutdown()
+        if not rendered_all or ret != 0:
+            partial_mp4.unlink(missing_ok=True)
         if ret != 0:
             raise RuntimeError(f"FFmpeg exited with code {ret}")
+    partial_mp4.replace(final_mp4)
 
     print("[4/4] Generating 3x3 Critique Contact Sheet...")
     sheet_path = out_dir / "contact_sheet.jpg"
@@ -387,7 +537,7 @@ def render_video(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Render an OPIc 3D Stickman short video (9:16).")
-    parser.add_argument("episode", help="Path to episode JSON (e.g. episodes/ep01-funny-vs-fun.json)")
+    parser.add_argument("episode", help="Path to episode JSON (e.g. episodes/tnn01-la-thu-gui-ba-lan.json)")
     parser.add_argument("--draft", action="store_true", help="Faster 720x1280 preview render")
     parser.add_argument("--fps", type=int, default=30, help="Frames per second (default: 30)")
     parser.add_argument("--en-provider", choices=["edge", "kokoro"], default="edge", help="English TTS provider")

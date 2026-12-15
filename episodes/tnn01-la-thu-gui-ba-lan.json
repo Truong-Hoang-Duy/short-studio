@@ -1,0 +1,903 @@
+{
+  "staging": "facing",
+  "id": "tnn01-la-thu-gui-ba-lan",
+  "title": "Tòa nhà nhỏ ở Seoul · Tập 1: Lá thư gửi bà Lan",
+  "series_title": "Tòa nhà nhỏ ở Seoul",
+  "series_subtitle": "A LITTLE BUILDING IN SEOUL",
+  "episode_title": "Tập 1 · Lá thư gửi bà Lan",
+  "topic_badge": "Tòa nhà nhỏ ở Seoul · Tập 1",
+  "hud_mode": "story",
+  "set": "vn_home",
+  "name_tags": true,
+  "music": "none",
+  "cast": {
+    "minh": {
+      "slot": "left",
+      "look": "learner"
+    },
+    "mom": {
+      "slot": "right",
+      "look": "mom",
+      "tag": "Mẹ Minh"
+    },
+    "park": {
+      "slot": "center",
+      "look": "park",
+      "tag": "Ông Park · chủ nhà"
+    },
+    "park_vi": {
+      "preset": "park",
+      "figure": "park",
+      "tag": "Ông Park · chủ nhà",
+      "voice": {
+        "vi": {
+          "voice": "vi-VN-NamMinhNeural",
+          "pitch": "-16Hz",
+          "rate": "-8%"
+        }
+      }
+    }
+  },
+  "beats": [
+    {
+      "id": "task",
+      "camera": "two_shot",
+      "cut": true,
+      "lead_pad": 0.45,
+      "tail_pad": 0.3,
+      "set": "vn_home",
+      "location": [
+        "Hà Nội",
+        "5:00 sáng"
+      ],
+      "fx": [
+        "fade_in"
+      ],
+      "music": "romance",
+      "minh": {
+        "pose": "idle",
+        "emotion": "confused",
+        "x": 0.17,
+        "z": -0.02,
+        "hold": "suitcase"
+      },
+      "mom": {
+        "pose": "give",
+        "emotion": "sad",
+        "x": -0.23,
+        "z": -0.01,
+        "hold": "letter"
+      },
+      "park": {
+        "hidden": true,
+        "x": 3.37,
+        "z": -0.4
+      },
+      "voice_lines": [
+        {
+          "lang": "vi",
+          "speaker": "mom",
+          "text": "Bà dặn: đưa lá thư này tận tay bà Lan.",
+          "translation": "Grandma said: give this letter to Lan, in person."
+        }
+      ]
+    },
+    {
+      "id": "letter",
+      "camera": "left_close",
+      "cut": true,
+      "lead_pad": 0.7,
+      "tail_pad": 0.45,
+      "set": "vn_home",
+      "insert": "letter",
+      "minh": {
+        "pose": "give",
+        "emotion": "sad",
+        "x": 0.17,
+        "z": -0.02,
+        "hold": "letter"
+      },
+      "mom": {
+        "pose": "idle",
+        "emotion": "sad",
+        "x": -0.23,
+        "z": -0.01
+      },
+      "park": {
+        "hidden": true,
+        "x": 3.37,
+        "z": -0.4
+      },
+      "voice_lines": [
+        {
+          "lang": "vi",
+          "speaker": "minh",
+          "text": "Ba mươi năm rồi mẹ...",
+          "translation": "It's been thirty years, Mom..."
+        }
+      ]
+    },
+    {
+      "id": "hug",
+      "camera": "two_shot",
+      "cut": true,
+      "lead_pad": 0.5,
+      "tail_pad": 0.5,
+      "set": "vn_home",
+      "mood": "sad",
+      "fx": [
+        "fade_out"
+      ],
+      "minh": {
+        "pose": "hug",
+        "emotion": "sad",
+        "x": 0.5,
+        "z": -0.04,
+        "hold": "letter"
+      },
+      "mom": {
+        "pose": "hug",
+        "emotion": "sad",
+        "x": -0.54,
+        "z": 0.0
+      },
+      "park": {
+        "hidden": true,
+        "x": 3.37,
+        "z": -0.4
+      },
+      "voice_lines": [
+        {
+          "lang": "vi",
+          "speaker": "mom",
+          "text": "Bà chờ cả đời rồi. Con đi đi.",
+          "translation": "She waited her whole life. Go."
+        }
+      ]
+    },
+    {
+      "id": "intro",
+      "camera": "two_shot",
+      "cut": true,
+      "lead_pad": 0,
+      "tail_pad": 0,
+      "set": "vn_home",
+      "fx": [
+        "brand_intro"
+      ],
+      "brand": {
+        "series": "Tòa nhà nhỏ ở Seoul",
+        "episode": "Tập 1 · Lá thư gửi bà Lan"
+      },
+      "min_duration": 2.1,
+      "music": "upbeat",
+      "sfx": [
+        {
+          "name": "brand_sting",
+          "offset": 0.05,
+          "volume": 0.75
+        }
+      ],
+      "minh": {
+        "hidden": true,
+        "x": 4.12,
+        "z": -0.42
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "hidden": true,
+        "x": 3.37,
+        "z": -0.4
+      }
+    },
+    {
+      "id": "flight",
+      "camera": "sky_wide",
+      "cut": true,
+      "lead_pad": 0,
+      "tail_pad": 0,
+      "set": "sky_flight",
+      "location": "Hà Nội → Seoul",
+      "min_duration": 1.7,
+      "fx": [
+        "fade_out"
+      ],
+      "sfx": [
+        {
+          "name": "plane",
+          "offset": 0.0,
+          "volume": 0.8
+        }
+      ],
+      "minh": {
+        "hidden": true,
+        "x": 4.12,
+        "z": -0.42
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "hidden": true,
+        "x": 3.37,
+        "z": -0.4
+      }
+    },
+    {
+      "id": "alley",
+      "camera": "establish",
+      "cut": true,
+      "lead_pad": 0,
+      "tail_pad": 0.22,
+      "set": "seoul_street",
+      "location": [
+        "Seoul",
+        "11 giờ đêm"
+      ],
+      "fx": [
+        "fade_in"
+      ],
+      "music": "none",
+      "sfx": [
+        {
+          "name": "crickets",
+          "offset": 0.3,
+          "volume": 0.35
+        }
+      ],
+      "minh": {
+        "pose": "drag",
+        "emotion": "tired",
+        "x": 0.27,
+        "z": -0.22,
+        "hold": "suitcase",
+        "from": {
+          "x": -2.58,
+          "z": 0.28
+        }
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "hidden": true,
+        "x": 3.37,
+        "z": -0.4
+      }
+    },
+    {
+      "id": "still_here",
+      "camera": {
+        "pos": [
+          -0.9,
+          1.35,
+          1.7
+        ],
+        "drift": [
+          0.05,
+          0.12,
+          -0.25
+        ],
+        "target": [
+          -0.3,
+          2.45,
+          -2.3
+        ],
+        "fov": 44
+      },
+      "cut": true,
+      "lead_pad": 1.0,
+      "tail_pad": 0.5,
+      "set": "seoul_street",
+      "insert": "photo",
+      "insert_caption": "Seoul, 1996",
+      "music": "romance",
+      "sfx": [
+        {
+          "name": "sparkle",
+          "offset": 0.1,
+          "volume": 0.3
+        }
+      ],
+      "minh": {
+        "pose": "give",
+        "emotion": "happy",
+        "x": 0.27,
+        "z": -0.22,
+        "hold": "photo"
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "hidden": true,
+        "x": 3.37,
+        "z": -0.4
+      },
+      "voice_lines": [
+        {
+          "lang": "en",
+          "speaker": "minh",
+          "text": "It's still here.",
+          "translation": "Quán vẫn còn đây."
+        }
+      ]
+    },
+    {
+      "id": "door37",
+      "camera": "follow_wide",
+      "cut": true,
+      "lead_pad": 0,
+      "tail_pad": 0.1,
+      "set": "seoul_street",
+      "music": "upbeat",
+      "sfx": [
+        {
+          "name": "door",
+          "offset": 0.0,
+          "volume": 0.55
+        }
+      ],
+      "minh": {
+        "pose": "idle",
+        "emotion": "confused",
+        "x": 0.27,
+        "z": -0.22,
+        "hold": "suitcase"
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "pose": "idle",
+        "emotion": "happy",
+        "x": 0.47,
+        "z": -0.5,
+        "from": {
+          "x": 1.72,
+          "z": -2.05
+        }
+      }
+    },
+    {
+      "id": "xin_chao",
+      "camera": "center_close",
+      "cut": true,
+      "lead_pad": 0.2,
+      "tail_pad": 0.25,
+      "set": "seoul_street",
+      "minh": {
+        "pose": "idle",
+        "emotion": "confused",
+        "x": 0.27,
+        "z": -0.22,
+        "hold": "suitcase"
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "pose": "wave",
+        "emotion": "happy",
+        "x": 0.47,
+        "z": -0.5
+      },
+      "voice_lines": [
+        {
+          "lang": "vi",
+          "speaker": "park_vi",
+          "text": "Xin chào!",
+          "translation": "Hello!"
+        }
+      ]
+    },
+    {
+      "id": "you_speak",
+      "camera": "left_close",
+      "cut": true,
+      "lead_pad": 0.12,
+      "tail_pad": 0.22,
+      "set": "seoul_street",
+      "minh": {
+        "pose": "shocked",
+        "emotion": "shocked",
+        "x": 0.27,
+        "z": -0.22,
+        "hold": "suitcase"
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "pose": "idle",
+        "emotion": "happy",
+        "x": 0.47,
+        "z": -0.5
+      },
+      "voice_lines": [
+        {
+          "lang": "en",
+          "speaker": "minh",
+          "text": "You speak Vietnamese?",
+          "translation": "Bác nói được tiếng Việt ạ?"
+        }
+      ]
+    },
+    {
+      "id": "only_that",
+      "camera": "center_close",
+      "cut": true,
+      "lead_pad": 0.12,
+      "tail_pad": 0.22,
+      "set": "seoul_street",
+      "sfx": [
+        {
+          "name": "boing",
+          "offset": 0.9,
+          "volume": 0.45
+        }
+      ],
+      "minh": {
+        "pose": "idle",
+        "emotion": "confused",
+        "x": 0.27,
+        "z": -0.22,
+        "hold": "suitcase"
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "pose": "shrug",
+        "emotion": "cool",
+        "x": 0.47,
+        "z": -0.5
+      },
+      "voice_lines": [
+        {
+          "lang": "ko",
+          "speaker": "park",
+          "text": "그 말만 알아.",
+          "translation": "Tôi chỉ biết mỗi câu đó."
+        }
+      ]
+    },
+    {
+      "id": "climb",
+      "camera": "follow_wide",
+      "cut": true,
+      "lead_pad": 0,
+      "tail_pad": 0.22,
+      "set": "stairwell",
+      "sfx": [
+        {
+          "name": "steps",
+          "offset": 0.0,
+          "volume": 0.7
+        }
+      ],
+      "minh": {
+        "pose": "drag",
+        "emotion": "sweat",
+        "x": 0.35,
+        "on_stairs": true,
+        "move_dur": 2.7,
+        "hold": "suitcase",
+        "from": {
+          "x": -1.0
+        }
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "pose": "idle",
+        "emotion": "happy",
+        "x": 1.75,
+        "on_stairs": true,
+        "move_dur": 2.6,
+        "from": {
+          "x": -1.55
+        }
+      }
+    },
+    {
+      "id": "slow",
+      "camera": "center_close",
+      "cut": true,
+      "lead_pad": 0.12,
+      "tail_pad": 0.22,
+      "set": "stairwell",
+      "minh": {
+        "pose": "tired",
+        "emotion": "sweat",
+        "x": 0.35,
+        "on_stairs": true,
+        "hold": "suitcase"
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "pose": "point_up",
+        "emotion": "cool",
+        "x": 1.75,
+        "on_stairs": true
+      },
+      "voice_lines": [
+        {
+          "lang": "ko",
+          "speaker": "park",
+          "text": "젊은 사람이 왜 이렇게 느려?",
+          "translation": "Thanh niên gì mà chậm thế?"
+        }
+      ]
+    },
+    {
+      "id": "seventy",
+      "camera": "left_close",
+      "cut": true,
+      "lead_pad": 0.12,
+      "tail_pad": 0.22,
+      "set": "stairwell",
+      "sfx": [
+        {
+          "name": "boing",
+          "offset": 0.2,
+          "volume": 0.4
+        }
+      ],
+      "minh": {
+        "pose": "tired",
+        "emotion": "sweat",
+        "x": 0.35,
+        "on_stairs": true,
+        "hold": "suitcase"
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "pose": "idle",
+        "emotion": "happy",
+        "x": 1.75,
+        "on_stairs": true
+      },
+      "voice_lines": [
+        {
+          "lang": "en",
+          "speaker": "minh",
+          "text": "How... are you... seventy?",
+          "translation": "Sao bác... bảy mươi tuổi... mà khỏe vậy?"
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "camera": "left_close",
+      "cut": true,
+      "lead_pad": 0.45,
+      "tail_pad": 0.22,
+      "set": "rooftop_night",
+      "location": [
+        "Sân thượng",
+        "phòng số 2"
+      ],
+      "minh": {
+        "pose": "give",
+        "emotion": "confident",
+        "x": -0.23,
+        "z": -0.97,
+        "hold": "photo"
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "pose": "idle",
+        "emotion": "happy",
+        "x": -0.03,
+        "z": -0.7
+      },
+      "voice_lines": [
+        {
+          "lang": "en",
+          "speaker": "minh",
+          "text": "Excuse me... do you know Lan?",
+          "translation": "Cho cháu hỏi... bác có biết bà Lan không ạ?"
+        }
+      ]
+    },
+    {
+      "id": "freeze",
+      "camera": "center_close",
+      "cut": true,
+      "lead_pad": 0,
+      "tail_pad": 0,
+      "set": "rooftop_night",
+      "music": "none",
+      "mood": "sad",
+      "min_duration": 1.6,
+      "sfx": [
+        {
+          "name": "drama_piano",
+          "offset": 0.05,
+          "volume": 0.55
+        }
+      ],
+      "minh": {
+        "pose": "give",
+        "emotion": "confused",
+        "x": -0.23,
+        "z": -0.97,
+        "hold": "photo"
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "pose": "shocked",
+        "emotion": "sad",
+        "x": -0.03,
+        "z": -0.7
+      }
+    },
+    {
+      "id": "tomorrow",
+      "camera": "center_close",
+      "cut": true,
+      "lead_pad": 0.35,
+      "tail_pad": 0.22,
+      "set": "rooftop_night",
+      "mood": "sad",
+      "minh": {
+        "pose": "idle",
+        "emotion": "confused",
+        "x": -0.23,
+        "z": -0.97,
+        "hold": "letter"
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "pose": "idle",
+        "emotion": "sad",
+        "x": -0.03,
+        "z": -0.7
+      },
+      "voice_lines": [
+        {
+          "lang": "ko",
+          "speaker": "park",
+          "text": "...내일 얘기하자.",
+          "translation": "...Mai nói chuyện."
+        }
+      ]
+    },
+    {
+      "id": "leaves",
+      "camera": {
+        "pos": [
+          0.2,
+          1.75,
+          4.3
+        ],
+        "drift": [
+          0.0,
+          0.0,
+          -0.25
+        ],
+        "target": [
+          -0.35,
+          1.25,
+          -1.0
+        ],
+        "fov": 44
+      },
+      "cut": true,
+      "lead_pad": 1.4,
+      "tail_pad": 0.4,
+      "set": "rooftop_night",
+      "music": "romance",
+      "mood": "sad",
+      "fx": [
+        "fade_out"
+      ],
+      "minh": {
+        "pose": "give",
+        "emotion": "sad",
+        "x": -0.23,
+        "z": -0.97,
+        "hold": "letter"
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "pose": "idle",
+        "emotion": "sad",
+        "x": 2.07,
+        "z": -0.1,
+        "move_delay": 0.2
+      },
+      "voice_lines": [
+        {
+          "lang": "vi",
+          "speaker": "minh",
+          "text": "Bà ơi... ông ấy biết bà Lan.",
+          "translation": "Grandma... he knows Lan."
+        }
+      ]
+    },
+    {
+      "id": "cafe_dark",
+      "camera": "establish",
+      "cut": true,
+      "lead_pad": 0,
+      "tail_pad": 0,
+      "set": "cafe_night",
+      "location": [
+        "LAN CAFÉ",
+        "cùng lúc đó"
+      ],
+      "music": "none",
+      "fx": [
+        "fade_in",
+        "night"
+      ],
+      "min_duration": 1.9,
+      "sfx": [
+        {
+          "name": "pop",
+          "offset": 0.7,
+          "volume": 0.35
+        }
+      ],
+      "minh": {
+        "hidden": true,
+        "x": 4.12,
+        "z": -0.42
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "pose": "hand_on_heart",
+        "emotion": "sad",
+        "x": 0.12,
+        "z": -0.85
+      }
+    },
+    {
+      "id": "same_photo",
+      "camera": "photo_push",
+      "cut": true,
+      "lead_pad": 0.9,
+      "tail_pad": 0,
+      "set": "cafe_night",
+      "mood": "sad",
+      "freeze_at": 2.7,
+      "min_duration": 4.8,
+      "fx": [
+        "to_be_continued",
+        "night"
+      ],
+      "night_at": "50% 50%",
+      "night_radius": 40,
+      "sfx": [
+        {
+          "name": "drama_piano",
+          "offset": 0.1,
+          "volume": 0.65
+        },
+        {
+          "name": "whoosh",
+          "offset": 2.9800000000000004,
+          "volume": 0.7
+        },
+        {
+          "name": "zoom_hit",
+          "offset": 3.02,
+          "volume": 0.85
+        }
+      ],
+      "minh": {
+        "hidden": true,
+        "x": 4.12,
+        "z": -0.42
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "pose": "hand_on_heart",
+        "emotion": "sad",
+        "x": 0.12,
+        "z": -0.85
+      },
+      "voice_lines": [
+        {
+          "lang": "vi",
+          "speaker": "park_vi",
+          "text": "Hạnh...",
+          "translation": "(Hạnh: bà nội của Minh)"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "camera": "two_shot",
+      "cut": true,
+      "lead_pad": 0,
+      "tail_pad": 0,
+      "set": "cafe_night",
+      "fx": [
+        "brand_outro"
+      ],
+      "brand": {
+        "next": "Tập 2: Bà Lan chỉ nói tiếng Việt"
+      },
+      "music": "romance",
+      "min_duration": 4.0,
+      "sfx": [
+        {
+          "name": "brand_sting",
+          "offset": 0.05,
+          "volume": 0.6
+        }
+      ],
+      "minh": {
+        "hidden": true,
+        "x": 4.12,
+        "z": -0.42
+      },
+      "mom": {
+        "hidden": true,
+        "x": 2.62,
+        "z": -0.36
+      },
+      "park": {
+        "hidden": true,
+        "x": 3.37,
+        "z": -0.4
+      }
+    }
+  ]
+}

@@ -11,6 +11,7 @@ Use this skill when writing episode JSON scripts (`episodes/*.json`) or adding c
 - **0.0–3.5s Hook:** Start mid-action with a relatable exam mishap or cringe Vietlish sentence. Zero "Hello everyone" intros.
 - **Beat length:** Keep each beat between `2.2s` and `5.5s`. Change either the camera angle, lighting mood, or 3D prop on every beat.
 - **Audio leads visuals:** Let TTS audio determine exact beat durations (`render_short.py` measures every clip with `ffprobe`), plus tight comedy pauses (`0.18s–0.35s`) before punchlines.
+- **Speakers are characters:** `voice_lines[].speaker` is a character id from `cast/characters.json` or the episode's `"cast"` (README §4). Run `python scripts/voices.py check <episode>` after writing; fix every `[WARN]` (characters with a Multilingual voice need full Vietnamese sentences, English on its own line).
 
 ## Camera Preset Grammar
 - `establishing`: Wide two-shot across the exam desk/cafe table, gentle slow push-in.
