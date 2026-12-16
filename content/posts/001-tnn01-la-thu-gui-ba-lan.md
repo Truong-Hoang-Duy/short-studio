@@ -70,5 +70,5 @@ Bạn đoán ông Park là gì của bà Lan? Thử trả lời bằng tiếng A
 
 **Bình luận đầu tiên (ghim lên đầu):**
 ```text
-Luyện nói tiếng Anh mỗi ngày cùng 65 chủ đề OPIc miễn phí tại đây nhé: https://opicpractice.com/
+Luyện nói tiếng Anh mỗi ngày cùng 80 chủ đề OPIc miễn phí tại đây nhé: https://opicpractice.com/
 ```

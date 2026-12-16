@@ -28,5 +28,5 @@ Bạn hay gặp khó ở chủ đề OPIc nào nhất (Nhà cửa, Công việc,
 ## Bình luận đầu tiên (chỉ dùng trên Fanpage hoặc Group cho phép dẫn nguồn)
 
 ```text
-Mình có tổng hợp sẵn 65 chủ đề OPIc 4 mức (IL, IM, IH, AL) kèm bản nghe MP3 và phòng thi thử 15 câu miễn phí ở đây để mọi người tự luyện thêm: https://opicpractice.com/
+Mình có tổng hợp sẵn 80 chủ đề OPIc 4 mức (IL, IM, IH, AL) kèm bản nghe MP3 và phòng thi thử 15 câu miễn phí ở đây để mọi người tự luyện thêm: https://opicpractice.com/
 ```

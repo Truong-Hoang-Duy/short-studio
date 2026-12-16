@@ -11,7 +11,7 @@ Tài liệu dùng chung cho mọi kênh mạng xã hội (**YouTube**, **Faceboo
 | Tên thương hiệu | **OPIc Practice** |
 | Handle ưu tiên | `@opicpractice` *(dự phòng: `@opicpracticevn`, `@opicpracticeofficial`)* |
 | Website chính thức | `https://opicpractice.com/` |
-| Trang xem trước 65 chủ đề | `https://opicpractice.com/topics` |
+| Trang xem trước 80 chủ đề | `https://opicpractice.com/topics` |
 | Email liên hệ công khai | `opicpractice.team@gmail.com` *(tuyệt đối không công khai Gmail đăng nhập quản trị kênh)* |
 | Tuyên bố pháp lý bắt buộc | *OPIc Practice là nền tảng học tập độc lập, không trực thuộc, không được tài trợ hay bảo trợ bởi ACTFL hoặc Language Testing International (LTI).* |
 
@@ -22,9 +22,9 @@ Tài liệu dùng chung cho mọi kênh mạng xã hội (**YouTube**, **Faceboo
 Mọi tiêu đề, mô tả, bình luận ghim, chữ trên ảnh bìa, kịch bản lời thoại và phụ đề đều phải tuân thủ 6 nguyên tắc sau (được kiểm tự động bởi `python scripts/check_copy.py`):
 
 1. **Không dùng ký tự `&` trong tiếng Việt:** Luôn viết `"và"` hoặc dấu phẩy `,` để tự nhiên khi đọc và tốt cho tìm kiếm.
-2. **Không dùng dấu gạch ngang (`—`, `–`, hoặc ` - ` để ngắt vế):** Thay bằng dấu phẩy `,`, dấu hai chấm `:`, dấu ngoặc đơn `(...)`, dấu chấm giữa `·`, gạch đứng `|` hoặc viết chữ `"đến"` cho khoảng số.
+2. **Viết liền tự nhiên, không dùng ký tự ngắt vế (`—`, `–`, ` - `, `|`, `·`):** Trong tiêu đề, tên danh sách phát, mô tả và bài đăng, luôn viết thành câu liền mạch bằng dấu phẩy `,`, dấu hai chấm `:`, dấu ngoặc đơn `(...)` hoặc chữ `"đến"` cho khoảng số để dễ đọc và chuẩn tìm kiếm trên YouTube.
 3. **Không dùng từ `"AI"` hay `"trí tuệ nhân tạo"` ở nội dung hướng tới người học:** Thay bằng `"ứng dụng"`, `"nền tảng"`, `"nhận xét chi tiết"`, `"gợi ý nâng cấp"`, `"phân tích bài nói"`.
-4. **Không dùng các tuyên bố kiểu `"thật"`:** Tránh các cụm *"đề thi thật"*, *"phòng thi thật"*, *"kết quả thật"*, *"thi thật"*, *"y như thật"*, *"real exam/test/results"*. Thay bằng *"chủ đề đi thi gần đây"*, *"phòng thi thử 15 câu như ngày thi"*, *"mô phỏng sát kỳ thi OPIc"*, *"kết quả OPIc của học viên"*.
+4. **Không dùng các tuyên bố kiểu `"thật"`:** Tránh các cụm *"đề thi thật"*, *"phòng thi thật"*, *"kết quả thật"*, *"thi thật"*, *"y như thật"*, *"real exam/test/results"*. Thay bằng *"chủ đề đi thi gần đây"*, *"phòng thi thử 15 câu có bấm giờ"*, *"mô phỏng sát kỳ thi OPIc"*, *"kết quả OPIc của học viên"*.
 5. **Không dùng biểu tượng mang cảm giác tự động hóa:** Không dùng các emoji ✨ 🪄 🤖 hoặc các biểu tượng phép thuật/robot. Dùng biểu tượng trung tính, rõ nghĩa (✉️ 🎧 🎯 📌 👇) ở mức tiết chế.
 6. **Viết hoa chữ cái đầu cho tiêu đề tiếng Việt (sentence case):** Chỉ viết hoa chữ cái đầu câu và danh từ riêng (`OPIc`, `YouTube`, `TikTok`, `Facebook`, `MP3`, `PDF`, `Seoul`, `ACTFL`, `LTI`).
 

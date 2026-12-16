@@ -32,20 +32,21 @@ Hồ sơ chuẩn production cho kênh YouTube chính thức của **OPIc Practic
 
 ### Đường liên kết (Links)
 1. **Trang chủ OPIc Practice** → `https://opicpractice.com/`
-2. **Kho 65 chủ đề OPIc mẫu** → `https://opicpractice.com/topics`
+2. **Kho 80 chủ đề OPIc mẫu** → `https://opicpractice.com/topics`
 
 ### Mô tả kênh (Channel Description, giới hạn 1.000 ký tự)
 ```text
-OPIc Practice là kênh học tiếng Anh giao tiếp và nền tảng tự học, thi thử OPIc giúp bạn nâng band từ IL, IM lên IH và AL.
+OPIc Practice là kênh luyện nghe nói tiếng Anh giao tiếp và tự học, thi thử OPIc giúp bạn nâng band từ IL, IM lên IH và AL.
 
-Nội dung trên kênh:
-• Video luyện nghe OPIc 3 phần: nghe chạy chữ từng từ, nghe kèm Vietsub và nghe không phụ đề theo từng chủ đề đi thi gần đây.
-• Phim ngắn 3D "Tòa nhà nhỏ ở Seoul": học tiếng Anh giao tiếp đời sống qua câu chuyện giữa Việt Nam và Hàn Quốc.
-• Mẹo nâng band OPIc 30 giây: sửa lỗi diễn đạt kiểu Việt, chọn Survey hợp lý và xử lý nhập vai.
+Lộ trình video luyện tập theo từng chủ đề đi thi gần đây:
+• Thi thử hỏi đáp OPIc theo từng chủ đề: giám khảo hỏi, tiếng bíp, tự trả lời theo đồng hồ đếm ngược và đối chiếu bài mẫu.
+• Bài mẫu OPIc có câu hỏi và câu trả lời chi tiết kèm bản dịch dễ nắm ý.
+• Luyện nói theo (Shadowing) từng câu để rèn phát âm và ngữ điệu tự nhiên.
+• Video luyện nghe nói OPIc 3 phần: chạy chữ tiếng Anh, kèm Vietsub và nghe không phụ đề.
 
 Tự học và thi thử miễn phí tại: https://opicpractice.com/
-• 65 chủ đề soạn sẵn 4 mức IL, IM, IH, AL kèm thẻ ghi nhớ.
-• Tự tạo Video 3 phần và ghép MP3 với 4 giọng giám khảo miễn phí.
+• 80 chủ đề soạn sẵn 4 mức IL, IM, IH, AL kèm thẻ ghi nhớ.
+• Tự tạo Video 3 phần và ghép MP3 với 4 giọng giám khảo Mỹ miễn phí.
 • Phòng thi thử 15 câu nhận xét 6 tiêu chí nói kèm báo cáo PDF.
 
 Liên hệ: opicpractice.team@gmail.com
@@ -55,44 +56,52 @@ Lưu ý: OPIc Practice là nền tảng học tập độc lập, không trực 
 
 ### Từ khóa kênh (Channel Keywords)
 ```text
-OPIc Practice, luyện thi OPIc, luyện nghe OPIc, luyện nói OPIc, tự học OPIc, thi thử OPIc, bài mẫu OPIc IM, bài mẫu OPIc IH, bài mẫu OPIc AL, luyện nghe tiếng Anh 3 phần, luyện nghe tiếng Anh không phụ đề, survey OPIc, role play OPIc, tiếng Anh giao tiếp, sửa lỗi Vietlish, Tòa nhà nhỏ ở Seoul
+OPIc Practice, luyện thi OPIc, luyện nghe OPIc, luyện nói OPIc, phản xạ OPIc, tự học OPIc, thi thử OPIc, bài mẫu OPIc IM, bài mẫu OPIc IH, bài mẫu OPIc AL, shadowing OPIc, luyện nghe tiếng Anh 3 phần, luyện nghe tiếng Anh không phụ đề, survey OPIc, role play OPIc, tiếng Anh giao tiếp
 ```
 
 ---
 
-## 3. Cấu trúc Danh sách phát (Playlists) mở rộng theo 2 trục
+## 3. Cấu trúc Danh sách phát (Playlists) theo 2 trục
 
-Trên YouTube, **1 video có thể nằm đồng thời trong nhiều danh sách phát** (khác với thư mục máy tính). Không nên tách 65 danh sách phát cho 65 chủ đề vì mỗi danh sách chỉ có 1 hoặc 2 video, người học không bấm *"Phát tất cả"* để nghe liên tục được. Thay vào đó, chia theo **2 trục song song** và chỉ tạo dần khi có video (tránh tạo danh sách rỗng):
+Trên YouTube, **1 video có thể nằm đồng thời trong nhiều danh sách phát**. Không tách riêng 80 danh sách phát cho 80 chủ đề; thay vào đó chia theo **trục Định dạng luyện tập (GĐ 1)** và **trục Nhóm dạng bài OPIc**, chỉ tạo dần khi có video (tránh danh sách rỗng):
 
-### Tạo ngay giai đoạn đầu (4 danh sách phát cốt lõi)
+### Trục 1: 5 Danh sách phát theo cách luyện (tương ứng 5 chế độ xuất video)
 
-| Tên danh sách phát | Mô tả |
-|---|---|
-| **Luyện nghe OPIc 3 phần (Mức IH)** | Combo 3 câu theo từng chủ đề phổ biến mức IH: nghe chạy chữ, nghe kèm Vietsub và nghe không phụ đề. |
-| **Luyện nghe OPIc 3 phần (Mức IM)** | Bài mẫu tự nhiên, dễ ứng dụng cho mục tiêu OPIc IM qua 3 vòng nghe phản xạ. |
-| **Tòa nhà nhỏ ở Seoul (Full tập)** | Trọn bộ phim ngắn hoạt hình 3D học tiếng Anh giao tiếp giữa Hà Nội và Seoul. Xem theo thứ tự từ tập 1. |
-| **Mẹo nâng band OPIc trong 30 giây** | Nhận diện lỗi diễn đạt kiểu Việt và cách nâng câu trả lời OPIc gọn, rõ, dễ nhớ. |
-
-### Mở rộng khi kho video nhiều lên (tạo dần theo 4 nhóm của kho 65 chủ đề)
-
-Mỗi video dài 3 phần sẽ được tích vào **2 danh sách phát cùng lúc**: 1 danh sách theo **Mức điểm** (`IM` / `IH` / `AL`) và 1 danh sách theo **Nhóm dạng bài OPIc** (chỉ tạo khi nhóm đó có từ 2 đến 3 video trở lên):
-
-| Nhóm trong `topic_bank` | Tên danh sách phát mở rộng | Vai trò |
+| Thứ tự phủ | Tên danh sách phát | Mô tả |
 |---|---|---|
-| `home` (4) và `leisure` (16) | **OPIc Chủ đề Khảo sát (Survey)** | Gom 20 chủ đề chọn trong khảo sát nền (nhà cửa, công việc, quán cà phê, du lịch, sở thích) |
-| `unexpected` (20) | **OPIc Chủ đề Đột xuất (Unexpected)** | Gom 20 chủ đề bất ngờ hay gặp (công nghệ, nhà hàng, thời tiết, sức khỏe, giao thông) |
-| `role_play` (20) | **OPIc Nhập vai (Câu 11 đến 13)** | Gom trọn 20 tình huống nhập vai 3 câu hỏi, từ khóa tìm kiếm rất cao |
-| `official` (5) | **OPIc Chủ đề Nâng cao (Câu 14 đến 15)** | Gom 5 chủ đề xã hội chuyên sâu dành cho người nhắm IH và AL |
-| *(Khi có thêm mức AL)* | **Luyện nghe OPIc 3 phần (Mức AL)** | Danh sách nghe nâng cao theo trục trình độ |
+| 1 | **Thi thử hỏi đáp OPIc theo từng chủ đề** | Nghe giám khảo hỏi, nghe tiếng bíp, tự trả lời theo đồng hồ đếm ngược rồi đối chiếu bài mẫu. |
+| 2 | **Luyện nghe câu hỏi OPIc không phụ đề** | Lần 1 nghe không chữ để luyện tai bắt đề, lần 2 hiện câu hỏi tiếng Anh và bản dịch tiếng Việt. |
+| 3 | **Bài mẫu OPIc có câu hỏi và câu trả lời** | Trọn bộ câu hỏi và bài mẫu mức IM, IH, AL theo từng chủ đề phổ biến giúp nắm ý và mẫu câu nhanh. |
+| 4 | **Luyện nói Shadowing OPIc theo giọng Mỹ** | Đọc nhại từng câu kèm khoảng nghỉ với 4 giọng giám khảo Mỹ để cải thiện phát âm và ngữ điệu. |
+| 5 | **Luyện nghe OPIc 3 phần có Vietsub và không phụ đề** | Combo 3 câu theo phương pháp nghe 3 vòng: chạy chữ tiếng Anh, kèm Vietsub và nghe không phụ đề. |
+| 6 | **Tổng hợp OPIc nhiều chủ đề nghe liên tục** | Video dài 30 đến 45 phút ghép 3 đến 5 chủ đề (9 đến 15 câu) để bật nghe liền mạch khi đi đường hoặc trước khi ngủ. |
 
-> **Mẹo bố trí Trang chủ kênh (`Home tab`):** Khi đã có nhiều danh sách phát, dùng mục **`Multiple playlists`** để gom thành 2 hàng ngang gọn mắt: hàng **Luyện nghe theo mục tiêu Band** (`IM`, `IH`, `AL`) và hàng **Luyện nghe theo dạng bài OPIc** (`Survey`, `Đột xuất`, `Nhập vai`, `Câu 14 đến 15`).
+### Trục 2: Danh sách phát theo 4 nhóm của kho 80 chủ đề và quy tắc mở rộng
+
+Mỗi video dài `16:9` tích đồng thời vào **2 danh sách phát**: 1 danh sách theo **Cách luyện** (Trục 1) và 1 danh sách theo **Dạng bài OPIc** (Trục 2), chỉ tạo dần khi nhóm đó có từ 2 đến 3 video trở lên. Để tránh bị lặp cùng một chủ đề khi kênh lớn (từ 30 đến 80 chủ đề), các danh sách phát ở Trục 2 **chỉ chứa 1 kiểu video đại diện** (ưu tiên **Bài mẫu** hoặc **Nghe 3 phần**); khi các danh sách phát ở Trục 1 vượt `20` đến `25` video thì tách thêm theo **Mức điểm (`IM`, `IH`, `AL`)**:
+
+| Nhóm trong `topic_bank` | Tên danh sách phát mở rộng | Vai trò tìm kiếm |
+|---|---|---|
+| `home` (4) và `leisure` (24) | **OPIc chủ đề Khảo sát Survey hay ra nhất** *(khi đông tách đôi thành Đời sống Công việc và Gia đình, Sở thích Giải trí và Du lịch)* | Gom 28 chủ đề chọn nhiều nhất trong Survey (nhà cửa, công việc, quán cà phê, nghe nhạc, công viên, du lịch) |
+| `role_play` (22) | **OPIc Nhập vai câu 11 đến 13 hay gặp nhất** | Gom 22 tình huống nhập vai 3 câu hỏi, từ khóa tìm kiếm rất cao |
+| `unexpected` (25) | **OPIc chủ đề Đột xuất hay ra nhất** | Gom 25 chủ đề bất ngờ hay gặp (công nghệ, nhà hàng, giao thông, thời tiết, giao đồ ăn, tái chế) |
+| `official` (5) | **OPIc nâng cao câu 14 đến 15 cho IH và AL** | Gom 5 chủ đề xã hội chuyên sâu dành cho người nhắm IH và AL |
+| Theo mục tiêu điểm | **Bài mẫu OPIc mức IM / IH / AL** và **Luyện nghe OPIc 3 phần mức IM / IH / AL** | Tách khi mỗi danh sách vượt 20 đến 25 video để học viên nghe liên tục đúng band mục tiêu |
+
+### Tuyến mở rộng giai đoạn cuối (Chỉ tạo khi bắt đầu đăng Video Shorts `9:16`)
+
+- **Mẹo nâng band OPIc trong 30 giây:** Nhận diện lỗi diễn đạt kiểu Việt và cách nâng câu trả lời OPIc gọn, rõ.
+- **Tòa nhà nhỏ ở Seoul (Full tập):** Phim ngắn hoạt hình 3D học tiếng Anh giao tiếp theo thứ tự từ tập 1.
+
+> **Mẹo bố trí Trang chủ kênh (`Home tab`):** Dùng mục **`Multiple playlists`** chia 2 hàng ngang gọn mắt: hàng trên là **5 Playlist theo cách luyện** (Thi thử hỏi đáp, Nghe câu hỏi, Bài mẫu, Shadowing, Nghe 3 phần), hàng dưới là **Playlist theo dạng bài OPIc** (Khảo sát Survey, Nhập vai câu 11 đến 13, Đột xuất, Nâng cao câu 14 đến 15).
 
 ---
 
-## 4. Quy trình xuất Video 3 phần (16:9) và gắn phễu Shorts
+## 4. Quy trình xuất Video dài `16:9` và nối danh sách xem liên tiếp
 
-- **Video giới thiệu kênh (Channel Trailer):** Xem nội dung tải lên đầy đủ tại [content/posts/000-youtube-channel-intro.md](../content/posts/000-youtube-channel-intro.md) (tạo bằng `python scripts/render_channel_trailer.py` → tệp `output/channel-trailer/final.mp4` dài `0:59`, phụ đề `output/channel-trailer/subtitles.vtt` và ảnh bìa `output/channel-trailer/thumbnail-1280x720.png`). Video hướng dẫn thao tác web `../frontend/public/tutorials/guide-vi.mp4` (`2:51`) có thể đăng tách riêng thành video hướng dẫn sử dụng sau.
-- **Video dài 3 phần (16:9):**
-  - Xuất bằng tài khoản `admin` trên ứng dụng OPIc Practice qua ngăn **`Tải về → YouTube · Admin`**: bật **`Nền Phần 3: Tối + sóng âm`**, bấm **`Xuất MP4 1080p YouTube`**, bấm **`Sao chép mô tả và Chapters`** và **`Tải ảnh bìa Thumbnail (PNG)`**.
-  - Chọn **Combo 3 câu chuẩn (`D1`, `R1`, `P1`)** cùng 1 chủ đề từ kho `topic_bank` (tuyệt đối không lấy bộ đề phòng thi `question_bank`), thời lượng đẹp 8 đến 13 phút, đặt quãng nghỉ `pause_sec` từ 0,5 đến 1 giây, luân phiên 4 giọng giám khảo (`Claire`, `Hannah`, `Andrew`, `Brian`) và 5 nền ảnh.
-- **Nối phễu Shorts → Video dài:** Mỗi tập Short *"Tòa nhà nhỏ ở Seoul"* gắn **Video liên quan (Related Video)** tới tập kế tiếp (hoặc video giới thiệu kênh); mỗi tập Short *"Mẹo nâng band OPIc"* gắn Related Video trỏ thẳng tới Video dài 3 phần cùng chủ đề.
+- **Video giới thiệu kênh (Channel Trailer):** Xem nội dung tải lên tại [content/posts/000-youtube-channel-intro.md](../content/posts/000-youtube-channel-intro.md) (`python scripts/render_channel_trailer.py` → `output/channel-trailer/final.mp4`).
+- **Trọn bộ 5 chế độ Video dài `16:9` (đã sẵn sàng xuất trực tiếp `1080p` trong app):**
+  - Đăng nhập tài khoản `admin` trên OPIc Practice → chọn **Combo 3 câu chuẩn (`D1, R1, P1` hoặc `RP1, RP2, RP3`)** từ kho 80 chủ đề `topic_bank` (tuyệt đối không lấy `question_bank`), chọn khung hình `16:9`, luân phiên 4 giọng giám khảo (`Claire`, `Hannah`, `Andrew`, `Brian`) và 5 nền ảnh.
+  - Mở ngăn **`Tải về` và mục `YouTube Admin`**: chuyển nhanh giữa 5 **`Kiểu xuất video`** (`Phản xạ`, `Bài mẫu`, `Nói theo`, `3 phần`, `Câu hỏi`), với chế độ `3 phần` bật **`Nền Phần 3: Tối + sóng âm`**, rồi bấm **`Xuất MP4 1080p YouTube`**, **`Sao chép mô tả và Chapters`** và **`Tải ảnh bìa Thumbnail (PNG)`**.
+- **Quy tắc tiêu đề tìm kiếm:** Viết liền tự nhiên theo đúng câu người học hay gõ tìm, không dùng dấu gạch đứng `|` hay dấu chấm giữa `·` để ngắt vế (xem mẫu chuẩn trong [content/templates/long-3part-video.md](../content/templates/long-3part-video.md)).
+- **Nối video giữ người xem (End Screen và Cards):** Cuối mỗi video của một chủ đề, gắn màn hình kết thúc trỏ sang **Playlist đang xem** và **video cùng chủ đề ở Playlist tiếp theo** (ví dụ từ *Thi thử hỏi đáp* dẫn sang *Bài mẫu hỏi đáp* rồi sang *Shadowing* hoặc *Nghe 3 phần*) để kéo thời gian xem liên tục.

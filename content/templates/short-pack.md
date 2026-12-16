@@ -58,11 +58,11 @@ Câu tiếng Anh trong tập:
 • [Câu 1] = [Nghĩa tiếng Việt]
 • [Câu 2] = [Nghĩa tiếng Việt]
 
-Đường dẫn tự học 65 chủ đề OPIc miễn phí ở bình luận đầu tiên bên dưới nhé 👇
+Đường dẫn tự học 80 chủ đề OPIc miễn phí ở bình luận đầu tiên bên dưới nhé 👇
 #HocTiengAnh #TiengAnhGiaoTiep #LuyenThiOPIc #OPIcPractice
 ```
 
 **Bình luận đầu tiên (ghim lên đầu):**
 ```text
-Tự học 65 chủ đề, tạo video nghe 3 phần và thi thử OPIc 15 câu miễn phí tại đây nhé: https://opicpractice.com/
+Tự học 80 chủ đề, tạo video nghe 3 phần và thi thử OPIc 15 câu miễn phí tại đây nhé: https://opicpractice.com/
 ```

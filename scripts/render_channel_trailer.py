@@ -127,8 +127,8 @@ def build_scenes(speaker: str) -> List[Dict[str, Any]]:
                 {
                     "lang": "vi",
                     "speaker": speaker,
-                    "text": "Bạn còn có thể tự học miễn phí tại {opicpractice.com|opic practice dot com} với sáu mươi lăm chủ đề bốn mức, ghép {MP3} nghe tắt màn hình và phòng thi thử mười lăm câu kèm báo cáo {PDF}.",
-                    "caption": "Bạn còn có thể tự học miễn phí tại opicpractice.com với 65 chủ đề 4 mức, ghép MP3 nghe tắt màn hình và phòng thi thử 15 câu kèm báo cáo PDF.",
+                    "text": "Bạn còn có thể tự học miễn phí tại {opicpractice.com|opic practice dot com} với tám mươi chủ đề bốn mức, ghép {MP3} nghe tắt màn hình và phòng thi thử mười lăm câu kèm báo cáo {PDF}.",
+                    "caption": "Bạn còn có thể tự học miễn phí tại opicpractice.com với 80 chủ đề 4 mức, ghép MP3 nghe tắt màn hình và phòng thi thử 15 câu kèm báo cáo PDF.",
                 }
             ],
             "sfx": [{"name": "whoosh", "offset": 0.0, "volume": 0.55}, {"name": "levelup", "offset": 4.6, "volume": 0.45}],
@@ -1138,7 +1138,7 @@ function drawScenePillarWeb(lt, dur, t) {
   ctx.fillText('opicpractice.com', 80 + wPre, 242);
 
   const feats = [
-    { at: 1.1, y: 326, col: '#facc15', title: '65 chủ đề soạn sẵn 4 mức (IL đến AL)', sub: 'Đủ nhóm Survey, Đột xuất, Nhập vai kèm thẻ ghi nhớ' },
+    { at: 1.1, y: 326, col: '#facc15', title: '80 chủ đề soạn sẵn 4 mức (IL đến AL)', sub: 'Đủ nhóm Survey, Đột xuất, Nhập vai kèm thẻ ghi nhớ' },
     { at: 3.1, y: 500, col: '#38bdf8', title: 'Tự tạo Video 3 phần và ghép MP3', sub: 'Nghe tắt màn hình khi di chuyển với 4 giọng giám khảo' },
     { at: 5.0, y: 674, col: '#34d399', title: 'Phòng thi thử 15 câu kèm báo cáo PDF', sub: 'Mô phỏng sát kỳ thi OPIc, nhận xét chi tiết 6 tiêu chí nói' },
   ];
@@ -1536,7 +1536,7 @@ html, body {{
         <span class="l2">TỪ IL LÊN AL</span>
       </div>
       <div class="sub">Luyện nghe nói mỗi ngày,<br/>thi thử 15 câu miễn phí</div>
-      <div class="cta">65 chủ đề, mở web học ngay</div>
+      <div class="cta">80 chủ đề, mở web học ngay</div>
     </div>
     <div class="right">
       <div class="ladder">

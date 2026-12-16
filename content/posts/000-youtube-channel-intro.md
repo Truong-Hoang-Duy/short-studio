@@ -24,13 +24,13 @@ Nói tiếng Anh hay ngập ngừng? Cách tự học OPIc từ IL lên AL mỗi
 Chào mừng bạn đến với kênh OPIc Practice, nơi luyện nghe nói tiếng Anh giao tiếp và tự học OPIc mỗi ngày để nâng band từ IL, IM lên IH và AL.
 
 Trải nghiệm tự học và thi thử miễn phí tại: https://opicpractice.com/
-Xem trước kho 65 chủ đề OPIc mẫu: https://opicpractice.com/topics
+Xem trước kho 80 chủ đề OPIc mẫu: https://opicpractice.com/topics
 
 Nội dung nổi bật trong video:
 00:00 Chào mừng đến với kênh OPIc Practice
 00:16 Video luyện nghe OPIc 3 phần và 4 giọng giám khảo Mỹ
 00:28 Phim ngắn 3D giao tiếp đời sống và Mẹo nâng band 30 giây
-00:39 Tự học 65 chủ đề miễn phí tại opicpractice.com và đăng ký kênh
+00:39 Tự học 80 chủ đề miễn phí tại opicpractice.com và đăng ký kênh
 
 Mỗi tuần trên kênh OPIc Practice có gì?
 • Video luyện nghe OPIc 3 phần theo chủ đề đi thi gần đây: nghe chạy chữ tiếng Anh, nghe kèm phụ đề tiếng Việt và nghe không phụ đề để rèn phản xạ tự nhiên với 4 giọng Mỹ miễn phí (Claire, Hannah, Andrew, Brian).
@@ -38,9 +38,9 @@ Mỗi tuần trên kênh OPIc Practice có gì?
 • Mẹo nâng band OPIc trong 30 giây: sửa lỗi diễn đạt kiểu Việt, chọn Survey hợp lý và xử lý câu nhập vai.
 
 Tự học hoàn toàn miễn phí trên nền tảng web opicpractice.com:
-• Kho 65 chủ đề soạn sẵn 4 mức IL, IM, IH, AL kèm thẻ ghi nhớ nhắc ôn.
+• Kho 80 chủ đề soạn sẵn 4 mức IL, IM, IH, AL kèm thẻ ghi nhớ nhắc ôn.
 • Tự ghép MP3 nghe tắt màn hình và xuất Video 3 phần theo bộ câu hỏi của riêng bạn.
-• Phòng thi thử 15 câu trong 40 phút như ngày thi, nhận xét chi tiết theo 6 tiêu chí nói kèm báo cáo PDF.
+• Phòng thi thử 15 câu trong 40 phút mô phỏng kỳ thi OPIc, nhận xét chi tiết theo 6 tiêu chí nói kèm báo cáo PDF.
 
 Nhấn Đăng ký kênh (Subscribe) để không bỏ lỡ tập mới mỗi tuần nhé!
 
@@ -58,7 +58,7 @@ OPIc Practice, giới thiệu OPIc Practice, tự học OPIc, luyện thi OPIc, 
 ```text
 Chào mừng bạn đến với kênh OPIc Practice! Mục tiêu OPIc sắp tới của bạn là IM, IH hay AL? Hãy bình luận mục tiêu và chủ đề bạn muốn kênh làm Video nghe 3 phần tiếp theo nhé 👇
 
-Bắt đầu tự học 65 chủ đề và thi thử miễn phí tại: https://opicpractice.com/
+Bắt đầu tự học 80 chủ đề và thi thử miễn phí tại: https://opicpractice.com/
 ```
 
 ---
@@ -71,7 +71,7 @@ Chào mừng bạn đến với OPIc Practice! Chỉ 1 phút giới thiệu 3 n�
 
 • Video luyện nghe OPIc 3 phần: nghe chạy chữ từng từ, nghe kèm Vietsub và nghe không phụ đề với 4 giọng giám khảo Mỹ.
 • Phim ngắn 3D xoay quanh nhiều tình huống giao tiếp đời sống và Mẹo nâng band 30 giây giúp sửa lỗi diễn đạt kiểu Việt.
-• Tự học miễn phí trên web với 65 chủ đề 4 mức (IL, IM, IH, AL), ghép MP3 nghe tắt màn hình và phòng thi thử 15 câu kèm báo cáo PDF.
+• Tự học miễn phí trên web với 80 chủ đề 4 mức (IL, IM, IH, AL), ghép MP3 nghe tắt màn hình và phòng thi thử 15 câu kèm báo cáo PDF.
 
 Đường dẫn trải nghiệm miễn phí nằm ngay ở bình luận đầu tiên bên dưới nhé 👇
 
@@ -82,6 +82,6 @@ Lưu ý: OPIc Practice là công cụ học tập độc lập, không trực th
 
 **Bình luận đầu tiên (ghim lên đầu):**
 ```text
-Bắt đầu tự học 65 chủ đề và thi thử OPIc miễn phí tại đây: https://opicpractice.com/
-Xem trước danh sách 65 chủ đề mẫu: https://opicpractice.com/topics
+Bắt đầu tự học 80 chủ đề và thi thử OPIc miễn phí tại đây: https://opicpractice.com/
+Xem trước danh sách 80 chủ đề mẫu: https://opicpractice.com/topics
 ```

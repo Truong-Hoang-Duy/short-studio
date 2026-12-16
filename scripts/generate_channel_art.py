@@ -138,7 +138,7 @@ def _html_youtube_banner(logo_uri: str, safezone: bool) -> str:
         <div class="brand">OPIc <span>Practice</span></div>
         <div class="tagline">Luyện nghe OPIc 3 phần · Phim ngắn 3D học tiếng Anh</div>
         <div class="pills">
-          <div class="pill gold">65 chủ đề IL đến AL</div>
+          <div class="pill gold">80 chủ đề IL đến AL</div>
           <div class="pill">Thi thử 15 câu</div>
           <div class="pill green">Tự học miễn phí</div>
         </div>
@@ -217,7 +217,7 @@ def _html_facebook_cover(logo_uri: str, safezone: bool) -> str:
         <div class="logo-box"><img src="{logo_uri}" /></div>
         <div class="brand">OPIc <span>Practice</span></div>
       </div>
-      <div class="headline">Tự học 65 chủ đề OPIc<br/>và thi thử trọn bài 15 câu</div>
+      <div class="headline">Tự học 80 chủ đề OPIc<br/>và thi thử trọn bài 15 câu</div>
       <div class="sub">Phim ngắn 3D học tiếng Anh · Video nghe 3 phần · Mẹo nâng band OPIc</div>
       <div class="pills">
         <div class="pill">4 giọng giám khảo miễn phí</div>
@@ -319,7 +319,7 @@ def _html_intro_thumbnail(logo_uri: str, poster_uri: str, safezone: bool) -> str
       <div class="kicker">Hướng dẫn tự học trong 3 phút</div>
       <div class="title">Luyện nói OPIc<br/>từ <em>IL lên IH, AL</em></div>
       <div class="chips">
-        <div class="chip y">65 chủ đề 4 mức</div>
+        <div class="chip y">80 chủ đề 4 mức</div>
         <div class="chip">Video nghe 3 phần</div>
         <div class="chip g">Thi thử 15 câu · PDF</div>
       </div>

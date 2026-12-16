@@ -34,7 +34,7 @@ Trên Fanpage OPIc Practice có gì?
 • Mẹo sửa lỗi diễn đạt kiểu Việt, chọn chủ đề Survey và xử lý câu nhập vai trong 30 giây.
 • Video luyện nghe OPIc 3 phần theo từng chủ đề đi thi gần đây.
 
-Trải nghiệm miễn phí 65 chủ đề, ghép MP3 nghe tắt màn hình và phòng thi thử 15 câu tại: https://opicpractice.com/
+Trải nghiệm miễn phí 80 chủ đề, ghép MP3 nghe tắt màn hình và phòng thi thử 15 câu tại: https://opicpractice.com/
 
 Liên hệ: opicpractice.team@gmail.com
 Lưu ý: Công cụ học tập độc lập, không trực thuộc, không được tài trợ hay bảo trợ bởi ACTFL hoặc Language Testing International (LTI).
@@ -52,7 +52,7 @@ Dù bạn đang ôn thi OPIc cho mục tiêu tuyển dụng, xét phụ cấp ng
 2. Mẹo nâng band OPIc 30 giây: nhận diện lỗi hay gặp và câu thay thế tự nhiên hơn.
 3. Video luyện nghe 3 phần (chữ chạy, kèm Vietsub và nghe không phụ đề) theo các chủ đề Survey quen thuộc.
 
-Bạn có thể bắt đầu tự học 65 chủ đề, tạo video nghe 3 phần, ghép MP3 và thi thử OPIc 15 câu miễn phí (đường dẫn trải nghiệm ở ngay bình luận đầu tiên bên dưới 👇).
+Bạn có thể bắt đầu tự học 80 chủ đề, tạo video nghe 3 phần, ghép MP3 và thi thử OPIc 15 câu miễn phí (đường dẫn trải nghiệm ở ngay bình luận đầu tiên bên dưới 👇).
 
 Mục tiêu OPIc tiếp theo của bạn là IM, IH hay AL? Bình luận bên dưới để trang ưu tiên làm chủ đề bạn đang cần nhất nhé!
 
@@ -62,7 +62,7 @@ Lưu ý: OPIc Practice là nền tảng học tập độc lập, không trực 
 **Bình luận đầu tiên (ghim lên đầu bài):**
 ```text
 Bắt đầu tự học và thi thử miễn phí tại đây nhé: https://opicpractice.com/
-Xem trước kho 65 chủ đề OPIc mẫu: https://opicpractice.com/topics
+Xem trước kho 80 chủ đề OPIc mẫu: https://opicpractice.com/topics
 ```
 
 ---
