@@ -1,16 +1,16 @@
 # [Mã tập] Tên tập ngắn gọn
 
 - **Nguồn video (`9:16` · `1080×1920`):** `output/<id>/final.mp4`
-- **Tuyến nội dung:** Phim ngắn 3D / Mẹo nâng band OPIc 30 giây
-- **Video liên quan trên YouTube (Related Video):** `[Tập kế tiếp hoặc Video 3 phần cùng chủ đề]`
+- **Tuyến nội dung:** Video ngắn nói tiếng Anh 20 đến 40 giây (độc lập từng tập, đa chủ đề)
+- **Video liên quan trên YouTube (Related Video):** `[Video dài 16:9 cùng chủ đề hoặc Playlist nổi bật]`
 
 ---
 
 ## 1. YouTube Shorts
 
-**Tiêu đề** *(tối đa 100 ký tự, nên giữ 60 đến 82 ký tự)*:
+**Tiêu đề** *(viết liền tự nhiên 45 đến 65 ký tự, không dùng `|`, `·` hay dấu gạch ngang)*:
 ```text
-[Câu móc gây tò mò] | [Tên series / Mẹo OPIc]
+[Câu móc gây tò mò hoặc câu tiếng Anh trọng tâm trong 30 giây]
 ```
 
 **Mô tả:**

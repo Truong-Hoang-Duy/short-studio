@@ -6,13 +6,11 @@ Tài liệu kỹ thuật dành cho agent và cộng tác viên làm việc trong
 
 - `brand/`: Quy chuẩn thương hiệu (`BRAND_GUIDE.md`) và tài nguyên gốc (`logo-op-3d.png`, `avatar-512.png`, `guide-poster-vi.jpg`, `poster-mobile-vi.jpg`, `auth-hero-3d.webp`, `opic-guide-hero.jpg`, `examiners/`).
 - `channels/`: Hồ sơ thiết lập, quy tắc thuật toán và mẫu nội dung cho từng nền tảng (`README.md`, `youtube.md`, `facebook.md`, `tiktok.md`).
-- `content/`: Lịch đăng đa kênh (`CALENDAR.md`), mẫu bài đăng (`templates/`) và bộ nội dung xuất bản từng tập (`posts/`).
-- `series/`: Tài liệu kịch bản series phim dài kỳ (`toa-nha-nho-o-seoul.md`, `toa-nha-nho-o-seoul-youtube.md`).
+- `content/`: Lịch đăng đa kênh (`CALENDAR.md`), mẫu bài đăng (`templates/`) và bộ nội dung xuất bản từng video (`posts/`).
 - `cast/`: Thư viện giọng đọc và bảng tên nhân vật (`characters.json`).
 - `engine/`: Bộ dựng 3D Stickman Three.js (`9:16`, `1080×1920`, `30fps`) và sơ đồ sàn (`stage_layout.json`).
-- `episodes/`: Kịch bản tập JSON (sinh từ `scripts/build_tnn_episodes.py` cho series phim, hoặc viết riêng cho tuyến Mẹo OPIc 30 giây).
+- `episodes/`: Kịch bản video ngắn độc lập dạng JSON (20 đến 40 giây, nói tiếng Anh đa chủ đề).
 - `scripts/`: Công cụ dòng lệnh:
-  - `build_tnn_episodes.py`: Sinh JSON các tập phim *"Tòa nhà nhỏ ở Seoul"*.
   - `staging.py`: Kiểm tra dàn cảnh tránh xuyên vật thể trước khi render.
   - `voices.py`: Kiểm tra và nghe thử giọng TTS từng nhân vật.
   - `render_short.py`: Render MP4 `1080×1920` (hoặc `--draft`, `--preview-sheet`) kèm TTS, SFX, `.srt` và `contact_sheet.jpg`.

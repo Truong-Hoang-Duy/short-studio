@@ -1,0 +1,215 @@
+{
+  "id": "s01-goi-ca-phe",
+  "title": "Gọi cà phê bằng tiếng Anh: Tớ đọc xanh, bạn đọc vàng",
+  "hud_mode": "duet",
+  "set": "cafe",
+  "topic_badge": "Gọi cà phê · Ordering Coffee",
+  "music": "upbeat",
+  "cast": {
+    "barista": {
+      "name": "Barista",
+      "gender": "female",
+      "look": "sooah",
+      "slot": "center",
+      "voice": {
+        "en": {
+          "voice": "en-US-AvaNeural",
+          "rate": "-2%"
+        },
+        "kokoro": "af_heart"
+      }
+    }
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "camera": "duet_close",
+      "cut": true,
+      "lead_pad": 0.14,
+      "tail_pad": 0.28,
+      "min_duration": 2.1,
+      "props": ["no_table"],
+      "sfx": [
+        { "name": "shop_bell", "offset": 0.02, "volume": 0.42 }
+      ],
+      "barista": { "pose": "wave", "emotion": "happy" },
+      "duet": {
+        "role": "hook",
+        "label": "Speaking Duet",
+        "text": "I read blue. You read yellow!",
+        "translation": "Tớ đọc xanh. Bạn đọc vàng nhé!"
+      },
+      "voice_lines": [
+        {
+          "speaker": "barista",
+          "lang": "en",
+          "text": "I read blue. You read yellow!",
+          "translation": "Tớ đọc xanh. Bạn đọc vàng nhé!"
+        }
+      ]
+    },
+    {
+      "id": "blue_1",
+      "camera": "duet_close",
+      "lead_pad": 0.14,
+      "tail_pad": 0.3,
+      "min_duration": 2.3,
+      "props": ["no_table"],
+      "barista": { "pose": "confident_talk", "emotion": "happy" },
+      "duet": {
+        "role": "blue",
+        "label": "Barista",
+        "text": "Hi! What can I get started for you?",
+        "translation": "Chào bạn! Hôm nay bạn muốn gọi gì?"
+      },
+      "voice_lines": [
+        {
+          "speaker": "barista",
+          "lang": "en",
+          "text": "Hi! What can I get started for you?",
+          "translation": "Chào bạn! Hôm nay bạn muốn gọi gì?"
+        }
+      ]
+    },
+    {
+      "id": "yellow_1",
+      "camera": "two_shot",
+      "cut": true,
+      "min_duration": 4.75,
+      "props": ["no_table"],
+      "sfx": [
+        { "name": "pop", "offset": 0.08, "volume": 0.72 },
+        { "name": "ding", "offset": 4.38, "volume": 0.4 }
+      ],
+      "barista": { "pose": "examiner_listen", "emotion": "happy" },
+      "duet": {
+        "role": "yellow",
+        "label": "Lượt của bạn",
+        "text": "Could I get an iced latte, please?",
+        "translation": "Cho mình một ly latte đá nhé?",
+        "speak_start": 0.4,
+        "speak_end": 4.35
+      },
+      "voice_lines": []
+    },
+    {
+      "id": "blue_2",
+      "camera": "duet_close",
+      "cut": true,
+      "lead_pad": 0.14,
+      "tail_pad": 0.3,
+      "min_duration": 2.6,
+      "props": ["no_table"],
+      "barista": { "pose": "point_up", "emotion": "happy" },
+      "duet": {
+        "role": "blue",
+        "label": "Barista",
+        "text": "Sure thing! What size, and for here or to go?",
+        "translation": "Được ngay! Size nào, uống tại chỗ hay mang đi?"
+      },
+      "voice_lines": [
+        {
+          "speaker": "barista",
+          "lang": "en",
+          "text": "Sure thing! What size, and for here or to go?",
+          "translation": "Được ngay! Size nào, uống tại chỗ hay mang đi?"
+        }
+      ]
+    },
+    {
+      "id": "yellow_2",
+      "camera": "follow_wide",
+      "cut": true,
+      "min_duration": 4.95,
+      "props": ["no_table"],
+      "sfx": [
+        { "name": "pop", "offset": 0.08, "volume": 0.72 },
+        { "name": "ding", "offset": 4.58, "volume": 0.4 }
+      ],
+      "barista": { "pose": "idle", "emotion": "happy" },
+      "duet": {
+        "role": "yellow",
+        "label": "Lượt của bạn",
+        "text": "Medium, to go. And less ice, please.",
+        "translation": "Size vừa, mang đi. Ít đá giúp mình nhé.",
+        "speak_start": 0.4,
+        "speak_end": 4.55
+      },
+      "voice_lines": []
+    },
+    {
+      "id": "blue_3",
+      "camera": "duet_close",
+      "cut": true,
+      "lead_pad": 0.14,
+      "tail_pad": 0.3,
+      "min_duration": 2.3,
+      "props": ["no_table"],
+      "barista": { "pose": "shrug", "emotion": "happy" },
+      "duet": {
+        "role": "blue",
+        "label": "Barista",
+        "text": "Got it. Anything else for you today?",
+        "translation": "Rõ rồi. Bạn có muốn gọi thêm gì nữa không?"
+      },
+      "voice_lines": [
+        {
+          "speaker": "barista",
+          "lang": "en",
+          "text": "Got it. Anything else for you today?",
+          "translation": "Rõ rồi. Bạn có muốn gọi thêm gì nữa không?"
+        }
+      ]
+    },
+    {
+      "id": "yellow_3",
+      "camera": "two_shot",
+      "cut": true,
+      "min_duration": 5.05,
+      "props": ["no_table"],
+      "sfx": [
+        { "name": "pop", "offset": 0.08, "volume": 0.72 },
+        { "name": "ding", "offset": 4.68, "volume": 0.4 }
+      ],
+      "barista": { "pose": "examiner_listen", "emotion": "happy" },
+      "duet": {
+        "role": "yellow",
+        "label": "Lượt của bạn",
+        "text": "That's all, thanks! Can I tap my card?",
+        "translation": "Thế thôi, cảm ơn! Mình chạm thẻ được không?",
+        "speak_start": 0.4,
+        "speak_end": 4.65
+      },
+      "voice_lines": []
+    },
+    {
+      "id": "outro",
+      "camera": "duet_close",
+      "cut": true,
+      "mood": "neutral",
+      "lead_pad": 0.14,
+      "tail_pad": 0.65,
+      "min_duration": 3.0,
+      "props": ["no_table", "confetti"],
+      "sfx": [
+        { "name": "levelup", "offset": 0.06, "volume": 0.52 }
+      ],
+      "barista": { "pose": "celebrate", "emotion": "happy" },
+      "duet": {
+        "role": "outro",
+        "label": "3 / 3 chứ?",
+        "text": "All set! Did you get three out of three?",
+        "translation": "Xong rồi! Bạn đọc kịp cả 3 câu chứ? Bình luận bên dưới nhé!",
+        "site": "opicpractice.com"
+      },
+      "voice_lines": [
+        {
+          "speaker": "barista",
+          "lang": "en",
+          "text": "All set! Did you get three out of three?",
+          "translation": "Xong rồi! Bạn đọc kịp cả 3 câu chứ?"
+        }
+      ]
+    }
+  ]
+}

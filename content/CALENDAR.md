@@ -1,6 +1,6 @@
 # Lịch sản xuất và đăng bài đa kênh: OPIc Practice
 
-Chiến lược hiện tại tập trung **toàn bộ giai đoạn đầu vào tuyến Video dài `16:9` (`1920×1080`)** trên **YouTube** (kênh chủ lực kéo tìm kiếm tự nhiên) và **Facebook Fanpage** (tải trực tiếp tệp MP4, đặt liên kết ở bình luận đầu tiên). Toàn bộ tuyến **Video ngắn Shorts `9:16`** (*"Mẹo nâng band OPIc 30 giây"* và *"Tòa nhà nhỏ ở Seoul"*) được **để ở giai đoạn cuối**, chỉ mở lại khi kho Video dài đã đủ dày.
+Chiến lược hiện tại tập trung **toàn bộ giai đoạn đầu vào tuyến Video dài `16:9` (`1920×1080`)** trên **YouTube** (kênh chủ lực kéo tìm kiếm tự nhiên) và **Facebook Fanpage** (tải trực tiếp tệp MP4, đặt liên kết ở bình luận đầu tiên). Tuyến **Video ngắn Shorts `9:16`** (mỗi tập độc lập 20 đến 40 giây nói tiếng Anh theo chủ đề đời sống tự do, không làm phim nhiều tập) sẽ triển khai song song hoặc ngay sau khi kho Video dài ổn định.
 
 ---
 
@@ -104,14 +104,15 @@ Tất cả đều lấy từ kho **80 chủ đề học (`topic_bank`)**, tuyệ
 
 ---
 
-## 4. Giai đoạn cuối (làm sau): Video ngắn Shorts `9:16`
+## 4. Tuyến Video ngắn Shorts `9:16` (độc lập từng tập, nói tiếng Anh đa chủ đề)
 
-Toàn bộ tài sản Video ngắn `9:16` được **giữ nguyên và chỉ mở lại sau khi kho Video dài đã có nền tảng ổn định**, lúc đó mỗi Short sẽ gắn **Related Video** trỏ thẳng về Video dài cùng chủ đề để kéo lượt xem chất lượng:
+Mỗi video ngắn dài **20 đến 40 giây**, độc lập hoàn toàn (người xem vào tập nào cũng hiểu và luyện nói được ngay, không làm cốt truyện nhiều tập). Khi đăng YouTube Shorts có thể gắn **Related Video** trỏ về Video dài `16:9` để kéo lượt xem chất lượng:
 
-| Mã bảo lưu | Playlist Shorts (`9:16`) | Tài nguyên đã có sẵn |
+| Mã tuyến | Định dạng Shorts (`9:16`) | Nội dung chính |
 |---|---|---|
-| `S01` | Mẹo nâng band OPIc trong 30 giây | Đã có bản dựng thử `output/ep01-funny-vs-fun/final.mp4` và `output/ep02-boring-vs-bored/final.mp4` |
-| `S02` | Tòa nhà nhỏ ở Seoul (Tập 1 và Tập 2) | [001-tnn01-la-thu-gui-ba-lan.md](./posts/001-tnn01-la-thu-gui-ba-lan.md), [002-tnn02-ba-lan-chi-noi-tieng-viet.md](./posts/002-tnn02-ba-lan-chi-noi-tieng-viet.md), `episodes/tnn01...json`, `episodes/tnn02...json` (cần làm sẵn đủ 4 tập trước khi mở công khai) |
+| `S01` | Hội thoại 2 màu (`I read Blue, You read Yellow`) | 3D Stickman nói câu màu xanh, để trống ~4 giây kèm chữ chạy cho người xem đọc câu màu vàng thành tiếng. Tập 1 sẵn sàng: [001-s01-goi-ca-phe.md](./posts/001-s01-goi-ca-phe.md) (`output/s01-goi-ca-phe/final.mp4`, 28,8 giây) |
+| `S02` | Nâng cấp câu nói và tránh lỗi giao tiếp | Sách giáo khoa hay người mới nói vs. người bản xứ nói sao cho lịch sự và tự nhiên trong tình huống đời sống bất kỳ |
+| `S03` | Thử thách 3 giây: Câu này tiếng Anh nói sao? | Đưa tình huống đời thường hoặc câu cửa miệng quen thuộc, đếm ngược 3 giây rồi bật câu nói tự nhiên và ví dụ ngắn |
 
 ---
 

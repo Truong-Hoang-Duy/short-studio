@@ -2,40 +2,43 @@
 
 Dùng chung cho **5 chế độ xuất Video dài `16:9` (`1920×1080`)** từ kho **80 chủ đề học (`topic_bank`)** trên ứng dụng OPIc Practice (tuyệt đối không lấy câu hỏi từ bộ đề phòng thi `question_bank`).
 
-- **Quy tắc tiêu đề và mô tả:** Viết liền tự nhiên như cách người học gõ tìm trên YouTube, **không dùng dấu gạch đứng `|`, không dùng dấu chấm giữa `·`, không dùng dấu gạch ngang ngắt vế**.
+- **Quy tắc tiêu đề và mô tả:** Viết liền tự nhiên như cách người học gõ tìm trên YouTube, **không dùng dấu gạch đứng `|`, không dùng dấu chấm giữa `·`, không dùng dấu gạch ngang ngắt vế, không dùng dấu `&`**.
+- **Độ dài và cách viết hoa tiêu đề:** Giữ gọn **`50` đến `65` ký tự** để hiện trọn vẹn trên điện thoại không bị cắt `...`; viết hoa **chữ cái đầu tên chủ đề** (`chủ đề Nhà ở và gia đình`) để tạo điểm nhấn tự nhiên và kèm từ khóa tiếng Anh ngắn trong ngoặc `([Từ khóa EN])` để bắt thêm lượt tìm song ngữ (VD: `(Home)`, `(Work)`, `(Movies)`).
+- **Quy tắc mốc thời gian (Chapters):** Với các video chia theo từng câu (`reflex`, `questions`, `model`, `shadowing`), luôn ghi **đúng nhãn dạng câu hỏi** trong app (`Miêu tả`, `Thói quen`, `Kỷ niệm và sự cố`, `So sánh`, `Vấn đề xã hội`, `Đóng vai đặt câu hỏi`, `Đóng vai xử lý sự cố`, `Trải nghiệm liên quan`) thay vì lặp lại mô tả chung chung. App đã tự sinh chuẩn định dạng này khi bấm **`Sao chép mô tả và Chapters`** (video tổng hợp nhiều chủ đề sẽ tự kèm thêm tên chủ đề).
 - **Cách xuất nhanh cho Admin:** Tạo 1 video gồm combo 3 câu chuẩn (`D1, R1, P1` hoặc `RP1, RP2, RP3` với Nhập vai), mở trình phát và đổi lần lượt **`Kiểu xuất video`** trong ngăn **`Tải về` mục `YouTube Admin`** để tải MP4 `1080p`, ảnh bìa `1280×720` và sao chép mô tả có mốc Chapters `00:00`.
-- **Tích đồng thời 2 Playlist trên YouTube:** 1 Playlist theo **Cách luyện** (bên dưới) và 1 Playlist theo **Dạng bài OPIc** (*Khảo sát Survey*, *Nhập vai câu 11 đến 13*, *Đột xuất*, *Câu 14 đến 15*).
+- **Tích đồng thời 2 Playlist trên YouTube:** 1 Playlist theo **Cách luyện** (bên dưới) và 1 Playlist theo **Dạng bài OPIc** (*OPIc chủ đề khảo sát Survey*, *Nhập vai câu 11 đến 13*, *Đột xuất*, *Câu 14 đến 15*).
 
 ---
 
-## 1. Mẫu tiêu đề YouTube viết liền chuẩn tìm kiếm (`55` đến `85` ký tự)
+## 1. Mẫu tiêu đề YouTube viết liền chuẩn tìm kiếm (`50` đến `65` ký tự)
 
 - **Playlist `Thi thử hỏi đáp OPIc theo từng chủ đề` (`reflex`):**
   ```text
-  Thi thử hỏi đáp OPIc [Mức] chủ đề [Tên chủ đề] có đếm ngược và bài mẫu
+  Thi thử hỏi đáp OPIc [Mức] chủ đề [Tên chủ đề] ([Từ khóa EN])
   ```
+  *(VD: `Thi thử hỏi đáp OPIc IM chủ đề Nhà ở và gia đình (Home)`, nếu muốn thuần Việt thì bỏ phần ngoặc cuối)*
 - **Playlist `Luyện nghe câu hỏi OPIc không phụ đề` (`questions`):**
   ```text
-  Luyện nghe câu hỏi OPIc [Mức] chủ đề [Tên chủ đề] không chữ rồi kiểm tra đề
+  Luyện nghe câu hỏi OPIc [Mức] chủ đề [Tên chủ đề] ([Từ khóa EN])
   ```
 - **Playlist `Bài mẫu OPIc có câu hỏi và câu trả lời` (`model`):**
   ```text
-  Bài mẫu OPIc [Mức] chủ đề [Tên chủ đề] trọn 3 câu hỏi đáp kèm Vietsub
+  Bài mẫu OPIc [Mức] chủ đề [Tên chủ đề] ([Từ khóa EN]) kèm Vietsub
   ```
 - **Playlist `Luyện nói Shadowing OPIc theo giọng Mỹ` (`shadowing`):**
   ```text
-  Luyện nói Shadowing OPIc [Mức] chủ đề [Tên chủ đề] đọc nhại theo giọng Mỹ
+  Luyện nói Shadowing OPIc [Mức] chủ đề [Tên chủ đề] ([Từ khóa EN])
   ```
 - **Playlist `Luyện nghe OPIc 3 phần có Vietsub và không phụ đề` (`three_part`):**
   ```text
-  Luyện nghe OPIc [Mức] chủ đề [Tên chủ đề] 3 phần phản xạ có Vietsub
+  Luyện nghe OPIc [Mức] chủ đề [Tên chủ đề] 3 phần có Vietsub
   ```
 - **Playlist `Tổng hợp OPIc nhiều chủ đề nghe liên tục` (ghép 3 đến 5 chủ đề, 9 đến 15 câu):**
   ```text
-  Tổng hợp bài mẫu OPIc [Mức] 5 chủ đề [Survey / Đột xuất / Nhập vai] hay ra nhất kèm Vietsub
+  Tổng hợp bài mẫu OPIc [Mức] 5 chủ đề [Survey / Đột xuất / Nhập vai] kèm Vietsub
   ```
   ```text
-  Thi thử hỏi đáp OPIc [Mức] trọn bộ 5 chủ đề 15 câu có đếm ngược và bài mẫu
+  Thi thử hỏi đáp OPIc [Mức] trọn bộ 5 chủ đề 15 câu có đếm ngược
   ```
 
 ---
@@ -44,16 +47,18 @@ Dùng chung cho **5 chế độ xuất Video dài `16:9` (`1920×1080`)** từ k
 
 ### Playlist 1: Thi thử hỏi đáp OPIc theo từng chủ đề (`reflex`)
 
-**Mô tả:**
-```text
-Thi thử hỏi đáp OPIc mức [Mức] chủ đề [Tên chủ đề] gồm 3 câu hỏi giọng [Tên giọng]: nghe giám khảo hỏi, nghe tiếng bíp, tự trả lời trong [45 hoặc 60] giây rồi đối chiếu ngay với bài mẫu.
+*(Lưu ý: Ảnh bìa Thumbnail và mô tả tự khớp theo công tắc `Nghe bài mẫu sau khi trả lời`: tắt thì chỉ hiện `1. Nghe hỏi → 2. Trả lời` và không ghi phần đối chiếu bài mẫu; bật thì hiện đủ `1. Nghe hỏi → 2. Trả lời → 3. Bài mẫu`.)*
 
-Tự học miễn phí kho 80 chủ đề 4 mức, tự ghép MP3, tạo Video luyện nghe nói và thi thử phòng thi 15 câu tại: https://opicpractice.com/
+**Mô tả** *(lấy trực tiếp từ nút `Sao chép mô tả và Chapters` trong app)*:
+```text
+Thi thử hỏi đáp OPIc mức [Mức] chủ đề [Tên chủ đề] gồm 3 câu hỏi giọng [Tên giọng]: nghe giám khảo hỏi, nghe tiếng bíp, tự trả lời từ [60] đến [75] giây tùy dạng câu[ nếu bật bài mẫu: rồi đối chiếu ngay với bài mẫu].
+
+Trải nghiệm miễn phí kho 80 chủ đề 4 mức, tự ghép MP3, Video luyện nghe nói và phòng thi thử 15 câu tại: https://opicpractice.com/
 
 Mốc thời gian luyện tập:
-00:00 Câu 1: Nghe hỏi, tự trả lời [45 hoặc 60] giây và bài mẫu đối chiếu
-[MM:SS] Câu 2: Nghe hỏi, tự trả lời [45 hoặc 60] giây và bài mẫu đối chiếu
-[MM:SS] Câu 3: Nghe hỏi, tự trả lời [45 hoặc 60] giây và bài mẫu đối chiếu
+00:00 Câu 1: [Nhãn dạng câu, VD: Miêu tả] (60 giây)
+[MM:SS] Câu 2: [Nhãn dạng câu, VD: Thói quen] (60 giây)
+[MM:SS] Câu 3: [Nhãn dạng câu, VD: Kỷ niệm và sự cố] (75 giây)
 
 Các câu hỏi trong video (3 câu):
 1. [Câu hỏi 1]
@@ -86,9 +91,9 @@ Luyện nghe hiểu câu hỏi OPIc mức [Mức] chủ đề [Tên chủ đề]
 Tự học miễn phí kho 80 chủ đề 4 mức, tự ghép MP3, tạo Video luyện nghe nói và thi thử phòng thi 15 câu tại: https://opicpractice.com/
 
 Mốc thời gian câu hỏi:
-00:00 Câu 1: Nghe không chữ và kiểm tra câu hỏi
-[MM:SS] Câu 2: Nghe không chữ và kiểm tra câu hỏi
-[MM:SS] Câu 3: Nghe không chữ và kiểm tra câu hỏi
+00:00 Câu 1: [Nhãn dạng câu, VD: Miêu tả]
+[MM:SS] Câu 2: [Nhãn dạng câu, VD: Thói quen]
+[MM:SS] Câu 3: [Nhãn dạng câu, VD: Kỷ niệm và sự cố]
 
 Các câu hỏi trong video (3 câu):
 1. [Câu hỏi 1]
@@ -121,9 +126,9 @@ Trọn bộ bài mẫu hỏi đáp OPIc mức [Mức] chủ đề [Tên chủ đ
 Khám phá miễn phí kho 80 chủ đề OPIc 4 mức IL, IM, IH, AL và phòng thi thử 15 câu tại: https://opicpractice.com/
 
 Mốc thời gian bài mẫu:
-00:00 Câu 1: Câu hỏi và bài mẫu mức [Mức]
-[MM:SS] Câu 2: Câu hỏi và bài mẫu mức [Mức]
-[MM:SS] Câu 3: Câu hỏi và bài mẫu mức [Mức]
+00:00 Câu 1: [Nhãn dạng câu, VD: Miêu tả]
+[MM:SS] Câu 2: [Nhãn dạng câu, VD: Thói quen]
+[MM:SS] Câu 3: [Nhãn dạng câu, VD: Kỷ niệm và sự cố]
 
 Các câu hỏi trong video (3 câu):
 1. [Câu hỏi 1]
@@ -156,9 +161,9 @@ Luyện nói theo Shadowing OPIc mức [Mức] chủ đề [Tên chủ đề] g�
 Tự chọn tốc độ, khoảng nghỉ và tạo video luyện nói cho 80 chủ đề miễn phí tại: https://opicpractice.com/
 
 Mốc thời gian luyện nói theo:
-00:00 Câu 1: Đọc nhại từng câu theo giọng [Tên giọng]
-[MM:SS] Câu 2: Đọc nhại từng câu theo giọng [Tên giọng]
-[MM:SS] Câu 3: Đọc nhại từng câu theo giọng [Tên giọng]
+00:00 Câu 1: [Nhãn dạng câu, VD: Miêu tả]
+[MM:SS] Câu 2: [Nhãn dạng câu, VD: Thói quen]
+[MM:SS] Câu 3: [Nhãn dạng câu, VD: Kỷ niệm và sự cố]
 
 Các câu hỏi trong video (3 câu):
 1. [Câu hỏi 1]
@@ -270,3 +275,34 @@ Lưu bài lại để ôn hằng ngày nhé. Đường dẫn tự học 80 chủ
 ```text
 Tự tạo Video 5 chế độ, ghép MP3 cho 80 chủ đề OPIc và thi thử 15 câu miễn phí tại: https://opicpractice.com/
 ```
+
+---
+
+## 4. Checklist thiết lập Playlist và mục `Show more` trên YouTube Studio (giao diện hiện tại)
+
+### Khi tạo mới Danh sách phát (`Create a new playlist`)
+- **Visibility:** `Public`
+- **Default video order:** `Manual` *(hoặc `Date added (oldest)` để tập cơ bản đầu tiên nằm trên cùng)*
+- **Language → Title and description:** `Vietnamese`
+- **Mô tả chuẩn Playlist 1 (`Thi thử hỏi đáp OPIc theo từng chủ đề`):**
+  `Chuỗi video thi thử hỏi đáp OPIc theo từng chủ đề quen thuộc: nghe giám khảo hỏi, nghe hiệu lệnh và tự trả lời theo đồng hồ đếm ngược. Tự học trọn bộ 80 chủ đề và thi thử OPIc 15 câu miễn phí tại https://opicpractice.com/`
+
+### Điền nhanh mục `Show more` khi đăng video
+*(Nên cài sẵn các mục cố định trong **Settings → Upload defaults → Advanced settings** để các video sau không phải chọn lại)*:
+
+1. **Audience:** `No, it's not made for kids`
+2. **Paid promotion:** `No, my video doesn't include paid promotion` *(kênh tự giới thiệu sản phẩm của mình, không phải quảng cáo thuê từ bên thứ ba)* · **Brand partnerships:** bỏ qua.
+3. **`AI use`:** chọn **`No`** *(không ghép mặt hay giọng người ngoài đời, không chỉnh cảnh sự kiện, không tạo nhạc nền tổng hợp, đúng 4 tiêu chí YouTube liệt kê)* · **Collaboration:** bỏ qua.
+4. **Automatic chapters / Featured places / Automatic concepts:** giữ mặc định *(mốc `00:00` trong Description sẽ tự ghi đè chương tự động)*.
+5. **Tags:** dán danh sách từ khóa cách nhau bằng dấu phẩy theo chủ đề, ví dụ:
+   `thi thử OPIc, thi thử hỏi đáp OPIc, OPIc IM, OPIc nhà ở và gia đình, OPIc home, luyện nói OPIc, phản xạ OPIc, tự học OPIc, luyện thi OPIc, OPIc Practice`
+6. **Language and captions certification:**
+   - **Video language:** `English (United States)` *(vì lời đọc trong video là tiếng Anh Mỹ, giúp YouTube nhận diện âm thanh và tạo CC chuẩn)*
+   - **Caption certification:** `None`
+7. **Recording date and location:** để `None` cả 2 ô.
+8. **License:** `Standard YouTube License` · giữ tích `Allow embedding` và `Publish to subscriptions feed and notify subscribers`.
+9. **Shorts remixing:** `Allow video and audio remixing` *(hoặc `Don't allow remixing` nếu không muốn kênh khác cắt lại)* · **React live:** `Allow eligible channels`.
+10. **Category:** `Education`
+    - **Level:** `None`
+    - **Exam, course, or standard:** gõ `OPIc` *(chọn nếu YouTube có gợi ý, không có thì để `None`)*
+11. **Comments and ratings:** `Comments: On` · `Moderation: Basic` · `Who can comment: Anyone` · `Sort by: Top` · tích `Show how many viewers like this video`.

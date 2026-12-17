@@ -22,7 +22,7 @@ Hồ sơ thiết lập Fanpage và chiến lược chia sẻ giá trị trên Fa
 
 ### Tiểu sử ngắn (Bio, tối đa 101 ký tự)
 ```text
-Luyện nói tiếng Anh và thi thử OPIc 15 câu miễn phí. Phim ngắn 3D, mẹo nâng band IM lên IH, AL.
+Luyện nói tiếng Anh giao tiếp và thi thử OPIc 15 câu miễn phí. Video ngắn nói tự nhiên mỗi ngày.
 ```
 
 ### Phần Giới thiệu chi tiết (About / Intro)
@@ -30,9 +30,9 @@ Luyện nói tiếng Anh và thi thử OPIc 15 câu miễn phí. Phim ngắn 3D,
 OPIc Practice là nền tảng tự học luyện nói và mô phỏng thi thử OPIc giúp người học nâng band từ IL, IM lên IH và AL.
 
 Trên Fanpage OPIc Practice có gì?
-• Phim ngắn hoạt hình 3D "Tòa nhà nhỏ ở Seoul": học câu tiếng Anh giao tiếp đời sống tự nhiên có dịch tiếng Việt.
-• Mẹo sửa lỗi diễn đạt kiểu Việt, chọn chủ đề Survey và xử lý câu nhập vai trong 30 giây.
-• Video luyện nghe OPIc 3 phần theo từng chủ đề đi thi gần đây.
+• Video ngắn luyện nói tiếng Anh giao tiếp tự nhiên qua tình huống đời sống ngắn gọn, dễ áp dụng ngay.
+• Mẹo chọn chủ đề Survey, xử lý câu nhập vai và nâng cấp cách diễn đạt tiếng Anh tự nhiên.
+• Video thi thử hỏi đáp, bài mẫu song ngữ và luyện nghe 3 phần theo từng chủ đề đi thi gần đây.
 
 Trải nghiệm miễn phí 80 chủ đề, ghép MP3 nghe tắt màn hình và phòng thi thử 15 câu tại: https://opicpractice.com/
 
@@ -48,9 +48,9 @@ Lưu ý: Công cụ học tập độc lập, không trực thuộc, không đư
 Chào mừng bạn đến với OPIc Practice, góc tự học tiếng Anh giao tiếp và luyện nói OPIc mỗi ngày 🎯
 
 Dù bạn đang ôn thi OPIc cho mục tiêu tuyển dụng, xét phụ cấp ngoại ngữ hay đơn giản muốn phản xạ tiếng Anh tự nhiên hơn, trang này chia sẻ đều đặn mỗi tuần:
-1. Loạt phim ngắn 3D "Tòa nhà nhỏ ở Seoul": học câu giao tiếp qua cốt truyện gần gũi.
-2. Mẹo nâng band OPIc 30 giây: nhận diện lỗi hay gặp và câu thay thế tự nhiên hơn.
-3. Video luyện nghe 3 phần (chữ chạy, kèm Vietsub và nghe không phụ đề) theo các chủ đề Survey quen thuộc.
+1. Video ngắn 30 giây luyện nói tiếng Anh tự nhiên qua tình huống giao tiếp đời sống quen thuộc.
+2. Video thi thử hỏi đáp có đếm ngược và bài mẫu song ngữ theo 80 chủ đề OPIc.
+3. Video luyện nghe 3 phần (chữ chạy, kèm Vietsub và nghe không phụ đề) giúp tự ngấm phản xạ.
 
 Bạn có thể bắt đầu tự học 80 chủ đề, tạo video nghe 3 phần, ghép MP3 và thi thử OPIc 15 câu miễn phí (đường dẫn trải nghiệm ở ngay bình luận đầu tiên bên dưới 👇).
 

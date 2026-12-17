@@ -13,8 +13,7 @@ Hiện tại chiến lược ưu tiên **phủ kho Video dài `16:9` trên YouTu
 | **GĐ 1 (Chính)** | **Video dài `16:9` theo 5 Playlist luyện OPIc:** Thi thử hỏi đáp theo từng chủ đề, Luyện nghe câu hỏi, Bài mẫu có câu hỏi và câu trả lời, Luyện nói Shadowing và Luyện nghe OPIc 3 phần | `16:9` (`1920×1080`) và Thumbnail `1280×720` | **Kênh chủ lực:** Video dài SEO tìm kiếm, mốc Chapters `00:00`, tích đồng thời 2 Playlist và đặt link bấm trực tiếp | Tải trực tiếp bản MP4 lên Fanpage *(không chỉ dán link YouTube, đặt link ở bình luận 1)* | Không đăng nguyên video dài *(chờ GĐ 2)* |
 | **GĐ 1 (Mở kênh)** | **Video giới thiệu kênh** (`output/channel-trailer/final.mp4`, `0:59`) và **Hướng dẫn web** (`guide-vi.mp4`) | `16:9` (`1920×1080`) | Video giới thiệu kênh (Channel Trailer) cho người chưa đăng ký | Ghim video giới thiệu đầu Fanpage | Không cần đăng nguyên bản dài |
 | **GĐ 1 (Hỗ trợ)** | **Bài chia sẻ dạng chữ và bảng tóm tắt mẫu câu** (theo chủ đề tuần) | Văn bản và ảnh | Tab Bài đăng (Posts) trên YouTube | Bài viết Fanpage và chia sẻ giá trị trong Group ôn thi OPIc | *(Bổ sung ảnh trượt ở GĐ 2)* |
-| **GĐ 2 (Làm sau)** | **Mẹo nâng band OPIc 30 giây** (`short-studio`) | `9:16` (`1080×1920`) | YouTube Shorts (gắn Related Video trỏ về Video dài `16:9` cùng chủ đề) | Facebook Reels (link ở bình luận 1) | Video ngắn sạch không watermark |
-| **GĐ 2 (Làm sau)** | **Phim ngắn 3D *"Tòa nhà nhỏ ở Seoul"*** (`short-studio`) | `9:16` (`1080×1920`) | YouTube Shorts (Playlist riêng và nối Related Video tập tiếp theo) | Facebook Reels (link ở bình luận 1) | Video ngắn sạch không watermark |
+| **GĐ 2 (Mở rộng)** | **Video ngắn luyện nói tiếng Anh độc lập** (`short-studio`, 20 đến 40 giây, đa chủ đề đời sống) | `9:16` (`1080×1920`) | YouTube Shorts (gắn Related Video trỏ về Video dài `16:9`) | Facebook Reels (link ở bình luận 1) | Video ngắn sạch không watermark |
 
 ---
 

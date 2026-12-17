@@ -106,6 +106,15 @@ const CAMERA_PRESETS = {
     target: [0.03, 1.74, -0.1],
     roll: 0,
   },
+  // Clean centered close-up for single-host interactive Duet Shorts (keeps cafe menu edge out of frame)
+  duet_close: {
+    pos: [-0.36, 2.0, 3.6],
+    drift: [0.05, 0.0, -0.16],
+    target: [0.05, 1.7, -0.1],
+    fov: 38,
+    roll: 0,
+    fixed: true,
+  },
   drama_zoom_center: {
     pos: [0.08, 1.95, 4.9],
     drift: [0, 0, 0],

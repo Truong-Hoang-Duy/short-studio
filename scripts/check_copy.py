@@ -1,6 +1,6 @@
 """Automated brand copy & social publishing linter for OPIc Social & Shorts Studio.
 
-Scans channels/, content/, series/, and episodes/ for:
+Scans channels/, content/, and episodes/ for:
   1. Forbidden "AI" / "trí tuệ nhân tạo" / "AI가" phrasing in learner-facing copy
   2. Forbidden "&" (or "&amp;") in Vietnamese copy (use "và" or ",")
   3. Forbidden "thật" / "real exam/test/results" claims
@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import List, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
-SCAN_DIRS = ("channels", "content", "series", "episodes")
+SCAN_DIRS = ("channels", "content", "episodes")
 
 FORBIDDEN_EMOJIS = ("\u2728", "\U0001fa84", "\U0001f916")  # sparkles, magic wand, robot
 # Case-sensitive \bAI\b avoids false positives on Vietnamese "ai" ("who")

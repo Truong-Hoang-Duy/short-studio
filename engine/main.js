@@ -7,7 +7,7 @@ import { stairHeight } from './sets.js';
 
 const params = new URLSearchParams(window.location.search);
 const isHeadless = params.get('headless') === '1';
-const episodeUrl = params.get('episode') || '../episodes/tnn01-la-thu-gui-ba-lan.json';
+const episodeUrl = params.get('episode') || '';
 const showSafezone = params.get('safezone') === '1';
 
 if (!isHeadless) {

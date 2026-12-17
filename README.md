@@ -16,9 +16,8 @@ short-studio/
 ├── content/                # Lịch đăng đa kênh (CALENDAR.md), mẫu bài (templates/) và từng gói bài đăng (posts/)
 ├── .agents/skills/         # Bộ kỹ năng agent (Three.js Stickman, Shot Director, Critique Frame, Social Publisher)
 ├── cast/characters.json    # Thư viện nhân vật: giọng đọc theo ngôn ngữ, bảng tên
-├── engine/                 # Bộ dựng 3D Three.js (nhân vật, 10 bối cảnh) + camera + HUD 9:16
-├── episodes/               # Kịch bản từng tập dạng JSON (30–55 giây)
-├── series/                 # Tài liệu series phim ngắn (nhân vật, quy tắc viết, dàn ý)
+├── engine/                 # Bộ dựng 3D Three.js (nhân vật, bối cảnh) + camera + HUD 9:16
+├── episodes/               # Kịch bản từng video ngắn độc lập dạng JSON (20–40 giây)
 ├── scripts/                # Pipeline TTS + SFX + render MP4 + kiểm duyệt ngôn từ + tạo ảnh bìa kênh
 ├── STYLE_BIBLE.md          # Quy chuẩn thẩm mỹ, nhịp dựng và vùng an toàn TikTok/Reels/Shorts
 └── output/                 # Thành phẩm .mp4, .srt, contact_sheet.jpg, brand_art/*.png (được gitignore)
@@ -70,27 +69,27 @@ python -m venv .venv
 
 ---
 
-## 3. Chạy thử và xuất video mẫu (Episode 1)
+## 3. Chạy thử và xuất video ngắn `9:16`
 
 ### Xem trước trực tiếp trong trình duyệt (Preview nhanh)
 ```bash
 npm run preview
-# Mở: http://127.0.0.1:8765/engine/?episode=../episodes/tnn01-la-thu-gui-ba-lan.json
+# Mở: http://127.0.0.1:8765/engine/?episode=../episodes/<ten-tap>.json
 ```
 
 ### Xuất file MP4 `1080×1920` (kèm giọng đọc + hiệu ứng âm thanh + phụ đề + bảng kiểm khung hình)
 ```bash
-# macOS (dùng .venv của shorts-studio hoặc ../.venv của repo cha)
-../.venv/bin/python scripts/render_short.py episodes/tnn01-la-thu-gui-ba-lan.json
+# macOS / Windows
+python scripts/render_short.py episodes/<ten-tap>.json
 
 # Kiểm tra nhanh bố cục tất cả các cảnh trong vài giây (1 ảnh preview_sheet.jpg)
-../.venv/bin/python scripts/render_short.py episodes/tnn01-la-thu-gui-ba-lan.json --preview-sheet
+python scripts/render_short.py episodes/<ten-tap>.json --preview-sheet
 
 # Bản nhanh 720x1280 để duyệt chuyển động trước (render nhanh gấp ~2 lần)
-../.venv/bin/python scripts/render_short.py episodes/tnn01-la-thu-gui-ba-lan.json --draft
+python scripts/render_short.py episodes/<ten-tap>.json --draft
 ```
 
-Thành phẩm xuất ra trong `output/tnn01-la-thu-gui-ba-lan/`:
+Thành phẩm xuất ra trong `output/<ten-tap>/`:
 - `final.mp4` — Video dọc `9:16`, H.264, âm lượng chuẩn `-16 LUFS`, đăng thẳng TikTok / YouTube Shorts / Reels.
 - `subtitles.srt` — Phụ đề khớp từng câu.
 - `contact_sheet.jpg` — Bảng 3×3 khung hình đại diện kèm mốc thời gian để kiểm tra nhanh lỗi bố cục/vùng an toàn trước khi đăng.
@@ -143,7 +142,7 @@ Tập phim chọn hoặc chỉnh nhân vật trong khóa `cast` (tùy chọn, kh
 python scripts/voices.py list                              # nhân vật và giọng theo từng ngôn ngữ
 python scripts/voices.py sample jiho kang --lang vi        # nghe thử: output/voice_samples/
 python scripts/voices.py sample sooah --lang en --text "Will you go out with me?"
-python scripts/voices.py check episodes/tnn01-la-thu-gui-ba-lan.json --online   # kiểm tra giọng của 1 tập
+python scripts/voices.py check episodes/<ten-tap>.json --online   # kiểm tra giọng của 1 tập
 python scripts/voices.py available --lang en-GB            # mọi giọng Edge của 1 locale
 ```
 
@@ -151,7 +150,7 @@ Edge TTS thỉnh thoảng trả lỗi `No audio was received` theo đợt: engin
 
 Nếu đang bật container Kokoro local của dự án chính (`http://127.0.0.1:8002`), có thể bật ưu tiên giọng Mỹ Kokoro cho các câu tiếng Anh:
 ```bash
-KOKORO_URL=http://127.0.0.1:8002 ../.venv/bin/python scripts/render_short.py episodes/tnn01-la-thu-gui-ba-lan.json --en-provider kokoro
+KOKORO_URL=http://127.0.0.1:8002 python scripts/render_short.py episodes/<ten-tap>.json --en-provider kokoro
 ```
 
 ---
@@ -169,13 +168,13 @@ Trong `voice_lines[].text` của câu tiếng Việt, bọc từ tiếng Anh b�
 - Từ điển phát âm `EN_PRONUNCIATION` trong `scripts/tts_engine.py`: `OPIc` → `OPIC` (đọc "Ô-pick"), `IL` → `I-L`, `AL` → `A-L`... (nếu để nguyên, giọng Mỹ đọc `IL` thành "I'll", `AL` thành "Hail").
 - Không dùng `tts_text` kiểu phiên âm Việt ("ô pích") nữa.
 
-## 5. Series K-drama: bối cảnh, nhân vật 3D, hiệu ứng
+## 5. Tham chiếu kịch bản 3D: bối cảnh, nhân vật, hiệu ứng
 
-Phim kể chuyện nhiều tập "Tòa nhà nhỏ ở Seoul": `episodes/tnn01-la-thu-gui-ba-lan.json`, `episodes/tnn02-ba-lan-chi-noi-tieng-viet.json` (các tập sau thêm dần), xem nhân vật, quy tắc viết và dàn ý trong [series/toa-nha-nho-o-seoul.md](series/toa-nha-nho-o-seoul.md). Hai file tập được tạo từ `scripts/build_tnn_episodes.py`: sửa kịch bản trong file đó rồi chạy `python scripts/build_tnn_episodes.py`, đừng sửa tay file JSON.
+Mỗi video ngắn độc lập là một tệp JSON đặt trong `episodes/<ten-tap>.json` (20 đến 40 giây, tập trung luyện nói tiếng Anh đa chủ đề).
 
 ```bash
-python scripts/render_short.py episodes/tnn01-la-thu-gui-ba-lan.json --preview-sheet   # duyệt bố cục
-python scripts/render_short.py episodes/tnn01-la-thu-gui-ba-lan.json                   # xuất MP4
+python scripts/render_short.py episodes/<ten-tap>.json --preview-sheet   # duyệt bố cục
+python scripts/render_short.py episodes/<ten-tap>.json                   # xuất MP4
 ```
 
 **Khóa cấp tập**
@@ -225,7 +224,7 @@ python scripts/render_short.py episodes/tnn01-la-thu-gui-ba-lan.json            
 Sơ đồ sàn của từng set (vùng đi lại `bounds`, vật cản `obstacles`: quầy, bàn, giường, xe lăn, xe máy...) nằm trong `engine/stage_layout.json`. Khi render một tập có `"staging": "facing"`, `render_short.py` gọi `staging.annotate()`: ai đi thì được tìm đường vòng qua vật cản và người đứng yên, thời gian đi tính theo quãng đường, beat tự kéo dài để người tới nơi rồi mới cắt. Kiểm tra trước khi render (không tạo video):
 
 ```bash
-python scripts/staging.py check episodes/tnn02-ba-lan-chi-noi-tieng-viet.json
+python scripts/staging.py check episodes/<ten-tap>.json
 ```
 
 Lệnh báo khi nhân vật tự dưng hiện ra (thiếu `from`), đứng chồng lên nhau (trừ khi ôm), đứng trong đồ vật, đứng ngoài sàn, không lách qua được vật cản, hoặc đi nhanh quá 1,6 lần bình thường. Thêm đồ vật mới vào set thì thêm cả vào `stage_layout.json`; vật cản có `owner` (xe lăn của bà Lan) không chặn chính người đó, có `unless` thì bị bỏ khi beat có prop đó (`no_table`).

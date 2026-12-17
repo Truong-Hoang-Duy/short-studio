@@ -385,6 +385,189 @@
       body.story-mode .progress-track,
       body.story-mode .top-bar,
       body.story-mode .brand-footer { display: none; }
+
+      /* Clean minimalist 2-color Duet mode (Style A: 3D Stickman + zero HUD clutter) */
+      body.duet-mode .progress-track,
+      body.duet-mode .top-bar,
+      body.duet-mode .brand-footer,
+      body.duet-mode .brand-logo,
+      body.duet-mode .subtitle-slot,
+      body.duet-mode .subtitle-trans,
+      body.duet-mode .name-tag,
+      body.duet-mode .reaction-banner { display: none; }
+
+      #duet-top {
+        position: absolute;
+        top: 204px;
+        left: 60px;
+        right: 60px;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        z-index: 20;
+      }
+      body.duet-mode #duet-top { display: flex; }
+
+      .duet-topic-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        background: var(--paper);
+        border: 4px solid var(--ink);
+        box-shadow: 0 5px 0 var(--ink);
+        font-size: 26px;
+        font-weight: 900;
+        color: var(--ink);
+      }
+      .duet-legend {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .duet-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        font-size: 23px;
+        font-weight: 900;
+        border: 3.5px solid var(--ink);
+        box-shadow: 0 4px 0 var(--ink);
+        opacity: 0.62;
+        transform: scale(0.95);
+      }
+      .duet-chip.blue { background: #38bdf8; color: #0c192c; }
+      .duet-chip.yellow { background: #facc15; color: #1c1512; }
+      .duet-chip.active { opacity: 1; transform: scale(1.04); }
+
+      #duet-stage {
+        position: absolute;
+        left: 52px;
+        right: 148px;
+        bottom: 438px;
+        display: none;
+        flex-direction: column;
+        gap: 14px;
+        z-index: 25;
+      }
+      body.duet-mode #duet-stage { display: flex; }
+
+      .duet-card {
+        position: relative;
+        border-radius: 30px;
+        padding: 24px 30px 26px;
+        border: 5px solid var(--ink);
+        box-shadow: 0 11px 0 var(--ink);
+      }
+      .duet-card.blue {
+        background: #dbeafe;
+      }
+      .duet-card.yellow {
+        background: #fef08a;
+      }
+      .duet-card.hook,
+      .duet-card.outro {
+        background: var(--paper);
+      }
+
+      .duet-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .duet-role-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 6px 18px;
+        border-radius: 999px;
+        font-size: 22px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        border: 3.5px solid var(--ink);
+      }
+      .duet-card.blue .duet-role-pill { background: #0284c7; color: #ffffff; }
+      .duet-card.yellow .duet-role-pill { background: #facc15; color: #1c1512; }
+      .duet-card.hook .duet-role-pill { background: #2563eb; color: #ffffff; }
+      .duet-card.outro .duet-role-pill { background: #16a34a; color: #ffffff; }
+
+      .duet-timer-badge {
+        font-size: 25px;
+        font-weight: 900;
+        color: #1c1512;
+        background: #ffffff;
+        padding: 5px 15px;
+        border-radius: 999px;
+        border: 3.5px solid var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .duet-en {
+        font-size: 46px;
+        font-weight: 900;
+        line-height: 1.24;
+        color: #1c1512;
+        letter-spacing: -0.01em;
+      }
+      .duet-word {
+        display: inline-block;
+        margin: 0 0.045em;
+        border-radius: 10px;
+        padding: 0 3px;
+      }
+      .duet-card.blue .duet-word.upcoming { color: rgba(15, 23, 42, 0.42); }
+      .duet-card.blue .duet-word.spoken { color: #0f172a; }
+      .duet-card.blue .duet-word.active { color: #ffffff; background: #0284c7; padding: 0 10px; transform: scale(1.04); }
+
+      .duet-card.yellow .duet-word.upcoming { color: rgba(28, 21, 18, 0.46); }
+      .duet-card.yellow .duet-word.spoken { color: #1c1512; }
+      .duet-card.yellow .duet-word.active { color: #1c1512; background: #facc15; padding: 0 10px; box-shadow: inset 0 0 0 2.5px var(--ink); transform: scale(1.05); }
+
+      .duet-hook-blue { color: #0284c7; }
+      .duet-hook-yellow { color: #ca8a04; background: #fef08a; padding: 0 10px; border-radius: 12px; }
+
+      .duet-vi {
+        margin-top: 12px;
+        font-size: 29px;
+        font-weight: 700;
+        line-height: 1.3;
+        color: #475569;
+      }
+      .duet-card.yellow .duet-vi { color: #57534e; }
+
+      .duet-bar-track {
+        margin-top: 18px;
+        height: 14px;
+        width: 100%;
+        border-radius: 999px;
+        background: rgba(28, 21, 18, 0.14);
+        border: 3px solid var(--ink);
+        overflow: hidden;
+      }
+      .duet-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #f59e0b, #facc15);
+        border-radius: 999px;
+      }
+      .duet-site {
+        margin-top: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 20px;
+        border-radius: 999px;
+        background: #0f172a;
+        color: #f8fafc;
+        font-size: 24px;
+        font-weight: 800;
+      }
       .cta-logo {
         display: block;
         height: 110px;
@@ -827,6 +1010,15 @@
 
         <div class="reaction-banner" id="reaction-banner"></div>
         <div class="card-slot" id="card-slot"></div>
+
+        <div id="duet-top">
+          <div class="duet-topic-pill" id="duet-topic">Gọi cà phê bằng tiếng Anh</div>
+          <div class="duet-legend">
+            <span class="duet-chip blue" id="duet-chip-blue">XANH · Nghe</span>
+            <span class="duet-chip yellow" id="duet-chip-yellow">VÀNG · Bạn nói</span>
+          </div>
+        </div>
+        <div id="duet-stage"></div>
 
         <div class="name-tag" id="name-tag"></div>
         <div class="subtitle-slot">

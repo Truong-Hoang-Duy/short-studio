@@ -25,7 +25,7 @@ Hồ sơ thiết lập và quy tắc vận hành kênh TikTok cho **OPIc Practic
 
 ### Tiểu sử TikTok (Bio, giới hạn 80 ký tự)
 ```text
-Phim 3D học tiếng Anh · Mẹo OPIc IM→AL
+Luyện nói tiếng Anh 30 giây · OPIc IM→AL
 Tự học miễn phí: opicpractice.com
 ```
 *(Độ dài: 74 ký tự, vừa khít giới hạn 80 ký tự của TikTok).*
@@ -36,12 +36,12 @@ Tự học miễn phí: opicpractice.com
 
 1. **Tuyệt đối không đăng lại video có logo nền tảng khác:** Luôn tải lên tệp `output/<id>/final.mp4` sạch xuất trực tiếp từ `short-studio` (không tải từ YouTube hay Reels về đăng chéo vì thuật toán TikTok bóp đề xuất video dính watermark).
 2. **Định dạng tối ưu cho TikTok:**
-   - Ưu tiên 2 tuyến video ngắn `9:16` từ `short-studio`: **Phim ngắn *"Tòa nhà nhỏ ở Seoul"*** (48 đến 55 giây) và ***"Mẹo nâng band OPIc 30 giây"*** (30 đến 40 giây).
-   - Video dài 3 phần `16:9` (8 đến 13 phút) **không** nên đăng nguyên bản lên TikTok; thay vào đó hãy ghim bình luận dẫn sang kênh YouTube hoặc trang `opicpractice.com`.
-3. **Tạo Danh sách phát (Playlist) trên TikTok ngay khi đủ điều kiện:** Gom riêng Playlist **`Tòa nhà nhỏ ở Seoul`** và **`Mẹo nâng band OPIc`** để người xem tập 1 bấm xem liền tập 2, tập 3.
+   - Ưu tiên các video ngắn `9:16` độc lập (20 đến 40 giây) tập trung vào **nói tiếng Anh giao tiếp đa chủ đề**: hội thoại 2 lượt *Bạn đọc câu màu vàng*, đố nhanh 3 giây *Câu này tiếng Anh nói sao?*, nâng cấp câu nói tự nhiên và tình huống hài 3D Stickman.
+   - Video dài `16:9` (4 đến 15 phút) **không** nên đăng nguyên bản lên TikTok; thay vào đó hãy ghim bình luận dẫn sang kênh YouTube hoặc trang `opicpractice.com`.
+3. **Tạo Danh sách phát (Playlist) trên TikTok ngay khi đủ điều kiện:** Gom riêng Playlist **`Nói tiếng Anh tự nhiên`** và **`Luyện phản xạ 2 lượt`** để người xem dễ lướt luyện liên tục.
 4. **Cấu trúc Caption ngắn gọn cho TikTok (tối đa 1 đến 2 dòng và 4 đến 6 hashtag):**
-   - Dòng 1: Câu hỏi gợi tò mò hoặc tình huống nổi bật của tập.
+   - Dòng 1: Câu hỏi gợi tò mò hoặc câu tiếng Anh trọng tâm của video.
    - Dòng 2: Hashtag đúng ngách (không nhồi 15 đến 20 hashtag loãng tệp).
-   - **Hashtag chuẩn:** `#hoctienganh #tienganhgiaotiep #opic #luyenthiopic #toanhanhooseoul #opicpractice`
+   - **Hashtag chuẩn:** `#hoctienganh #tienganhgiaotiep #luyennoitienganh #opic #opicpractice`
 5. **Bình luận ghim ngay sau khi đăng:** Đặt một câu hỏi ngắn mời người xem trả lời bằng tiếng Anh để kích hoạt tương tác trong 30 phút đầu (giúp video đẩy sang vòng phân phối lớn hơn).
 6. **Giai đoạn dưới 1.000 người theo dõi:** Chưa gắn được link web bấm trực tiếp trên Bio → tận dụng nút liên kết **YouTube** trên hồ sơ TikTok + dòng chữ `opicpractice.com` trong Bio và bình luận ghim.

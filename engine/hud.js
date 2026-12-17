@@ -120,6 +120,11 @@ export function createHudController() {
   const letterCanvas = document.getElementById('letter-canvas');
   drawLetter(letterCanvas.getContext('2d'), letterCanvas.width, letterCanvas.height);
 
+  const duetTopicEl = document.getElementById('duet-topic');
+  const duetChipBlueEl = document.getElementById('duet-chip-blue');
+  const duetChipYellowEl = document.getElementById('duet-chip-yellow');
+  const duetStageEl = document.getElementById('duet-stage');
+
   let lastCardSig = '';
   let lastBannerSig = '';
 
@@ -190,10 +195,95 @@ export function createHudController() {
     // Story episodes (mini-drama series): no band meter, progress bar or topic pill; the
     // OPIc Practice logo replaces the text footer
     const story = episode.hud_mode === 'story';
-    bandMeterEl.style.display = story ? 'none' : '';
+    const duetMode = episode.hud_mode === 'duet';
+    bandMeterEl.style.display = story || duetMode ? 'none' : '';
     document.body.classList.toggle('story-mode', story);
+    document.body.classList.toggle('duet-mode', duetMode);
     if (episode.footer_text) {
       brandFooterEl.textContent = episode.footer_text;
+    }
+
+    // Minimalist 2-color Duet HUD (Style A: 3D Stickman + clean Blue/Yellow cards)
+    if (duetMode) {
+      duetTopicEl.textContent = episode.topic_badge || 'Luyện nói tiếng Anh';
+      const d = beat.duet || null;
+      const role = d?.role || 'blue';
+      duetChipBlueEl.classList.toggle('active', role === 'blue' || role === 'hook');
+      duetChipYellowEl.classList.toggle('active', role === 'yellow' || role === 'hook');
+
+      if (!d) {
+        duetStageEl.innerHTML = '';
+        duetStageEl.style.opacity = '0';
+      } else {
+        const popK = backOut(beatLocalTime / 0.26, 1.45);
+        const fadeIn = clamp01(beatLocalTime / 0.14);
+        duetStageEl.style.opacity = fadeIn.toFixed(3);
+        duetStageEl.style.transform = `translateY(${((1 - easeOut(beatLocalTime / 0.24)) * 28).toFixed(1)}px) scale(${(0.94 + 0.06 * popK).toFixed(3)})`;
+
+        const enText = d.text || activeLine?.text || '';
+        const viText = d.translation || activeLine?.translation || '';
+        const words = enText.trim().split(/\s+/).filter(Boolean);
+        let prog = -1;
+        let remainSec = null;
+        let barPct = 0;
+
+        if (role === 'yellow') {
+          const s0 = d.speak_start ?? 0.4;
+          const s1 = d.speak_end ?? Math.max(s0 + 1.0, (beat.duration || 4.6) - 0.35);
+          const totalSpeak = Math.max(0.2, s1 - s0);
+          // Give beginners a brief full-sentence glance before karaoke sweep starts
+          prog = beatLocalTime < s0 ? -1 : clamp01((beatLocalTime - s0) / totalSpeak);
+          remainSec = Math.max(0, s1 - Math.max(beatLocalTime, s0));
+          barPct = clamp01(1 - Math.max(0, beatLocalTime - s0) / totalSpeak) * 100;
+        } else if (activeLine) {
+          const lDur = Math.max(0.15, (activeLine.end || 1) - (activeLine.start || 0));
+          prog = clamp01((timeSec - (activeLine.start || 0)) / lDur);
+        }
+
+        let activeIdx = -1;
+        if (prog >= 0 && words.length) {
+          const weights = words.map((w) => 1 + w.length * 0.16);
+          const sum = weights.reduce((a, b) => a + b, 0);
+          let acc = 0;
+          activeIdx = words.length - 1;
+          for (let i = 0; i < words.length; i++) {
+            acc += weights[i] / sum;
+            if (prog <= acc) {
+              activeIdx = i;
+              break;
+            }
+          }
+        }
+
+        const wordsHtml = role === 'hook'
+          ? `I read <span class="duet-hook-blue">BLUE.</span><br />You read <span class="duet-hook-yellow">YELLOW!</span>`
+          : words
+              .map((w, idx) => {
+                const st = activeIdx < 0 ? 'spoken' : idx < activeIdx ? 'spoken' : idx === activeIdx ? 'active' : 'upcoming';
+                return `<span class="duet-word ${st}">${escapeHtml(w)}</span>`;
+              })
+              .join(' ');
+
+        const label = d.label || (role === 'yellow' ? 'Lượt của bạn' : role === 'outro' ? 'Hoàn thành' : 'Barista');
+        const timerHtml = remainSec !== null ? `<span class="duet-timer-badge">${remainSec.toFixed(1)}s</span>` : '';
+        const barHtml = role === 'yellow'
+          ? `<div class="duet-bar-track"><div class="duet-bar-fill" style="width:${barPct.toFixed(1)}%"></div></div>`
+          : '';
+        const siteHtml = d.site ? `<div class="duet-site">${escapeHtml(d.site)}</div>` : '';
+
+        duetStageEl.innerHTML = `
+          <div class="duet-card ${escapeHtml(role)}">
+            <div class="duet-head">
+              <span class="duet-role-pill">${escapeHtml(label)}</span>
+              ${timerHtml}
+            </div>
+            <div class="duet-en">${wordsHtml}</div>
+            ${viText ? `<div class="duet-vi">${escapeHtml(viText)}</div>` : ''}
+            ${barHtml}
+            ${siteHtml}
+          </div>
+        `;
+      }
     }
 
     const moodColor =
