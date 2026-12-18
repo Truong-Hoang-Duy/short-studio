@@ -1,5 +1,5 @@
 {
-  "_doc": "Floor plan of each set, shared by scripts/staging.py (walk paths, timing, checks) and the engine. World units ~ metres, x to the right, z toward the camera. A rect is [cx, cz, width_x, depth_z, rotY] (three.js rotation.y); a circle is [cx, cz, r]. 'unless' names a beat prop that removes the obstacle. 'bounds' is the walkable floor (characters may start or end outside it only when they enter or leave the frame). Keep 'slots' in step with SLOTS in engine/main.js.",
+  "_doc": "Floor plan of each set, shared by scripts/staging.py (walk paths, timing, checks) and the engine. World units ~ metres, x to the right, z toward the camera. A rect is [cx, cz, width_x, depth_z, rotY] (three.js rotation.y); a circle is [cx, cz, r]. 'unless' names a beat prop that removes the obstacle; 'only_with' names the beat prop it needs to exist. 'bounds' is the walkable floor (characters may start or end outside it only when they enter or leave the frame). Keep 'slots' in step with SLOTS in engine/main.js.",
   "slots": {
     "left": [-0.72, -0.08],
     "right": [0.78, -0.14],
@@ -15,6 +15,7 @@
       "obstacles": [
         { "name": "counter", "rect": [-1.8, -1.62, 1.4, 0.68, 0] },
         { "name": "round table", "circle": [0.03, 0.42, 0.52], "unless": "no_table" },
+        { "name": "order counter", "rect": [0.08, -0.18, 0.8, 1.3, 0], "only_with": "order_counter" },
         { "name": "plant", "circle": [2.5, -1.5, 0.38] }
       ]
     },
@@ -71,8 +72,19 @@
         { "name": "plant", "circle": [2.45, -1.85, 0.32] }
       ]
     },
-    "airport": { "bounds": { "x": [-3.4, 3.4], "z": [-1.3, 1.6] }, "obstacles": [] },
-    "immigration": { "bounds": { "x": [-3.4, 3.4], "z": [-1.2, 1.6] }, "obstacles": [] },
+    "airport": {
+      "bounds": { "x": [-3.4, 3.4], "z": [-1.3, 1.6] },
+      "obstacles": [
+        { "name": "check-in counter", "rect": [0.16, -0.2, 0.55, 1.15, 0], "only_with": "checkin" },
+        { "name": "baggage scale", "rect": [-0.08, 0.72, 0.62, 0.5, 0], "only_with": "checkin" }
+      ]
+    },
+    "immigration": {
+      "bounds": { "x": [-3.4, 3.4], "z": [-1.2, 1.6] },
+      "obstacles": [
+        { "name": "officer desk", "rect": [0.12, 0.0, 0.55, 1.2, 0] }
+      ]
+    },
     "sky_flight": { "bounds": { "x": [-9, 9], "z": [-9, 9] }, "obstacles": [] }
   }
 }

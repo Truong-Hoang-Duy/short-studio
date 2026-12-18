@@ -1,0 +1,448 @@
+{
+  "id": "s03-nhap-canh-han-quoc",
+  "title": "Trả lời nhân viên nhập cảnh bằng tiếng Anh: Tớ đọc xanh, bạn đọc vàng",
+  "hud_mode": "duet",
+  "set": "immigration",
+  "topic_badge": "Nhập cảnh · Immigration",
+  "music": "upbeat",
+  "cast": {
+    "traveler": {
+      "name": "Hành khách",
+      "gender": "male",
+      "look": "learner",
+      "slot": "left"
+    },
+    "officer": {
+      "name": "Officer",
+      "gender": "male",
+      "look": "officer",
+      "slot": "right",
+      "voice": {
+        "en": {
+          "voice": "en-US-GuyNeural",
+          "rate": "-2%"
+        },
+        "kokoro": "am_michael"
+      }
+    }
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "camera": {
+        "pos": [
+          0.0,
+          2.0,
+          7.6
+        ],
+        "target": [
+          0.03,
+          1.42,
+          -0.2
+        ],
+        "drift": [
+          0.12,
+          0.0,
+          -0.3
+        ],
+        "fov": 42
+      },
+      "cut": true,
+      "lead_pad": 0.14,
+      "tail_pad": 0.28,
+      "min_duration": 2.1,
+      "sfx": [
+        {
+          "name": "ding",
+          "offset": 0.02,
+          "volume": 0.4
+        }
+      ],
+      "traveler": {
+        "pose": "wave",
+        "emotion": "happy"
+      },
+      "officer": {
+        "pose": "wave",
+        "emotion": "happy"
+      },
+      "duet": {
+        "role": "hook",
+        "label": "Speaking Duet",
+        "text": "I read blue. You read yellow!",
+        "translation": "Tớ đọc xanh. Bạn đọc vàng nhé!"
+      },
+      "voice_lines": [
+        {
+          "speaker": "officer",
+          "lang": "en",
+          "text": "I read blue. You read yellow!",
+          "translation": "Tớ đọc xanh. Bạn đọc vàng nhé!"
+        }
+      ]
+    },
+    {
+      "id": "blue_1",
+      "camera": {
+        "pos": [
+          1.35,
+          1.8,
+          5.6
+        ],
+        "target": [
+          0.75,
+          1.64,
+          -0.14
+        ],
+        "drift": [
+          -0.05,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "cut": true,
+      "lead_pad": 0.14,
+      "tail_pad": 0.3,
+      "min_duration": 2.6,
+      "traveler": {
+        "pose": "idle",
+        "emotion": "happy"
+      },
+      "officer": {
+        "pose": "confident_talk",
+        "emotion": "neutral"
+      },
+      "duet": {
+        "role": "blue",
+        "label": "Officer",
+        "text": "Hello. May I see your passport, please?",
+        "translation": "Xin chào. Cho tôi xem hộ chiếu của bạn nhé."
+      },
+      "voice_lines": [
+        {
+          "speaker": "officer",
+          "lang": "en",
+          "text": "Hello. May I see your passport, please?",
+          "translation": "Xin chào. Cho tôi xem hộ chiếu của bạn nhé."
+        }
+      ]
+    },
+    {
+      "id": "yellow_1",
+      "camera": {
+        "pos": [
+          -0.1,
+          1.8,
+          6.0
+        ],
+        "target": [
+          0.02,
+          1.52,
+          -0.1
+        ],
+        "drift": [
+          0.05,
+          0.0,
+          -0.2
+        ],
+        "fov": 36
+      },
+      "cut": true,
+      "min_duration": 4.4,
+      "sfx": [
+        {
+          "name": "pop",
+          "offset": 0.08,
+          "volume": 0.72
+        },
+        {
+          "name": "ding",
+          "offset": 4.03,
+          "volume": 0.4
+        }
+      ],
+      "traveler": {
+        "pose": "give",
+        "hold": "passport",
+        "emotion": "happy"
+      },
+      "officer": {
+        "pose": "examiner_listen",
+        "emotion": "neutral"
+      },
+      "duet": {
+        "role": "yellow",
+        "label": "Lượt của bạn",
+        "text": "Of course. Here is my passport.",
+        "translation": "Dạ vâng, hộ chiếu của tôi đây ạ.",
+        "speak_start": 0.4,
+        "speak_end": 4.0
+      },
+      "voice_lines": []
+    },
+    {
+      "id": "blue_2",
+      "camera": {
+        "pos": [
+          1.35,
+          1.8,
+          5.6
+        ],
+        "target": [
+          0.75,
+          1.64,
+          -0.14
+        ],
+        "drift": [
+          -0.05,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "cut": true,
+      "lead_pad": 0.14,
+      "tail_pad": 0.3,
+      "min_duration": 2.6,
+      "traveler": {
+        "pose": "idle",
+        "emotion": "happy"
+      },
+      "officer": {
+        "pose": "phone",
+        "hold": "passport",
+        "emotion": "neutral"
+      },
+      "duet": {
+        "role": "blue",
+        "label": "Officer",
+        "text": "Thank you. What's the purpose of your visit?",
+        "translation": "Cảm ơn. Mục đích chuyến đi của bạn là gì?"
+      },
+      "voice_lines": [
+        {
+          "speaker": "officer",
+          "lang": "en",
+          "text": "Thank you. What's the purpose of your visit?",
+          "translation": "Cảm ơn. Mục đích chuyến đi của bạn là gì?"
+        }
+      ]
+    },
+    {
+      "id": "yellow_2",
+      "camera": {
+        "pos": [
+          -1.0,
+          1.8,
+          5.6
+        ],
+        "target": [
+          -0.55,
+          1.64,
+          -0.08
+        ],
+        "drift": [
+          0.05,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "cut": true,
+      "min_duration": 4.5,
+      "sfx": [
+        {
+          "name": "pop",
+          "offset": 0.08,
+          "volume": 0.72
+        },
+        {
+          "name": "ding",
+          "offset": 4.13,
+          "volume": 0.4
+        }
+      ],
+      "traveler": {
+        "pose": "confident_talk",
+        "emotion": "happy"
+      },
+      "officer": {
+        "pose": "examiner_listen",
+        "hold": "passport",
+        "emotion": "neutral"
+      },
+      "duet": {
+        "role": "yellow",
+        "label": "Lượt của bạn",
+        "text": "I'm here for sightseeing with my friends.",
+        "translation": "Tôi đến đây để tham quan cùng bạn bè.",
+        "speak_start": 0.4,
+        "speak_end": 4.1
+      },
+      "voice_lines": []
+    },
+    {
+      "id": "blue_3",
+      "camera": {
+        "pos": [
+          1.35,
+          1.8,
+          5.6
+        ],
+        "target": [
+          0.75,
+          1.64,
+          -0.14
+        ],
+        "drift": [
+          -0.05,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "cut": true,
+      "lead_pad": 0.14,
+      "tail_pad": 0.3,
+      "min_duration": 2.3,
+      "traveler": {
+        "pose": "idle",
+        "emotion": "happy"
+      },
+      "officer": {
+        "pose": "point_up",
+        "hold": "passport",
+        "emotion": "neutral"
+      },
+      "duet": {
+        "role": "blue",
+        "label": "Officer",
+        "text": "How long will you be staying?",
+        "translation": "Bạn sẽ ở lại bao lâu?"
+      },
+      "voice_lines": [
+        {
+          "speaker": "officer",
+          "lang": "en",
+          "text": "How long will you be staying?",
+          "translation": "Bạn sẽ ở lại bao lâu?"
+        }
+      ]
+    },
+    {
+      "id": "yellow_3",
+      "camera": {
+        "pos": [
+          0.0,
+          2.0,
+          7.6
+        ],
+        "target": [
+          0.03,
+          1.42,
+          -0.2
+        ],
+        "drift": [
+          0.12,
+          0.0,
+          -0.3
+        ],
+        "fov": 42
+      },
+      "cut": true,
+      "min_duration": 4.6,
+      "sfx": [
+        {
+          "name": "pop",
+          "offset": 0.08,
+          "volume": 0.72
+        },
+        {
+          "name": "ding",
+          "offset": 4.23,
+          "volume": 0.4
+        }
+      ],
+      "traveler": {
+        "pose": "idle",
+        "hold": "suitcase",
+        "emotion": "happy"
+      },
+      "officer": {
+        "pose": "examiner_listen",
+        "hold": "passport",
+        "emotion": "neutral"
+      },
+      "duet": {
+        "role": "yellow",
+        "label": "Lượt của bạn",
+        "text": "Five days. I'm staying at a hotel in Seoul.",
+        "translation": "Năm ngày ạ. Tôi ở một khách sạn tại Seoul.",
+        "speak_start": 0.4,
+        "speak_end": 4.2
+      },
+      "voice_lines": []
+    },
+    {
+      "id": "outro",
+      "camera": {
+        "pos": [
+          0.0,
+          2.0,
+          7.6
+        ],
+        "target": [
+          0.03,
+          1.42,
+          -0.2
+        ],
+        "drift": [
+          0.12,
+          0.0,
+          -0.3
+        ],
+        "fov": 42
+      },
+      "cut": true,
+      "mood": "neutral",
+      "lead_pad": 0.14,
+      "tail_pad": 0.45,
+      "min_duration": 3.2,
+      "props": [
+        "confetti"
+      ],
+      "sfx": [
+        {
+          "name": "levelup",
+          "offset": 0.06,
+          "volume": 0.52
+        }
+      ],
+      "traveler": {
+        "pose": "celebrate",
+        "emotion": "happy"
+      },
+      "officer": {
+        "pose": "give",
+        "hold": "passport",
+        "emotion": "happy"
+      },
+      "duet": {
+        "role": "outro",
+        "label": "3 / 3 chứ?",
+        "text": "Welcome to Korea! Did you get three out of three?",
+        "translation": "Chào mừng bạn đến Hàn Quốc! Bạn đọc kịp cả 3 câu chứ? Bình luận bên dưới nhé!",
+        "site": "opicpractice.com"
+      },
+      "voice_lines": [
+        {
+          "speaker": "officer",
+          "lang": "en",
+          "text": "Welcome to Korea! Did you get three out of three?",
+          "translation": "Chào mừng bạn đến Hàn Quốc! Bạn đọc kịp cả 3 câu chứ?"
+        }
+      ]
+    }
+  ]
+}

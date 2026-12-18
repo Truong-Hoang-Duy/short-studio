@@ -353,7 +353,7 @@
       .sub-word {
         display: inline-block;
         color: #ffffff;
-        margin: 0 0.04em;
+        margin: 0 0.075em;
         transform-origin: 50% 70%;
       }
       .sub-word.spoken { color: #ffffff; }
@@ -378,9 +378,9 @@
       body.story-mode .brand-logo { top: 300px; }
       body.story-mode #title-card { top: 410px; right: 190px; left: 60px; }
       body.story-mode #tc-series { font-size: 68px; }
-      body.story-mode .subtitle-slot { left: 60px; right: 190px; }
-      body.story-mode .subtitle-trans { left: 60px; right: 190px; bottom: 476px; }
-      body.story-mode .name-tag { left: calc(50% - 65px); }
+      body.story-mode .subtitle-slot { left: 60px; right: 148px; }
+      body.story-mode .subtitle-trans { left: 60px; right: 148px; bottom: 462px; font-size: 36px; }
+      body.story-mode .name-tag { left: calc(50% - 44px); }
       body.story-mode .card-slot { left: 60px; right: 190px; bottom: 720px; }
       body.story-mode .progress-track,
       body.story-mode .top-bar,
@@ -921,6 +921,184 @@
         opacity: 0;
       }
 
+      /* Comic top hook pill for standalone story Shorts */
+      #story-hook {
+        position: absolute;
+        top: 204px;
+        left: 110px;
+        right: 110px;
+        display: flex;
+        justify-content: center;
+        opacity: 0;
+        z-index: 28;
+      }
+      #story-hook-pill {
+        display: inline-block;
+        padding: 12px 28px 14px;
+        border-radius: 24px;
+        background: #facc15;
+        color: var(--ink);
+        border: 5px solid var(--ink);
+        box-shadow: 0 8px 0 var(--ink);
+        font-size: 35px;
+        font-weight: 900;
+        line-height: 1.18;
+        text-align: center;
+      }
+
+      /* Baggage scale read-out (check-in desk gag) */
+      #scale-screen {
+        position: absolute;
+        top: 196px;
+        left: 200px;
+        right: 200px;
+        opacity: 0;
+        z-index: 29;
+        transform-origin: 50% 40%;
+      }
+      .scale-box {
+        background: #1e293b;
+        border: 6px solid var(--ink);
+        border-radius: 30px;
+        padding: 14px 16px 16px;
+        box-shadow: 0 12px 0 var(--ink);
+        text-align: center;
+      }
+      .scale-head {
+        font-size: 22px;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        color: #94a3b8;
+      }
+      .scale-lcd {
+        margin-top: 8px;
+        background: #052e16;
+        border: 4px solid var(--ink);
+        border-radius: 18px;
+        padding: 6px 12px 4px;
+        font-variant-numeric: tabular-nums;
+        font-size: 92px;
+        font-weight: 900;
+        line-height: 1.05;
+        color: #4ade80;
+        text-shadow: 0 0 18px rgba(74, 222, 128, 0.55);
+      }
+      .scale-lcd small { font-size: 40px; margin-left: 8px; }
+      #scale-screen.over .scale-lcd { background: #450a0a; color: #f87171; text-shadow: 0 0 18px rgba(248, 113, 113, 0.6); }
+      .scale-foot {
+        margin-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .scale-limit { font-size: 24px; font-weight: 800; color: #e2e8f0; }
+      .scale-pill {
+        font-size: 22px;
+        font-weight: 900;
+        padding: 4px 14px;
+        border-radius: 999px;
+        border: 3px solid var(--ink);
+        background: #22c55e;
+        color: #052e16;
+      }
+      #scale-screen.over .scale-pill { background: #ef4444; color: #ffffff; }
+      #scale-screen.counting .scale-lcd { background: #1f2937; color: #e5e7eb; text-shadow: none; }
+      #scale-screen.counting .scale-pill { background: #e5e7eb; color: #1f2937; }
+
+      /* Comic iPad POS Tip Screen gag prop */
+      #tip-screen {
+        position: absolute;
+        top: 192px;
+        left: 110px;
+        right: 110px;
+        opacity: 0;
+        z-index: 29;
+        transform-origin: 50% 60%;
+      }
+      .tip-tablet {
+        background: #1e293b;
+        border: 6px solid var(--ink);
+        border-radius: 32px;
+        padding: 14px;
+        box-shadow: 0 12px 0 var(--ink);
+      }
+      .tip-lcd {
+        background: #ffffff;
+        border: 4px solid var(--ink);
+        border-radius: 20px;
+        padding: 18px 22px 14px;
+        text-align: center;
+        color: #0f172a;
+      }
+      .tip-title {
+        font-size: 38px;
+        font-weight: 900;
+        color: #0f172a;
+        letter-spacing: -0.01em;
+      }
+      .tip-sub {
+        margin-top: 4px;
+        font-size: 23px;
+        font-weight: 700;
+        color: #64748b;
+      }
+      .tip-grid {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .tip-btn {
+        padding: 18px 8px;
+        border-radius: 18px;
+        background: #eff6ff;
+        border: 4px solid #2563eb;
+        box-shadow: 0 5px 0 #1d4ed8;
+        color: #1d4ed8;
+        font-size: 36px;
+        font-weight: 900;
+      }
+      .tip-btn small {
+        display: block;
+        margin-top: 2px;
+        font-size: 20px;
+        font-weight: 800;
+        color: #3b82f6;
+      }
+      .tip-btn.pressed {
+        background: #2563eb;
+        color: #ffffff;
+        transform: translateY(4px);
+        box-shadow: 0 1px 0 #1e3a8a;
+      }
+      .tip-btn.pressed small { color: #dbeafe; }
+      .tip-footer {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        min-height: 28px;
+      }
+      .tip-ant-label {
+        font-size: 22px;
+        font-weight: 900;
+        color: #e11d48;
+        background: #ffe4e6;
+        border: 3px solid #e11d48;
+        border-radius: 999px;
+        padding: 2px 12px;
+        display: none;
+      }
+      .tip-ant-label.show { display: inline-block; }
+      .tip-no {
+        font-size: 13px;
+        font-weight: 700;
+        color: #94a3b8;
+        letter-spacing: 0.01em;
+      }
+
       /* Optional TikTok/Reels/Shorts Safe-Zone debug guide (?safezone=1) */
       #safezone-overlay {
         position: absolute;
@@ -1009,6 +1187,34 @@
         </div>
 
         <div class="reaction-banner" id="reaction-banner"></div>
+        <div id="story-hook"><span id="story-hook-pill"></span></div>
+        <div id="scale-screen">
+          <div class="scale-box">
+            <div class="scale-head">BAGGAGE</div>
+            <div class="scale-lcd"><span id="scale-kg">0.0</span><small>kg</small></div>
+            <div class="scale-foot">
+              <span class="scale-limit" id="scale-limit">Limit 23.0 kg</span>
+              <span class="scale-pill" id="scale-pill">OK</span>
+            </div>
+          </div>
+        </div>
+        <div id="tip-screen">
+          <div class="tip-tablet">
+            <div class="tip-lcd">
+              <div class="tip-title" id="tip-title">Add a tip?</div>
+              <div class="tip-sub" id="tip-sub">Iced Coffee · $4.00</div>
+              <div class="tip-grid" id="tip-grid">
+                <div class="tip-btn" data-idx="0">20%<small>$0.80</small></div>
+                <div class="tip-btn" data-idx="1">25%<small>$1.00</small></div>
+                <div class="tip-btn" data-idx="2">30%<small>$1.20</small></div>
+              </div>
+              <div class="tip-footer">
+                <span class="tip-ant-label" id="tip-ant-label">Nút "Không tip" →</span>
+                <span class="tip-no">no tip</span>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="card-slot" id="card-slot"></div>
 
         <div id="duet-top">

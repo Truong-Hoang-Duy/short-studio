@@ -1,0 +1,335 @@
+{
+  "id": "s02-tip-ca-phe-my",
+  "title": "Chuyện thú vị khi mua cà phê ở Mỹ và màn hình chọn tiền tip",
+  "hud_mode": "story",
+  "facing": true,
+  "name_tags": false,
+  "set": "cafe",
+  "music": "upbeat",
+  "cast": {
+    "customer": {
+      "name": "Minh",
+      "gender": "male",
+      "look": "learner",
+      "slot": "left",
+      "voice": {
+        "en": {
+          "voice": "en-US-AndrewNeural",
+          "rate": "+0%"
+        },
+        "kokoro": "am_fenrir"
+      }
+    },
+    "barista": {
+      "name": "Thu ngân",
+      "gender": "female",
+      "look": "sooah",
+      "slot": "right",
+      "voice": {
+        "en": {
+          "voice": "en-US-AvaNeural",
+          "rate": "+0%"
+        },
+        "kokoro": "af_heart"
+      }
+    }
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "camera": "two_shot",
+      "cut": true,
+      "lead_pad": 0.12,
+      "tail_pad": 0.26,
+      "min_duration": 2.8,
+      "props": [
+        "no_table",
+        "order_counter"
+      ],
+      "hook_banner": "Chuyện thú vị khi mua cà phê ở Mỹ",
+      "sfx": [
+        {
+          "name": "shop_bell",
+          "offset": 0.02,
+          "volume": 0.4
+        }
+      ],
+      "customer": {
+        "pose": "wave",
+        "emotion": "happy"
+      },
+      "barista": {
+        "pose": "wave",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "customer",
+          "lang": "en",
+          "text": "Buying coffee in America comes with one unexpected moment.",
+          "translation": "Mua cà phê ở Mỹ có một khoảnh khắc bất ngờ."
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "camera": "left_close",
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "min_duration": 2.4,
+      "props": [
+        "no_table",
+        "order_counter"
+      ],
+      "customer": {
+        "pose": "confident_talk",
+        "emotion": "happy"
+      },
+      "barista": {
+        "pose": "examiner_listen",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "customer",
+          "lang": "en",
+          "text": "Hi! Could I get one iced coffee, please?",
+          "translation": "Chào bạn! Cho mình một ly cà phê đá nhé."
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "camera": "right_close",
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "min_duration": 2.3,
+      "props": [
+        "no_table",
+        "order_counter"
+      ],
+      "sfx": [
+        {
+          "name": "pop",
+          "offset": 0.08,
+          "volume": 0.45
+        }
+      ],
+      "customer": {
+        "pose": "idle",
+        "emotion": "happy"
+      },
+      "barista": {
+        "pose": "give",
+        "hold": "cup",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "barista",
+          "lang": "en",
+          "text": "Of course! That will be four dollars.",
+          "translation": "Được ngay! Của bạn là bốn đô ạ."
+        }
+      ]
+    },
+    {
+      "id": "turn_screen",
+      "camera": "right_close",
+      "lead_pad": 0.14,
+      "tail_pad": 0.26,
+      "min_duration": 2.9,
+      "props": [
+        "no_table",
+        "order_counter"
+      ],
+      "tip_screen": {
+        "title": "Add a tip?",
+        "sub": "Iced Coffee · $4.00",
+        "spin": true
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "offset": 0.04,
+          "volume": 0.55
+        }
+      ],
+      "customer": {
+        "pose": "idle",
+        "emotion": "neutral"
+      },
+      "barista": {
+        "pose": "point_up",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "barista",
+          "lang": "en",
+          "text": "The screen is going to ask you one quick question.",
+          "translation": "Màn hình sẽ hỏi bạn thêm một câu hỏi nhỏ nhé."
+        }
+      ]
+    },
+    {
+      "id": "surprise",
+      "camera": "left_close",
+      "music": "none",
+      "lead_pad": 0.14,
+      "tail_pad": 0.26,
+      "min_duration": 4.6,
+      "props": [
+        "no_table",
+        "order_counter"
+      ],
+      "tip_screen": {
+        "title": "Add a tip?",
+        "sub": "Iced Coffee · $4.00",
+        "keep": true
+      },
+      "sfx": [
+        {
+          "name": "pop",
+          "offset": 0.06,
+          "volume": 0.5
+        }
+      ],
+      "customer": {
+        "pose": "shocked",
+        "emotion": "shocked"
+      },
+      "barista": {
+        "pose": "idle",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "customer",
+          "lang": "en",
+          "text": "She only handed me a cup, yet the screen asks for a twenty, twenty-five, or thirty percent tip.",
+          "translation": "Cô ấy chỉ vừa đưa ly nước, nhưng màn hình gợi ý tiền tip 20%, 25% hoặc 30%."
+        }
+      ]
+    },
+    {
+      "id": "tiny_no_tip",
+      "camera": "over_shoulder_right",
+      "music": "none",
+      "lead_pad": 0.14,
+      "tail_pad": 0.26,
+      "min_duration": 4.2,
+      "props": [
+        "no_table",
+        "order_counter"
+      ],
+      "tip_screen": {
+        "title": "Add a tip?",
+        "sub": "Iced Coffee · $4.00",
+        "keep": true,
+        "highlight_ant": true
+      },
+      "sfx": [
+        {
+          "name": "ding",
+          "offset": 0.12,
+          "volume": 0.3
+        }
+      ],
+      "customer": {
+        "pose": "awkward_sweat",
+        "emotion": "neutral"
+      },
+      "barista": {
+        "pose": "examiner_listen",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "customer",
+          "lang": "en",
+          "text": "The No Tip option is tiny in the corner, while she is smiling right in front of me.",
+          "translation": "Nút Không tip rất nhỏ ở góc màn hình, còn cô ấy đang mỉm cười ngay trước mặt mình."
+        }
+      ]
+    },
+    {
+      "id": "tap_20",
+      "camera": "left_close",
+      "music": "none",
+      "lead_pad": 0.14,
+      "tail_pad": 0.26,
+      "min_duration": 3.8,
+      "props": [
+        "no_table",
+        "order_counter"
+      ],
+      "tip_screen": {
+        "title": "Add a tip?",
+        "sub": "Iced Coffee · $4.00",
+        "keep": true,
+        "pressed": 0,
+        "press_at": 1.6
+      },
+      "sfx": [
+        {
+          "name": "keypad_ok",
+          "offset": 1.6,
+          "volume": 0.58
+        }
+      ],
+      "customer": {
+        "pose": "shy",
+        "emotion": "neutral"
+      },
+      "barista": {
+        "pose": "idle",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "customer",
+          "lang": "en",
+          "text": "I feel too shy to skip it, so I tap twenty percent. Thank you!",
+          "translation": "Mình thấy hơi ngại nên chọn luôn 20%. Cảm ơn bạn nhé!"
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "camera": "two_shot",
+      "music": "upbeat",
+      "lead_pad": 0.12,
+      "tail_pad": 0.45,
+      "min_duration": 4.2,
+      "props": [
+        "no_table",
+        "order_counter"
+      ],
+      "sfx": [
+        {
+          "name": "levelup",
+          "offset": 0.06,
+          "volume": 0.45
+        }
+      ],
+      "customer": {
+        "pose": "shrug",
+        "hold": "cup",
+        "emotion": "happy"
+      },
+      "barista": {
+        "pose": "wave",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "customer",
+          "lang": "en",
+          "text": "So my four-dollar coffee became four dollars and eighty cents. Would you leave a tip?",
+          "translation": "Thế là ly cà phê 4 đô thành 4 đô 80 xu. Nếu là bạn, bạn có chọn tip không?"
+        }
+      ]
+    }
+  ]
+}

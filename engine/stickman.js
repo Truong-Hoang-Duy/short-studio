@@ -189,6 +189,7 @@ const POSE_LIBRARY = {
 // Character looks. Style keys pick the outfit / hair / accessories that are built below.
 const LOOKS = {
   learner: {
+    face: { eyeSize: 1.08, browThick: 0.027, browLen: 0.12 },
     skin: 0xf6d3b3,
     top: 0x3b82f6,
     topDark: 0x2563eb,
@@ -223,6 +224,7 @@ const LOOKS = {
   },
   // Ji-ho: cold chaebol heir. Slicked-up quiff, long black coat over a white shirt.
   jiho: {
+    face: { head: [0.95, 1.04, 0.92], jaw: 0.14, eyeShape: 'almond', eyeSize: 0.95, browThick: 0.022, browLen: 0.13, browTilt: 0.1, nose: 'line', mouthWidth: 0.85 },
     skin: 0xf8dcc2,
     top: 0x23232f,
     topDark: 0x16161e,
@@ -239,6 +241,7 @@ const LOOKS = {
   },
   // Soo-ah: sunny heroine. High ponytail with a scrunchie, yellow cardigan, coral skirt.
   sooah: {
+    face: { head: [0.98, 1.0, 0.92], jaw: 0.08, eyeSize: 1.18, eyeY: 0.04, browShape: 'arch', browThick: 0.015, browLen: 0.11, browTilt: -0.06, nose: 'dot', mouthWidth: 0.9, freckles: 0xd9825b },
     skin: 0xfbe0c8,
     top: 0xfacc15,
     topDark: 0xeab308,
@@ -281,6 +284,7 @@ const LOOKS = {
   },
   // Mẹ Minh: Hanoi mum at dawn. Hair in a low bun, magenta blouse.
   mom: {
+    face: { head: [1.06, 0.95, 0.93], jaw: -0.04, eyeSize: 0.9, eyeGap: 0.14, browShape: 'arch', browThick: 0.016, browTilt: -0.08, nose: 'button', mouthWidth: 1.05, mole: [-0.18, -0.02] },
     skin: 0xf3cfae,
     top: 0xbe185d,
     topDark: 0x9d174d,
@@ -299,6 +303,8 @@ const LOOKS = {
   },
   // Immigration officer at Incheon: navy uniform and cap.
   officer: {
+    face: { head: [1.08, 0.92, 0.94], jaw: -0.1, eyeShape: 'monolid', eyeSize: 0.92, eyeGap: 0.14, browThick: 0.032, browLen: 0.13, browTilt: 0.14, browY: 0.17, nose: 'button', mouthWidth: 1.12, stubble: 0x3f3f46 },
+    mouthY: -0.18,
     skin: 0xf5d6bb,
     top: 0x1e3a8a,
     topDark: 0x172554,
@@ -334,8 +340,51 @@ const LOOKS = {
     height: 0.9,
     tempo: 0.55,
   },
+  // Mimi: the cat who lives in rooftop room 1. Cream-orange tabby in a light blue pyjama set.
+  mimi: {
+    animal: 'cat',
+    skin: 0xfcd9a8,
+    stripes: 0xe08a2e,
+    muzzle: 0xfffbf5,
+    top: 0x93c5fd,
+    topDark: 0x60a5fa,
+    pants: 0x93c5fd,
+    shoes: 0xf8fafc,
+    hands: 0xfcd9a8,
+    outfit: 'cardigan',
+    lashes: true,
+    brow: 0xe08a2e,
+    mouthY: -0.2,
+    restLid: 0.18,
+    blush: 0.4,
+    phase: 2.2,
+    blinkPhase: 0.6,
+    height: 0.94,
+  },
+  // Airline check-in agent: teal uniform jacket, neck scarf, neat bun
+  checkin_agent: {
+    face: { head: [0.93, 1.02, 0.9], jaw: 0.2, eyeShape: 'almond', eyeGap: 0.125, browShape: 'arch', browThick: 0.013, browLen: 0.1, browY: 0.19, nose: 'dot', mouthWidth: 0.82, mole: [0.16, -0.12] },
+    skin: 0xf6d5bd,
+    top: 0x0f766e,
+    topDark: 0x115e59,
+    pants: 0x1f2937,
+    shoes: 0x111111,
+    hands: 0x2a211c,
+    hair: 0x2b1d16,
+    tie: 0xfacc15,
+    outfit: 'suit',
+    hairStyle: 'ponytail',
+    scrunchie: 0x14b8a6,
+    lashes: true,
+    restLid: 0.16,
+    blush: 0.35,
+    phase: 0.7,
+    blinkPhase: 1.7,
+    height: 0.96,
+  },
   // Two backpackers walking into the café: blond guy in a green hoodie, red cap
   tourist_m: {
+    face: { head: [1.02, 1.0, 0.94], jaw: -0.06, eyeSize: 0.95, browThick: 0.02, browLen: 0.12, nose: 'line', freckles: 0xc2703d, mouthWidth: 1.1 },
     skin: 0xf9d9c4,
     top: 0x16a34a,
     topDark: 0x15803d,
@@ -353,6 +402,7 @@ const LOOKS = {
   },
   // ...and his friend with an auburn ponytail and a sky-blue cardigan
   tourist_f: {
+    face: { head: [0.96, 1.0, 0.92], jaw: 0.12, eyeSize: 1.1, browShape: 'arch', browThick: 0.015, nose: 'line', freckles: 0xc2703d, mouthWidth: 0.95 },
     skin: 0xfbe3d3,
     top: 0x0ea5e9,
     topDark: 0x0284c7,
@@ -507,11 +557,49 @@ export function createStickman({ look: lookId, role } = {}) {
   headPivot.position.y = 0.64;
   torsoPivot.add(headPivot);
 
+  // Face structure per character (`face` in the look). Defaults = the original shared face.
+  //   head: [sx, sy, sz] head proportions   jaw: >0 narrows the chin (egg/oval), <0 squares it
+  //   eyeSize, eyeGap, eyeY, eyeShape: 'round' | 'almond' | 'monolid'
+  //   browY, browGap, browLen, browThick, browTilt (>0 stern, <0 worried), browShape: 'straight' | 'arch'
+  //   nose: 'dot' | 'button' | 'line'   mouthWidth   freckles: color   mole: [x, y]   stubble: color
+  const F = {
+    head: [1, 0.96, 0.92],
+    jaw: 0,
+    eyeSize: 1,
+    eyeGap: 0.135,
+    eyeY: 0.05,
+    eyeShape: 'round',
+    browY: 0.2,
+    browGap: 0.14,
+    browLen: 0.11,
+    browThick: 0.024,
+    browTilt: 0,
+    browShape: 'straight',
+    nose: look.nose ? 'button' : null,
+    mouthWidth: 1,
+    ...(look.face || {}),
+  };
   const HEAD_R = 0.44;
-  const HEAD_SCALE = new THREE.Vector3(1, 0.96, 0.92);
+  const HEAD_SCALE = new THREE.Vector3(...F.head);
   const HEAD_Y = 0.4;
+  // Narrow (or widen) the lower half of the head toward the chin
+  const taperJaw = (geo) => {
+    if (!F.jaw) return geo;
+    const pos = geo.attributes.position;
+    const bottom = HEAD_R * HEAD_SCALE.y;
+    for (let i = 0; i < pos.count; i++) {
+      const y = pos.getY(i);
+      if (y >= 0) continue;
+      const k = 1 - F.jaw * Math.pow(Math.min(1, -y / bottom), 1.6);
+      pos.setX(i, pos.getX(i) * k);
+      pos.setZ(i, pos.getZ(i) * (1 - (1 - k) * 0.35));
+    }
+    geo.computeVertexNormals();
+    return geo;
+  };
   const headGeo = new THREE.SphereGeometry(HEAD_R, 40, 32);
   headGeo.scale(HEAD_SCALE.x, HEAD_SCALE.y, HEAD_SCALE.z);
+  taperJaw(headGeo);
   const head = inked(headGeo, look.skin, { outline: 0.0062 });
   head.position.y = HEAD_Y;
   headPivot.add(head);
@@ -530,12 +618,15 @@ export function createStickman({ look: lookId, role } = {}) {
   const skinMat = toonMat(look.skin);
 
   // Eyes with upper lids (lids give the deadpan / smug cartoon look)
+  // Resting pupil proportions per eye shape (x, y)
+  const EYE_BASE = { round: [0.82, 1.18], almond: [1.02, 0.84], monolid: [1.0, 0.72] }[F.eyeShape] || [0.82, 1.18];
   const makeEye = (x) => {
     const g = new THREE.Group();
-    g.position.set(...onFace(x, 0.05, -0.012));
+    g.position.set(...onFace(x, F.eyeY, -0.012));
     g.rotation.y = faceYaw(x);
+    g.scale.setScalar(F.eyeSize);
     const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.05, 18, 16), inkMat);
-    pupil.scale.set(0.82, 1.18, 0.45);
+    pupil.scale.set(EYE_BASE[0], EYE_BASE[1], 0.45);
     g.add(pupil);
     const shine = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 8), flatMat(0xffffff));
     shine.position.set(0.012, 0.024, 0.022);
@@ -551,8 +642,8 @@ export function createStickman({ look: lookId, role } = {}) {
     g.add(lid);
     return { g, pupil, shine, lid };
   };
-  const eyeL = makeEye(-0.135);
-  const eyeR = makeEye(0.135);
+  const eyeL = makeEye(-F.eyeGap);
+  const eyeR = makeEye(F.eyeGap);
   headPivot.add(eyeL.g, eyeR.g);
 
   // Thick eyebrows
@@ -568,21 +659,30 @@ export function createStickman({ look: lookId, role } = {}) {
     }
   }
 
-  const browGeo = new THREE.CapsuleGeometry(0.024, 0.11, 4, 10).rotateZ(Math.PI / 2);
+  let browGeo;
+  if (F.browShape === 'arch') {
+    // Thin arc, highest in the middle
+    const r = F.browLen * 0.75;
+    browGeo = new THREE.TorusGeometry(r, F.browThick, 6, 16, Math.PI * 0.62).rotateZ(Math.PI * 0.19);
+    browGeo.translate(0, -r * 0.82, 0);
+  } else {
+    browGeo = new THREE.CapsuleGeometry(F.browThick, F.browLen, 4, 10).rotateZ(Math.PI / 2);
+  }
   const makeBrow = (x) => {
     const b = new THREE.Mesh(browGeo, flatMat(look.brow ?? (look.hairStyle === 'ponytail' ? look.hair : INK)));
-    b.position.set(...onFace(x, 0.2, 0.004));
+    b.position.set(...onFace(x, F.browY, 0.004));
     b.rotation.y = faceYaw(x);
     headPivot.add(b);
     return b;
   };
-  const browL = makeBrow(-0.14);
-  const browR = makeBrow(0.14);
+  const browL = makeBrow(-F.browGap);
+  const browR = makeBrow(F.browGap);
 
   // Mouth variants
   const mouthY = look.mouthY ?? -0.13;
   const mouth = new THREE.Group();
   mouth.position.set(...onFace(0, mouthY, 0.0));
+  mouth.scale.x = F.mouthWidth;
   mouth.rotation.x = -Math.asin(clamp01(Math.abs(mouthY) / HEAD_R)) * Math.sign(mouthY) * 0.9;
   headPivot.add(mouth);
 
@@ -798,21 +898,61 @@ export function createStickman({ look: lookId, role } = {}) {
 
   if (look.glasses) {
     const frameGeo = new THREE.TorusGeometry(0.082, 0.012, 8, 26);
-    for (const x of [-0.135, 0.135]) {
+    for (const x of [-F.eyeGap, F.eyeGap]) {
       const f = new THREE.Mesh(frameGeo, inkMat);
-      f.position.set(...onFace(x, 0.05, 0.03));
+      f.position.set(...onFace(x, F.eyeY, 0.03));
       f.rotation.y = faceYaw(x);
       headPivot.add(f);
     }
     const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.014, 0.014), inkMat);
-    bridge.position.set(...onFace(0, 0.06, 0.045));
+    bridge.position.set(...onFace(0, F.eyeY + 0.01, 0.045));
     headPivot.add(bridge);
   }
 
-  if (look.nose) {
+  const skinShade = (k) => new THREE.Color(look.skin).multiplyScalar(k).getHex();
+  if (F.nose === 'button') {
     const nose = inked(new THREE.SphereGeometry(0.045, 14, 12), 0xeab48e, { outline: 0.004, shadow: false });
     nose.position.set(...onFace(0, -0.04, 0.02));
     headPivot.add(nose);
+  } else if (F.nose === 'dot') {
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.02, 10, 8), flatMat(skinShade(0.72)));
+    nose.scale.set(1.3, 0.8, 0.6);
+    nose.position.set(...onFace(0, -0.035, 0.004));
+    headPivot.add(nose);
+  } else if (F.nose === 'line') {
+    // Cartoon line nose: one ink stroke down the bridge that hooks at the tip
+    const pts = [[0.004, 0.035], [0.0, -0.01], [0.006, -0.045], [0.03, -0.055]].map(([x, y]) => new THREE.Vector3(x, y, 0));
+    const nose = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, 0.0085, 6, false), inkMat);
+    nose.position.set(...onFace(0, -0.02, 0.006));
+    headPivot.add(nose);
+  }
+  if (F.freckles) {
+    const fMat = flatMat(F.freckles);
+    for (const side of [-1, 1]) {
+      for (const [dx, dy] of [[0, 0], [0.035, 0.02], [0.05, -0.02], [-0.03, -0.015]]) {
+        const x = side * (0.2 + dx);
+        const dot = new THREE.Mesh(new THREE.CircleGeometry(0.009, 8), fMat);
+        dot.position.set(...onFace(x, -0.01 + dy, 0.006));
+        dot.rotation.y = faceYaw(x);
+        headPivot.add(dot);
+      }
+    }
+  }
+  if (F.mole) {
+    const [mx, my] = F.mole;
+    const mole = new THREE.Mesh(new THREE.CircleGeometry(0.013, 10), inkMat);
+    mole.position.set(...onFace(mx, my, 0.006));
+    mole.rotation.y = faceYaw(mx);
+    headPivot.add(mole);
+  }
+  if (F.stubble) {
+    // Faint shadow over the chin and jaw, below the mouth
+    const sGeo = new THREE.SphereGeometry(HEAD_R * 1.006, 32, 12, Math.PI * 0.26, Math.PI * 0.48, Math.PI * 0.7, Math.PI * 0.16);
+    sGeo.scale(HEAD_SCALE.x, HEAD_SCALE.y, HEAD_SCALE.z);
+    taperJaw(sGeo);
+    const stubble = new THREE.Mesh(sGeo, flatMat(F.stubble, { transparent: true, opacity: 0.17, depthWrite: false }));
+    stubble.position.y = HEAD_Y;
+    headPivot.add(stubble);
   }
 
   if (look.mustache) {
@@ -825,6 +965,73 @@ export function createStickman({ look: lookId, role } = {}) {
       m.rotation.z = side * -0.22;
       headPivot.add(m);
     }
+  }
+
+  // Animal characters (`animal: 'cat'` in the look): ears, muzzle, nose, whiskers, forehead
+  // stripes and a tail. The body, poses and lip sync stay the same as a person's.
+  let animalTail = null;
+  if (look.animal === 'cat') {
+    const fur = look.skin;
+    const inner = look.earInner ?? 0xf9a8d4;
+    for (const side of [-1, 1]) {
+      const ear = new THREE.Group();
+      ear.position.set(side * 0.26, HEAD_Y + 0.37, 0.02);
+      ear.rotation.set(-0.05, 0, side * -0.42);
+      const outer = inked(new THREE.ConeGeometry(0.17, 0.32, 4), fur, { outline: 0.005 });
+      outer.rotation.y = Math.PI / 4;
+      outer.scale.z = 0.55;
+      const pink = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.22, 3), flatMat(inner));
+      pink.position.set(0, -0.03, 0.06);
+      pink.scale.z = 0.35;
+      ear.add(outer, pink);
+      headPivot.add(ear);
+    }
+    // Puffy white cheeks either side of a small pink nose
+    for (const side of [-1, 1]) {
+      const cheekGeo = new THREE.SphereGeometry(0.075, 16, 12);
+      cheekGeo.scale(1.15, 0.85, 0.6);
+      const cheek = inked(cheekGeo, look.muzzle ?? 0xffffff, { outline: 0.003, shadow: false });
+      cheek.position.set(...onFace(side * 0.062, -0.085, 0.0));
+      headPivot.add(cheek);
+      // Three whiskers per side
+      for (let i = 0; i < 3; i++) {
+        const w = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.008, 0.008), inkMat);
+        const p = onFace(side * 0.2, -0.075 + (i - 1) * 0.028, 0.03);
+        w.position.set(...p);
+        w.rotation.set(0, faceYaw(side * 0.2), side * (i - 1) * -0.16);
+        headPivot.add(w);
+      }
+    }
+    const catNoseGeo = new THREE.ConeGeometry(0.03, 0.03, 3);
+    catNoseGeo.rotateZ(Math.PI);
+    const catNose = inked(catNoseGeo, 0xf472b6, { outline: 0.003, shadow: false });
+    catNose.position.set(...onFace(0, -0.045, 0.035));
+    catNose.scale.z = 0.6;
+    headPivot.add(catNose);
+    if (look.stripes) {
+      for (const [x, h] of [[-0.07, 0.07], [0, 0.09], [0.07, 0.07]]) {
+        const s = new THREE.Mesh(new THREE.PlaneGeometry(0.03, h), flatMat(look.stripes));
+        const p = onFace(x, 0.3, 0.004);
+        s.position.set(...p);
+        s.rotation.set(-0.75, faceYaw(x), 0);
+        headPivot.add(s);
+      }
+    }
+    // Tail: curls up behind the hips and sways
+    animalTail = new THREE.Group();
+    animalTail.position.set(0, 0.12, -0.16);
+    hips.add(animalTail);
+    const tailCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(0.05, -0.12, -0.22),
+      new THREE.Vector3(0.16, 0.05, -0.36),
+      new THREE.Vector3(0.2, 0.32, -0.34),
+      new THREE.Vector3(0.12, 0.48, -0.26),
+    ]);
+    const tailMesh = inked(new THREE.TubeGeometry(tailCurve, 32, 0.045, 10, false), fur, { outline: 0.005 });
+    const tip = inked(new THREE.SphereGeometry(0.047, 12, 10), look.stripes ?? fur, { outline: 0.004 });
+    tip.position.copy(tailCurve.getPoint(1));
+    animalTail.add(tailMesh, tip);
   }
 
   // Arms
@@ -844,6 +1051,62 @@ export function createStickman({ look: lookId, role } = {}) {
   };
   const armL = makeArm(-1);
   const armR = makeArm(1);
+
+  // Extra layers for the overweight-bag gag: up to 3 jackets (`layers`) with their own sleeves,
+  // and up to 2 hats stacked on the head (`hats`). Hidden unless a beat asks for them.
+  const JACKET_COLORS = [0xdc2626, 0xfacc15, 0x16a34a];
+  const jackets = [];
+  const sleeves = [];
+  JACKET_COLORS.forEach((color, i) => {
+    const s = 1.12 + i * 0.11;
+    const geo = new THREE.CapsuleGeometry(0.2, 0.3, 10, 20);
+    geo.scale(1.05 * s, 1 + i * 0.04, 0.82 * s);
+    const shell = inked(geo, color, { outline: 0.006 });
+    shell.position.y = 0.33;
+    const zip = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.46, 0.01), flatMat(0x1f2937));
+    zip.position.set(0, 0.02, 0.164 * s + 0.006);
+    shell.add(zip);
+    shell.visible = false;
+    torsoPivot.add(shell);
+    jackets.push(shell);
+    const set = [];
+    for (const arm of [armL, armR]) {
+      const up = limb(0.052 + 0.018 * (i + 1), 0.3, color);
+      const low = limb(0.048 + 0.018 * (i + 1), 0.26, color);
+      arm.shoulder.add(up);
+      arm.elbow.add(low);
+      set.push(up, low);
+    }
+    set.forEach((m) => (m.visible = false));
+    sleeves.push(set);
+  });
+  const hatMeshes = [];
+  {
+    // Hat 1: knitted beanie with a pompom
+    const beanie = new THREE.Group();
+    const capGeo = new THREE.SphereGeometry(HEAD_R * 1.07, 30, 16, 0, Math.PI * 2, 0, Math.PI * 0.36);
+    capGeo.scale(HEAD_SCALE.x, HEAD_SCALE.y, HEAD_SCALE.z);
+    beanie.add(inked(capGeo, 0x2563eb, { outline: 0.005, matOpts: { side: THREE.DoubleSide } }));
+    const pom = inked(new THREE.SphereGeometry(0.08, 14, 10), 0xffffff, { outline: 0.004 });
+    pom.position.y = HEAD_R * 1.04;
+    beanie.add(pom);
+    beanie.position.y = HEAD_Y;
+    // Hat 2: orange bucket hat balanced on top of the beanie
+    const bucket = new THREE.Group();
+    const crown = inked(new THREE.CylinderGeometry(0.2, 0.25, 0.17, 24), 0xf97316, { outline: 0.005 });
+    const brim = inked(new THREE.CylinderGeometry(0.36, 0.36, 0.025, 28), 0xf97316, { outline: 0.004 });
+    brim.position.y = -0.08;
+    bucket.add(crown, brim);
+    bucket.position.y = HEAD_Y + HEAD_R * 1.04 + 0.14;
+    bucket.rotation.z = -0.12;
+    for (const h of [beanie, bucket]) {
+      h.visible = false;
+      headPivot.add(h);
+      hatMeshes.push(h);
+    }
+  }
+  // A new layer pops on with a small overshoot (k: 0 -> 1 over the first ~0.3s)
+  const popScale = (k) => 0.82 + 0.18 * k + 0.1 * Math.sin(Math.min(1, k) * Math.PI);
 
   // Things a character can hold in the right hand (`"hold"` in the beat)
   const held = {};
@@ -944,6 +1207,19 @@ export function createStickman({ look: lookId, role } = {}) {
     env.position.set(0, -0.09, 0.07);
     env.rotation.set(-0.3, 0, 0);
     held.letter = env;
+    // Passport: burgundy booklet with a gold emblem (handed over at the immigration desk)
+    const pp = new THREE.Group();
+    const ppBody = inked(new THREE.BoxGeometry(0.15, 0.21, 0.016), 0x7f1d1d, { outline: 0.003 });
+    const emblem = new THREE.Mesh(new THREE.CircleGeometry(0.033, 16), flatMat(0xfacc15));
+    emblem.position.set(0, 0.018, 0.0085);
+    const ppTitle = new THREE.Mesh(new THREE.PlaneGeometry(0.09, 0.012), flatMat(0xfacc15));
+    ppTitle.position.set(0, 0.072, 0.0085);
+    const ppLine = new THREE.Mesh(new THREE.PlaneGeometry(0.075, 0.009), flatMat(0xfacc15));
+    ppLine.position.set(0, -0.05, 0.0085);
+    pp.add(ppBody, emblem, ppTitle, ppLine);
+    pp.position.set(0, -0.09, 0.07);
+    pp.rotation.set(-0.3, 0, 0);
+    held.passport = pp;
     var fallingCup = makeMug(); // dropped cup, animated in the character's own space
     for (const item of Object.values(held)) {
       item.visible = false;
@@ -1079,19 +1355,20 @@ export function createStickman({ look: lookId, role } = {}) {
     }
 
     for (const e of [eyeL, eyeR]) {
-      e.pupil.scale.set(0.82 * eyeSX, 1.18 * eyeSY, 0.45);
+      e.pupil.scale.set(EYE_BASE[0] * eyeSX, EYE_BASE[1] * eyeSY, 0.45);
       e.shine.visible = eyeSY > 0.4;
       const a = clamp01(lidAmt);
       e.lid.visible = a > 0.03;
       // Lid slides down over the top of the pupil
-      e.lid.position.y = lerp(0.075, 0.01, a) * eyeSY;
+      e.lid.position.y = lerp(0.075, 0.01, a) * eyeSY * (EYE_BASE[1] / 1.18);
       e.lid.scale.set(eyeSX, 1, 1);
     }
 
-    browL.rotation.z = browLZ;
-    browR.rotation.z = browRZ;
-    browL.position.y = HEAD_Y + 0.2 + browLY;
-    browR.position.y = HEAD_Y + 0.2 + browRY;
+    // browTilt > 0 lowers the inner ends (stern), < 0 raises them (soft/worried)
+    browL.rotation.z = browLZ - F.browTilt;
+    browR.rotation.z = browRZ + F.browTilt;
+    browL.position.y = HEAD_Y + F.browY + browLY;
+    browR.position.y = HEAD_Y + F.browY + browRY;
 
     if (sweat.visible) {
       const k = (t * 0.6) % 1;
@@ -1148,8 +1425,12 @@ export function createStickman({ look: lookId, role } = {}) {
     poseAge = 10,
     walking = 0, // 0..1 how much the character is stepping right now
     walkPhase = null, // stride phase from distance travelled (no foot sliding)
-    hold = null, // 'suitcase' | 'phone' | 'photo' | 'letter' | 'wrench' | 'phin' | 'cup' | 'notice' | 'cup_drop'
+    hold = null, // 'suitcase' | 'phone' | 'photo' | 'letter' | 'wrench' | 'phin' | 'cup' | 'notice' | 'passport' | 'cup_drop'
     mask = false, // sheet face mask
+    layers = 0, // jackets worn over the outfit (0..3)
+    layerPop = 1, // 0..1 how far the newest jacket has popped on
+    hats = 0, // hats stacked on the head (0..2)
+    hatPop = 1,
   }) {
     // 'cup_drop': the cup slips from the hand 0.3s into the beat and smashes on the floor
     const DROP_AT = 0.3;
@@ -1159,6 +1440,17 @@ export function createStickman({ look: lookId, role } = {}) {
     fallingCup.visible = false;
     cupShards.visible = false;
     faceMask.visible = Boolean(mask);
+    const nL = Math.max(0, Math.min(jackets.length, Math.floor(layers)));
+    jackets.forEach((j, i) => {
+      j.visible = i < nL;
+      j.scale.setScalar(i === nL - 1 ? popScale(layerPop) : 1);
+    });
+    sleeves.forEach((set, i) => set.forEach((m) => (m.visible = i === nL - 1)));
+    const nH = Math.max(0, Math.min(hatMeshes.length, Math.floor(hats)));
+    hatMeshes.forEach((h, i) => {
+      h.visible = i < nH;
+      h.scale.setScalar(i === nH - 1 ? popScale(hatPop) : 1);
+    });
     const p0 = POSE_LIBRARY[prevPose] || POSE_LIBRARY.idle;
     const p1 = POSE_LIBRARY[pose] || POSE_LIBRARY.idle;
     const same = prevPose === pose;
@@ -1192,6 +1484,10 @@ export function createStickman({ look: lookId, role } = {}) {
     // feet stay planted while the hips sway
     legs[0].rotation.z = legs[1].rotation.z = -hips.rotation.z;
     hips.position.x = 0;
+    if (animalTail) {
+      animalTail.rotation.y = Math.sin(timeSec * 1.7 + phase) * 0.35 + stride * 0.2;
+      animalTail.rotation.z = Math.sin(timeSec * 1.1 + phase) * 0.08;
+    }
     if (ponytail) {
       ponytail.rotation.z = Math.sin(timeSec * 2.6 + phase) * 0.12 + stride * 0.15 + lookYaw * -0.3;
       ponytail.rotation.x = Math.sin(timeSec * 1.9) * 0.05;

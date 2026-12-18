@@ -614,6 +614,81 @@ function buildCafe(scene) {
   scene.add(machine);
   const machineHome = machine.position.clone();
 
+  // --- Order counter between the customer (left) and the barista (right), beat prop `order_counter`:
+  // wood front, stone top, a POS tablet turned toward the customer, a tip jar, cups and a oc_pastry case.
+  const orderCounter = new THREE.Group();
+  orderCounter.position.set(0.08, 0, -0.18);
+  const oc_ocBody = inked(new THREE.BoxGeometry(0.7, 0.98, 1.2), 0x8f5a36, { outline: 0.005 });
+  oc_ocBody.position.y = 0.49;
+  const oc_ocTop = inked(new THREE.BoxGeometry(0.8, 0.06, 1.3), 0xe7dccb, { outline: 0.004 });
+  oc_ocTop.position.y = 1.01;
+  const oc_ocPanel = new THREE.Mesh(new THREE.PlaneGeometry(1.06, 0.72), toonMat(0xffffff, { map: woodPanelTexture() }));
+  oc_ocPanel.rotation.y = -Math.PI / 2;
+  oc_ocPanel.position.set(-0.352, 0.48, 0);
+  orderCounter.add(oc_ocBody, oc_ocTop, oc_ocPanel);
+  // POS tablet on a stand, screen toward the customer
+  const oc_pos = new THREE.Group();
+  oc_pos.position.set(-0.2, 1.04, 0.28);
+  const oc_posStand = inked(new THREE.CylinderGeometry(0.03, 0.06, 0.12, 12), 0x334155, { outline: 0.003 });
+  oc_posStand.position.y = 0.06;
+  const oc_posBody = inked(new THREE.BoxGeometry(0.03, 0.2, 0.28), 0x1e293b, { outline: 0.003 });
+  oc_posBody.position.y = 0.2;
+  oc_posBody.rotation.z = 0.35;
+  const oc_posScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.16), flatMat(0xe0f2fe));
+  oc_posScreen.rotation.y = -Math.PI / 2;
+  oc_posScreen.position.set(-0.017, 0, 0);
+  oc_posBody.add(oc_posScreen);
+  oc_pos.add(oc_posStand, oc_posBody);
+  orderCounter.add(oc_pos);
+  // Tip jar with a few oc_coins and a TIPS label
+  const tipJar = new THREE.Group();
+  tipJar.position.set(-0.22, 1.04, -0.08);
+  const oc_glass = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.075, 0.07, 0.17, 18, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0xdbeafe, transparent: true, opacity: 0.38, side: THREE.DoubleSide, depthWrite: false })
+  );
+  oc_glass.position.y = 0.085;
+  const oc_coins = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.066, 0.04, 16), flatMat(0xfbbf24));
+  oc_coins.position.y = 0.025;
+  const oc_tipLabel = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.12, 0.05),
+    flatMat(0xffffff, {
+      map: canvasTexture(256, 108, (ctx, w, h) => {
+        ctx.fillStyle = '#fef3c7';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#7c2d12';
+        ctx.font = '900 72px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('TIPS', w / 2, h / 2 + 4);
+      }),
+    })
+  );
+  oc_tipLabel.rotation.y = -Math.PI / 2;
+  oc_tipLabel.position.set(-0.078, 0.1, 0);
+  tipJar.add(oc_glass, oc_coins, oc_tipLabel);
+  orderCounter.add(tipJar);
+  // Stack of takeaway cups and a small oc_glass oc_pastry case at the barista's end
+  for (let i = 0; i < 3; i++) {
+    const c = inked(new THREE.CylinderGeometry(0.05, 0.04, 0.1, 14), 0xf8fafc, { outline: 0.002 });
+    c.position.set(0.12, 1.09 + i * 0.045, -0.4);
+    orderCounter.add(c);
+  }
+  const oc_caseBase = inked(new THREE.BoxGeometry(0.36, 0.04, 0.36), 0x6b4423, { outline: 0.003 });
+  oc_caseBase.position.set(0.06, 1.06, 0.0);
+  const oc_dome = new THREE.Mesh(
+    new THREE.SphereGeometry(0.17, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.3, depthWrite: false })
+  );
+  oc_dome.position.set(0.06, 1.08, 0.0);
+  oc_dome.scale.set(1, 0.8, 1);
+  const oc_pastry = inked(new THREE.TorusGeometry(0.05, 0.025, 8, 14, Math.PI * 1.2), 0xd97706, { outline: 0.003 });
+  oc_pastry.position.set(0.06, 1.11, 0.0);
+  oc_pastry.rotation.x = -Math.PI / 2;
+  orderCounter.add(oc_caseBase, oc_dome, oc_pastry);
+  orderCounter.visible = false;
+  scene.add(orderCounter);
+
   // Smoke puffs out of the broken machine (`machine_smoke`)
   const smoke = new THREE.Group();
   smoke.position.set(-2.0, 1.5, -1.62);
@@ -674,6 +749,7 @@ function buildCafe(scene) {
 
   function update({ timeSec, beatLocalTime = 0, props = [] }) {
     table.visible = !props.includes('no_table'); // episodes that need the floor clear
+    orderCounter.visible = props.includes('order_counter');
     lamps.forEach((l, i) => {
       l.rotation.z = Math.sin(timeSec * 1.3 + i) * 0.03;
     });

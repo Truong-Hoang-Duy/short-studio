@@ -145,7 +145,11 @@ def _world(slot: str, st: Dict[str, Any]) -> Pt:
 
 def _set_obstacles(set_id: str, props: List[str]) -> List[Dict[str, Any]]:
     spec = LAYOUT["sets"].get(set_id) or {}
-    return [ob for ob in spec.get("obstacles", []) if not (ob.get("unless") and ob["unless"] in props)]
+    return [
+        ob
+        for ob in spec.get("obstacles", [])
+        if not (ob.get("unless") and ob["unless"] in props) and not (ob.get("only_with") and ob["only_with"] not in props)
+    ]
 
 
 # poses where two people are meant to stand closer than CROWD (a hug)

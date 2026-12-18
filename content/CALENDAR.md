@@ -110,9 +110,9 @@ Mỗi video ngắn dài **20 đến 40 giây**, độc lập hoàn toàn (ngư�
 
 | Mã tuyến | Định dạng Shorts (`9:16`) | Nội dung chính |
 |---|---|---|
-| `S01` | Hội thoại 2 màu (`I read Blue, You read Yellow`) | 3D Stickman nói câu màu xanh, để trống ~4 giây kèm chữ chạy cho người xem đọc câu màu vàng thành tiếng. Tập 1 sẵn sàng: [001-s01-goi-ca-phe.md](./posts/001-s01-goi-ca-phe.md) (`output/s01-goi-ca-phe/final.mp4`, 28,8 giây) |
-| `S02` | Nâng cấp câu nói và tránh lỗi giao tiếp | Sách giáo khoa hay người mới nói vs. người bản xứ nói sao cho lịch sự và tự nhiên trong tình huống đời sống bất kỳ |
-| `S03` | Thử thách 3 giây: Câu này tiếng Anh nói sao? | Đưa tình huống đời thường hoặc câu cửa miệng quen thuộc, đếm ngược 3 giây rồi bật câu nói tự nhiên và ví dụ ngắn |
+| `S01` | Hội thoại 2 màu (`I read Blue, You read Yellow`) | 3D Stickman nói câu màu xanh, để trống ~4 giây kèm chữ chạy cho người xem đọc câu màu vàng thành tiếng. Tập 1 sẵn sàng: [001-s01-goi-ca-phe.md](./posts/001-s01-goi-ca-phe.md) (`output/s01-goi-ca-phe/final.mp4`, 28,8 giây). Tập 3 sẵn sàng (bối cảnh quầy nhập cảnh): [003-s03-nhap-canh-han-quoc.md](./posts/003-s03-nhap-canh-han-quoc.md) (`output/s03-nhap-canh-han-quoc/final.mp4`, 30 giây) |
+| `S02` | Câu chuyện văn hóa và đời thường 1 tập (~30 giây) | Kể chuyện ngắn liền mạch, lịch sự và hài hước nhẹ bằng tiếng Anh tự nhiên kèm phụ đề tiếng Việt. Tập mẫu sẵn sàng: [002-s02-tip-ca-phe-my.md](./posts/002-s02-tip-ca-phe-my.md) (`output/s02-tip-ca-phe-my/final.mp4`). Tập 4 sẵn sàng (quầy làm thủ tục sân bay, khoảng 40 giây): [004-s04-qua-can-2-ky.md](./posts/004-s04-qua-can-2-ky.md) (`output/s04-qua-can-2-ky/final.mp4`) |
+| `S04` | Thử thách 3 giây: Câu này tiếng Anh nói sao? | Đưa tình huống đời thường hoặc câu cửa miệng quen thuộc, đếm ngược 3 giây rồi bật câu nói tự nhiên và ví dụ ngắn |
 
 ---
 

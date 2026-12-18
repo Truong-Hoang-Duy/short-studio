@@ -324,13 +324,13 @@ export function buildAirport(scene) {
   for (let x = -7; x <= 7; x += 1.4) scene.add(box(0.08, 6, 0.08, 0x94a3b8, x, 3, BACK_Z - 0.3, 0.002));
   scene.add(box(16, 0.1, 0.1, 0x94a3b8, 0, 0.1, BACK_Z - 0.3, 0.002));
   // Departure board on a pillar
-  const pillar = box(0.5, 5, 0.5, 0xe5e7eb, -1.75, 2.5, -1.6);
+  const pillar = box(0.5, 5, 0.5, 0xe5e7eb, -1.45, 2.5, -1.6);
   scene.add(pillar);
-  const board = plane(1.6, 1.0, departureBoardTexture(), { x: -1.75, y: 2.75, z: -1.33 });
+  const board = plane(1.6, 1.0, departureBoardTexture(), { x: -1.45, y: 2.75, z: -1.33 });
   scene.add(board);
-  scene.add(box(1.7, 1.1, 0.06, 0x1f2937, -1.75, 2.75, -1.37, 0.003));
+  scene.add(box(1.7, 1.1, 0.06, 0x1f2937, -1.45, 2.75, -1.37, 0.003));
   // Gate sign
-  const gate = plane(1.1, 0.38, signTexture([['Cửa 24 · Gate 24', 92]], { bg: '#facc15', fg: '#111827', w: 512, h: 176 }), { x: 1.9, y: 3.0, z: -1.6 });
+  const gate = plane(1.1, 0.38, signTexture([['Cửa 24 · Gate 24', 112]], { bg: '#facc15', fg: '#111827', w: 1024, h: 352 }), { x: 1.15, y: 3.1, z: -1.6 });
   scene.add(gate);
   // Rows of blue seats
   for (const z of [-0.9, -1.5]) {
@@ -344,8 +344,35 @@ export function buildAirport(scene) {
     scene.add(box(1.9, 0.05, 0.05, 0x9ca3af, 1.89, 0.25, z, 0.002));
   }
   floorPlane(scene, tileTexture('#e5e7eb', '#d1d5db', '#c4c8cf', 8));
+  // Check-in desk between the two slots (beat prop `checkin`): counter, sign, baggage scale in
+  // front, and the traveller's suitcase on the scale (beat prop `bag_on_scale`).
+  const checkin = new THREE.Group();
+  checkin.add(box(0.55, 1.0, 1.15, 0xe2e8f0, 0.16, 0.5, -0.2));
+  checkin.add(box(0.6, 0.05, 1.2, 0x0f766e, 0.16, 1.02, -0.2, 0.003));
+  checkin.add(box(0.56, 0.1, 1.16, 0x14b8a6, 0.16, 0.86, -0.2, 0.002));
+  const monitor = box(0.06, 0.26, 0.36, 0x1f2937, 0.3, 1.2, -0.35, 0.003);
+  checkin.add(monitor);
+  const checkSign = plane(1.25, 0.3, signTexture([['Check-in · Làm thủ tục', 78]], { bg: '#0f766e', fg: '#ffffff', w: 1024, h: 230 }), { x: 0.16, y: 2.55, z: -1.25 });
+  checkin.add(checkSign);
+  checkin.add(box(0.03, 0.55, 0.03, 0x64748b, -0.3, 2.95, -1.25, 0.002));
+  checkin.add(box(0.03, 0.55, 0.03, 0x64748b, 0.62, 2.95, -1.25, 0.002));
+  // Baggage scale: a low steel platform in front of the counter
+  checkin.add(box(0.62, 0.14, 0.5, 0x94a3b8, -0.08, 0.07, 0.72));
+  checkin.add(box(0.58, 0.02, 0.46, 0x475569, -0.08, 0.15, 0.72, 0.002));
+  scene.add(checkin);
+  const bag = new THREE.Group();
+  bag.add(box(0.5, 0.36, 0.3, 0x0f766e, 0, 0.18, 0, 0.005));
+  bag.add(box(0.51, 0.05, 0.31, 0x115e59, 0, 0.27, 0, 0.003));
+  bag.add(box(0.14, 0.1, 0.01, 0xfacc15, 0.12, 0.16, 0.155, 0.002));
+  bag.add(box(0.16, 0.04, 0.04, 0x1f2937, 0, 0.38, 0, 0.002));
+  bag.position.set(-0.08, 0.16, 0.72);
+  bag.rotation.y = 0.15;
+  scene.add(bag);
   return {
-    update() {},
+    update({ props = [] } = {}) {
+      checkin.visible = props.includes('checkin');
+      bag.visible = props.includes('bag_on_scale');
+    },
     lighting: {
       background: 0xdbe4f5,
       hemi: { sky: 0xffffff, ground: 0xb7c0d0, intensity: 1.7 },
@@ -366,9 +393,10 @@ export function buildImmigration(scene) {
     for (let y = 0; y < h; y += 32) ctx.fillRect(0, y, w, 2);
   }, { repeat: [8, 4] }), { y: 4, z: BACK_Z, basic: false });
   scene.add(wall);
-  const sign = plane(3.4, 0.62, signTexture([['입국심사 · IMMIGRATION', 96]], { bg: '#0f2a5f', fg: '#f8fafc', w: 1024, h: 190, accent: '#38bdf8' }), { y: 3.3, z: BACK_Z + 0.05 });
+  // Both signs sized to stay whole inside a 9:16 two-shot
+  const sign = plane(2.7, 0.5, signTexture([['입국심사 · IMMIGRATION', 74]], { bg: '#0f2a5f', fg: '#f8fafc', w: 1024, h: 190, accent: '#38bdf8' }), { y: 2.95, z: BACK_Z + 0.05 });
   scene.add(sign);
-  const welcome = plane(2.4, 0.4, signTexture([['Welcome to Korea', 84]], { bg: '#ffffff', fg: '#0f2a5f', w: 1024, h: 170 }), { x: -2.6, y: 2.4, z: BACK_Z + 0.05 });
+  const welcome = plane(1.2, 0.2, signTexture([['Welcome to Korea', 84]], { bg: '#ffffff', fg: '#0f2a5f', w: 1024, h: 170 }), { x: -1.4, y: 2.38, z: BACK_Z + 0.05 });
   scene.add(welcome);
   // Officer booth: desk between the two characters, glass panel, lamp
   const desk = box(0.55, 1.05, 1.2, 0xcbd5e1, 0.12, 0.525, 0.0);

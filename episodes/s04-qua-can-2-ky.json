@@ -1,0 +1,757 @@
+{
+  "id": "s04-qua-can-2-ky",
+  "title": "Vali quá cân 2 ký ở sân bay và màn mặc 3 áo khoác",
+  "hud_mode": "story",
+  "facing": true,
+  "name_tags": false,
+  "set": "airport",
+  "music": "upbeat",
+  "cast": {
+    "minh": {
+      "name": "Minh",
+      "gender": "male",
+      "look": "learner",
+      "slot": "left",
+      "voice": {
+        "en": {
+          "voice": "en-US-AndrewNeural",
+          "rate": "+0%"
+        },
+        "kokoro": "am_fenrir"
+      }
+    },
+    "agent": {
+      "name": "Nhân viên",
+      "gender": "female",
+      "look": "checkin_agent",
+      "slot": "right",
+      "voice": {
+        "en": {
+          "voice": "en-US-AvaNeural",
+          "rate": "+0%"
+        },
+        "kokoro": "af_heart"
+      }
+    }
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "camera": {
+        "pos": [
+          0.0,
+          2.0,
+          7.4
+        ],
+        "target": [
+          0.03,
+          1.4,
+          -0.1
+        ],
+        "drift": [
+          0.12,
+          0.0,
+          -0.3
+        ],
+        "fov": 42
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "checkin"
+      ],
+      "minh": {
+        "pose": "idle",
+        "hold": "suitcase",
+        "emotion": "happy"
+      },
+      "agent": {
+        "pose": "idle",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "My suitcase is full of gifts for my family. What could go wrong?",
+          "translation": "Vali của mình đầy quà cho cả nhà. Chắc không có vấn đề gì đâu nhỉ?"
+        }
+      ],
+      "cut": true,
+      "min_duration": 3.6,
+      "hook_banner": "Vali quá cân 2 ký",
+      "location": [
+        "Sân bay",
+        "Quầy làm thủ tục"
+      ],
+      "sfx": [
+        {
+          "name": "plane",
+          "offset": 0.0,
+          "volume": 0.25
+        }
+      ]
+    },
+    {
+      "id": "scale_please",
+      "camera": {
+        "pos": [
+          1.3,
+          1.8,
+          5.4
+        ],
+        "target": [
+          0.74,
+          1.6,
+          -0.14
+        ],
+        "drift": [
+          -0.05,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "checkin"
+      ],
+      "minh": {
+        "pose": "idle",
+        "hold": "suitcase",
+        "emotion": "happy"
+      },
+      "agent": {
+        "pose": "confident_talk",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "agent",
+          "lang": "en",
+          "text": "Good morning! Please put your bag on the scale.",
+          "translation": "Chào buổi sáng! Anh đặt vali lên cân giúp tôi nhé."
+        }
+      ]
+    },
+    {
+      "id": "weigh",
+      "camera": {
+        "pos": [
+          0.0,
+          2.0,
+          7.4
+        ],
+        "target": [
+          0.03,
+          1.4,
+          -0.1
+        ],
+        "drift": [
+          0.12,
+          0.0,
+          -0.3
+        ],
+        "fov": 42
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "checkin",
+        "bag_on_scale"
+      ],
+      "minh": {
+        "pose": "idle",
+        "emotion": "neutral"
+      },
+      "agent": {
+        "pose": "point_up",
+        "emotion": "neutral"
+      },
+      "voice_lines": [
+        {
+          "speaker": "agent",
+          "lang": "en",
+          "text": "Your bag is twenty-five kilos. The limit is twenty-three.",
+          "translation": "Vali của anh nặng 25 ký. Giới hạn là 23 ký."
+        }
+      ],
+      "scale_screen": {
+        "from": 0,
+        "kg": 25.0,
+        "limit": 23,
+        "count": 1.0
+      },
+      "sfx": [
+        {
+          "name": "buzzer",
+          "offset": 1.2,
+          "volume": 0.35
+        }
+      ],
+      "min_duration": 3.4
+    },
+    {
+      "id": "fee",
+      "camera": {
+        "pos": [
+          1.3,
+          1.8,
+          5.4
+        ],
+        "target": [
+          0.74,
+          1.6,
+          -0.14
+        ],
+        "drift": [
+          -0.05,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "checkin",
+        "bag_on_scale"
+      ],
+      "minh": {
+        "pose": "idle",
+        "emotion": "neutral"
+      },
+      "agent": {
+        "pose": "confident_talk",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "agent",
+          "lang": "en",
+          "text": "That will be fifty dollars for the extra weight.",
+          "translation": "Phần cân dư sẽ tính phí 50 đô ạ."
+        }
+      ],
+      "scale_screen": {
+        "kg": 25.0,
+        "limit": 23,
+        "keep": true
+      }
+    },
+    {
+      "id": "shock",
+      "camera": {
+        "pos": [
+          -1.25,
+          1.8,
+          5.4
+        ],
+        "target": [
+          -0.68,
+          1.6,
+          -0.08
+        ],
+        "drift": [
+          0.05,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "checkin",
+        "bag_on_scale"
+      ],
+      "minh": {
+        "pose": "shocked",
+        "emotion": "shocked"
+      },
+      "agent": {
+        "pose": "idle",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "Fifty dollars for two kilos? That's more than my lunch for a week!",
+          "translation": "50 đô cho 2 ký sao? Bằng tiền ăn trưa cả tuần của em luôn!"
+        }
+      ],
+      "scale_screen": {
+        "kg": 25.0,
+        "limit": 23,
+        "keep": true
+      },
+      "music": "none",
+      "sfx": [
+        {
+          "name": "record_scratch",
+          "offset": 0.02,
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "id": "one_minute",
+      "camera": {
+        "pos": [
+          -1.25,
+          1.8,
+          5.4
+        ],
+        "target": [
+          -0.68,
+          1.6,
+          -0.08
+        ],
+        "drift": [
+          0.05,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "checkin",
+        "bag_on_scale"
+      ],
+      "minh": {
+        "pose": "hand_on_heart",
+        "emotion": "neutral"
+      },
+      "agent": {
+        "pose": "idle",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "Could you give me one minute, please?",
+          "translation": "Chị cho em xin một phút được không ạ?"
+        }
+      ],
+      "scale_screen": {
+        "kg": 25.0,
+        "limit": 23,
+        "keep": true
+      },
+      "music": "none"
+    },
+    {
+      "id": "take_time",
+      "camera": {
+        "pos": [
+          1.3,
+          1.8,
+          5.4
+        ],
+        "target": [
+          0.74,
+          1.6,
+          -0.14
+        ],
+        "drift": [
+          -0.05,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "checkin",
+        "bag_on_scale"
+      ],
+      "minh": {
+        "pose": "idle",
+        "emotion": "neutral"
+      },
+      "agent": {
+        "pose": "examiner_listen",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "agent",
+          "lang": "en",
+          "text": "Of course. Take your time.",
+          "translation": "Dạ được ạ. Anh cứ từ từ."
+        }
+      ],
+      "scale_screen": {
+        "kg": 25.0,
+        "limit": 23,
+        "keep": true
+      },
+      "music": "none"
+    },
+    {
+      "id": "jackets",
+      "camera": {
+        "pos": [
+          0.0,
+          2.0,
+          7.4
+        ],
+        "target": [
+          0.03,
+          1.4,
+          -0.1
+        ],
+        "drift": [
+          0.12,
+          0.0,
+          -0.3
+        ],
+        "fov": 42
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "checkin",
+        "bag_on_scale"
+      ],
+      "minh": {
+        "pose": "confident_talk",
+        "emotion": "happy",
+        "layers_at": [
+          0.55,
+          1.45,
+          2.35
+        ]
+      },
+      "agent": {
+        "pose": "idle",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "One jacket, two jackets, three jackets…",
+          "translation": "Một áo khoác, hai áo khoác, ba áo khoác…"
+        }
+      ],
+      "scale_screen": {
+        "kg": 25.0,
+        "limit": 23,
+        "keep": true,
+        "steps": [
+          [
+            0.55,
+            24.4
+          ],
+          [
+            1.45,
+            23.8
+          ],
+          [
+            2.35,
+            23.2
+          ]
+        ]
+      },
+      "music": "upbeat",
+      "min_duration": 3.6,
+      "sfx": [
+        {
+          "name": "whoosh",
+          "offset": 0.5,
+          "volume": 0.5
+        },
+        {
+          "name": "whoosh",
+          "offset": 1.4,
+          "volume": 0.5
+        },
+        {
+          "name": "whoosh",
+          "offset": 2.3,
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "id": "hats",
+      "camera": {
+        "pos": [
+          0.0,
+          2.0,
+          7.4
+        ],
+        "target": [
+          0.03,
+          1.4,
+          -0.1
+        ],
+        "drift": [
+          0.12,
+          0.0,
+          -0.3
+        ],
+        "fov": 42
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "checkin",
+        "bag_on_scale"
+      ],
+      "minh": {
+        "pose": "point_up",
+        "emotion": "happy",
+        "layers": 3,
+        "hats_at": [
+          0.35,
+          0.95
+        ]
+      },
+      "agent": {
+        "pose": "idle",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "…and two hats. Please check again!",
+          "translation": "…và thêm hai cái mũ. Chị cân lại giúp em nhé!"
+        }
+      ],
+      "scale_screen": {
+        "kg": 23.2,
+        "limit": 23,
+        "keep": true,
+        "steps": [
+          [
+            0.35,
+            23.1
+          ],
+          [
+            0.95,
+            23.0
+          ]
+        ]
+      },
+      "sfx": [
+        {
+          "name": "pop",
+          "offset": 0.33,
+          "volume": 0.55
+        },
+        {
+          "name": "pop",
+          "offset": 0.93,
+          "volume": 0.55
+        }
+      ]
+    },
+    {
+      "id": "all_set",
+      "camera": {
+        "pos": [
+          1.3,
+          1.8,
+          5.4
+        ],
+        "target": [
+          0.74,
+          1.6,
+          -0.14
+        ],
+        "drift": [
+          -0.05,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "checkin",
+        "bag_on_scale"
+      ],
+      "minh": {
+        "pose": "idle",
+        "emotion": "happy",
+        "layers": 3,
+        "hats": 2
+      },
+      "agent": {
+        "pose": "give",
+        "hold": "passport",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "agent",
+          "lang": "en",
+          "text": "Twenty-three kilos exactly. You're all set!",
+          "translation": "Đúng 23 ký. Xong rồi anh nhé!"
+        }
+      ],
+      "scale_screen": {
+        "kg": 23.0,
+        "limit": 23,
+        "keep": true
+      },
+      "sfx": [
+        {
+          "name": "ding",
+          "offset": 0.1,
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "camera": {
+        "pos": [
+          1.3,
+          1.8,
+          5.4
+        ],
+        "target": [
+          0.74,
+          1.6,
+          -0.14
+        ],
+        "drift": [
+          -0.05,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "checkin"
+      ],
+      "minh": {
+        "pose": "idle",
+        "emotion": "happy",
+        "layers": 3,
+        "hats": 2
+      },
+      "agent": {
+        "pose": "point_up",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "agent",
+          "lang": "en",
+          "text": "Your gate is number twenty-four. Have a nice flight!",
+          "translation": "Cửa ra máy bay của anh là số 24. Chúc anh bay vui vẻ!"
+        }
+      ]
+    },
+    {
+      "id": "heat",
+      "camera": {
+        "pos": [
+          -1.25,
+          1.8,
+          5.4
+        ],
+        "target": [
+          -0.68,
+          1.6,
+          -0.08
+        ],
+        "drift": [
+          0.05,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "checkin"
+      ],
+      "minh": {
+        "pose": "awkward_sweat",
+        "emotion": "neutral",
+        "layers": 3,
+        "hats": 2
+      },
+      "agent": {
+        "pose": "idle",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "I saved fifty dollars. Now I just need to survive the heat.",
+          "translation": "Mình tiết kiệm được 50 đô. Giờ chỉ cần chịu nóng thêm một chút."
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "camera": {
+        "pos": [
+          0.0,
+          2.0,
+          7.4
+        ],
+        "target": [
+          0.03,
+          1.4,
+          -0.1
+        ],
+        "drift": [
+          0.12,
+          0.0,
+          -0.3
+        ],
+        "fov": 42
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.5,
+      "props": [
+        "checkin"
+      ],
+      "minh": {
+        "pose": "shrug",
+        "emotion": "happy",
+        "layers": 3,
+        "hats": 2
+      },
+      "agent": {
+        "pose": "wave",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "Would you pay the fee or wear everything like me?",
+          "translation": "Nếu là bạn, bạn trả phí hay mặc hết lên người như mình?"
+        }
+      ],
+      "min_duration": 3.6,
+      "sfx": [
+        {
+          "name": "levelup",
+          "offset": 0.06,
+          "volume": 0.4
+        }
+      ]
+    }
+  ]
+}

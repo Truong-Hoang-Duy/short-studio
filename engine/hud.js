@@ -125,6 +125,18 @@ export function createHudController() {
   const duetChipYellowEl = document.getElementById('duet-chip-yellow');
   const duetStageEl = document.getElementById('duet-stage');
 
+  const storyHookEl = document.getElementById('story-hook');
+  const storyHookPillEl = document.getElementById('story-hook-pill');
+  const tipScreenEl = document.getElementById('tip-screen');
+  const scaleScreenEl = document.getElementById('scale-screen');
+  const scaleKgEl = document.getElementById('scale-kg');
+  const scaleLimitEl = document.getElementById('scale-limit');
+  const scalePillEl = document.getElementById('scale-pill');
+  const tipTitleEl = document.getElementById('tip-title');
+  const tipSubEl = document.getElementById('tip-sub');
+  const tipAntLabelEl = document.getElementById('tip-ant-label');
+  const tipBtns = Array.from(document.querySelectorAll('#tip-grid .tip-btn'));
+
   let lastCardSig = '';
   let lastBannerSig = '';
 
@@ -257,12 +269,15 @@ export function createHudController() {
 
         const wordsHtml = role === 'hook'
           ? `I read <span class="duet-hook-blue">BLUE.</span><br />You read <span class="duet-hook-yellow">YELLOW!</span>`
-          : words
-              .map((w, idx) => {
+          : (() => {
+              const spans = words.map((w, idx) => {
                 const st = activeIdx < 0 ? 'spoken' : idx < activeIdx ? 'spoken' : idx === activeIdx ? 'active' : 'upcoming';
                 return `<span class="duet-word ${st}">${escapeHtml(w)}</span>`;
-              })
-              .join(' ');
+              });
+              // No orphan: the last two words always wrap together
+              if (spans.length < 3) return spans.join(' ');
+              return `${spans.slice(0, -2).join(' ')} <span style="white-space:nowrap">${spans.slice(-2).join(' ')}</span>`;
+            })();
 
         const label = d.label || (role === 'yellow' ? 'Lượt của bạn' : role === 'outro' ? 'Hoàn thành' : 'Barista');
         const timerHtml = remainSec !== null ? `<span class="duet-timer-badge">${remainSec.toFixed(1)}s</span>` : '';
@@ -516,6 +531,75 @@ export function createHudController() {
       photoInsert.style.opacity = '0';
     }
 
+    // Comic top hook sticker for standalone entertainment Shorts
+    if (beat.hook_banner) {
+      storyHookPillEl.textContent = beat.hook_banner;
+      const k = backOut(beatLocalTime / 0.24, 1.6);
+      const out = clamp01((beatLocalTime - (dur - 0.22)) / 0.22);
+      storyHookEl.style.opacity = String(Math.min(clamp01(beatLocalTime / 0.1), 1 - out));
+      storyHookEl.style.transform = `translateY(${((1 - easeOut(beatLocalTime / 0.22)) * -28).toFixed(1)}px) scale(${(0.9 + 0.1 * k).toFixed(3)}) rotate(-1.5deg)`;
+    } else {
+      storyHookEl.style.opacity = '0';
+    }
+
+    // Comic iPad POS Tip Screen gag prop
+    if (beat.tip_screen) {
+      const ts = beat.tip_screen;
+      tipTitleEl.textContent = ts.title || 'Add a tip?';
+      tipSubEl.textContent = ts.sub || 'Iced Coffee · $4.00';
+      const pressedIdx = typeof ts.pressed === 'number' && beatLocalTime >= (ts.press_at ?? 0.5) ? ts.pressed : -1;
+      tipBtns.forEach((btn, idx) => btn.classList.toggle('pressed', idx === pressedIdx));
+      tipAntLabelEl.classList.toggle('show', Boolean(ts.highlight_ant));
+      if (ts.keep) {
+        // Stay rock-steady on screen across consecutive beats (no re-bounce jump)
+        const gentle = Math.sin(timeSec * 2.4) * 0.6;
+        tipScreenEl.style.opacity = '1';
+        tipScreenEl.style.transform = `translateY(0px) rotate(${gentle.toFixed(2)}deg) scale(1)`;
+      } else {
+        const spinK = backOut(beatLocalTime / 0.34, 1.35);
+        const tilt = ts.spin ? (1 - easeOut(beatLocalTime / 0.36)) * -14 + Math.sin(timeSec * 2.4) * 0.6 : Math.sin(timeSec * 2.4) * 0.6;
+        tipScreenEl.style.opacity = clamp01(beatLocalTime / 0.14).toFixed(3);
+        tipScreenEl.style.transform = `translateY(${((1 - easeOut(beatLocalTime / 0.3)) * -36).toFixed(1)}px) rotate(${tilt.toFixed(2)}deg) scale(${(0.88 + 0.12 * spinK).toFixed(3)})`;
+      }
+    } else {
+      tipScreenEl.style.opacity = '0';
+    }
+
+    // Baggage scale read-out: `"scale_screen": { "kg": 25, "limit": 23, "from": 0, "count": 0.9,
+    //   "steps": [[t, kg], ...], "keep": true }`. Counts up from `from`, then steps down at each
+    // time (seconds into the beat). Red with "OVERWEIGHT" above the limit, green "OK" at or below.
+    if (beat.scale_screen) {
+      const sc = beat.scale_screen;
+      const limit = sc.limit ?? 23;
+      let kg = sc.kg ?? 0;
+      let counting = false;
+      if (typeof sc.from === 'number') {
+        const raw = clamp01((beatLocalTime - 0.15) / (sc.count || 0.9));
+        kg = sc.from + (kg - sc.from) * easeOut(raw);
+        counting = raw < 1;
+      }
+      for (const [t0, v] of sc.steps || []) {
+        if (beatLocalTime >= t0) kg = v;
+      }
+      const over = kg > limit + 0.001;
+      scaleKgEl.textContent = kg.toFixed(1);
+      scaleLimitEl.textContent = `Limit ${limit.toFixed(1)} kg`;
+      // While the number is still climbing the scale shows a neutral "weighing" state
+      scalePillEl.textContent = counting ? 'WEIGHING…' : over ? `OVERWEIGHT +${(kg - limit).toFixed(1)}` : 'OK';
+      scaleScreenEl.classList.toggle('over', over && !counting);
+      scaleScreenEl.classList.toggle('counting', counting);
+      if (sc.keep) {
+        scaleScreenEl.style.opacity = '1';
+        scaleScreenEl.style.transform = 'none';
+      } else {
+        const k = backOut(beatLocalTime / 0.34, 1.35);
+        scaleScreenEl.style.opacity = clamp01(beatLocalTime / 0.14).toFixed(3);
+        scaleScreenEl.style.transform = `translateY(${((1 - easeOut(beatLocalTime / 0.3)) * -36).toFixed(1)}px) scale(${(0.88 + 0.12 * k).toFixed(3)})`;
+      }
+    } else {
+      scaleScreenEl.style.opacity = '0';
+    }
+
     // Captions for the currently spoken voice line (word-by-word pop)
     // Speaker name tag + Vietnamese translation under an English line
     // Once the line is over and "To be continued" slides in, the captions clear so they never
@@ -544,8 +628,8 @@ export function createHudController() {
     // target YouTube Shorts, whose title, channel and subscribe button cover the bottom ~460px.
     const storyMode = episode.hud_mode === 'story';
     if (storyMode) {
-      subtitleSlotEl.style.bottom = hasTrans ? '540px' : '500px';
-      nameTagEl.style.bottom = hasTrans ? '690px' : '650px';
+      subtitleSlotEl.style.bottom = hasTrans ? '602px' : '500px';
+      nameTagEl.style.bottom = hasTrans ? '752px' : '650px';
     } else {
       subtitleSlotEl.style.bottom = hasTrans ? '392px' : '';
       nameTagEl.style.bottom = hasTrans ? '538px' : '';

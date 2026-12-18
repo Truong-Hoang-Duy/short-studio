@@ -253,6 +253,21 @@ function pointOnPath(path, d) {
   return { x, z, dx: 0, dz: 1 };
 }
 
+// Layers put on during a beat: `"layers": 1` already worn, `"layers_at": [0.6, 1.5]` adds one
+// more at each time (seconds into the beat). Same for `hats` / `hats_at`. Returns
+// { layers, layerPop } or { hats, hatPop } for the stickman.
+function wornStack(st, key, local) {
+  let n = st[key] || 0;
+  let pop = 1;
+  for (const t0 of st[`${key}_at`] || []) {
+    if (local >= t0) {
+      n += 1;
+      pop = Math.min(1, (local - t0) / 0.3);
+    }
+  }
+  return key === 'layers' ? { layers: n, layerPop: pop } : { hats: n, hatPop: pop };
+}
+
 // Share of the walk done after `t` of `dur` seconds: speed up, steady stride, slow down
 function walkProgress(t, dur) {
   if (t <= 0) return 0;
@@ -448,6 +463,8 @@ function renderAt(timeSec) {
       walkPhase: facingMode ? (p.walkDist / 0.17) * Math.PI : null,
       hold: st.hold || null,
       mask: Boolean(st.mask),
+      ...wornStack(st, 'layers', localAnim),
+      ...wornStack(st, 'hats', localAnim),
     });
   }
 
