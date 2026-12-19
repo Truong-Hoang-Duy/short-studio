@@ -132,6 +132,30 @@ export function createHudController() {
   const scaleKgEl = document.getElementById('scale-kg');
   const scaleLimitEl = document.getElementById('scale-limit');
   const scalePillEl = document.getElementById('scale-pill');
+  const routeScreenEl = document.getElementById('route-screen');
+  const routeTitleEl = document.getElementById('route-title');
+  const routeDistEl = document.getElementById('route-dist');
+  const routeStepsEl = document.getElementById('route-steps');
+  let routeSig = '';
+  const listingEl = document.getElementById('listing-screen');
+  const lsPill = document.getElementById('ls-pill');
+  const lsTitle = document.getElementById('ls-title');
+  const lsSub = document.getElementById('ls-sub');
+  const lsTags = document.getElementById('ls-tags');
+  const lsPrice = document.getElementById('ls-price');
+  let listingSig = '';
+  const endQEl = document.getElementById('end-question');
+  const eqTitle = document.getElementById('eq-title');
+  const eqA = document.getElementById('eq-a');
+  const eqB = document.getElementById('eq-b');
+  const eqOr = document.getElementById('eq-or');
+  const ROUTE_ICONS = {
+    straight: '<path d="M19 33V7M9 16l10-10 10 10"/>',
+    left: '<path d="M27 33V17H9M16 9l-8 8 8 8"/>',
+    right: '<path d="M11 33V17h18M22 9l8 8-8 8"/>',
+    bridge: '<path d="M3 27h32M7 27c4-10 20-10 24 0M12 27v-5M19 27v-6M26 27v-5"/>',
+    pin: '<path d="M19 34s-10-10-10-18a10 10 0 0 1 20 0c0 8-10 18-10 18z"/><circle cx="19" cy="16" r="3.5"/>',
+  };
   const tipTitleEl = document.getElementById('tip-title');
   const tipSubEl = document.getElementById('tip-sub');
   const tipAntLabelEl = document.getElementById('tip-ant-label');
@@ -600,6 +624,100 @@ export function createHudController() {
       scaleScreenEl.style.opacity = '0';
     }
 
+    // Phone-map directions: `"route_screen": { "title": "TO EXIT 3", "dist": "850 m",
+    //   "steps": [{ "icon": "straight|left|right|bridge|pin", "text": "...", "at": 0.6 }, ...],
+    //   "arrived_at": t, "arrived_dist": "0 m", "keep": true }`. A step without `at` shows at once;
+    // the others pop in at `at` seconds into the beat. From `arrived_at` every step is crossed out.
+    if (beat.route_screen) {
+      const rs = beat.route_screen;
+      const steps = rs.steps || [];
+      const sig = JSON.stringify(steps.map((st) => [st.icon, st.text]));
+      if (sig !== routeSig) {
+        routeSig = sig;
+        routeStepsEl.innerHTML = steps
+          .map((st) => `<div class="route-step"><span class="route-icon"><svg viewBox="0 0 38 38" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">${ROUTE_ICONS[st.icon] || ROUTE_ICONS.straight}</svg></span><span>${st.text}</span></div>`)
+          .join('');
+      }
+      const arrived = typeof rs.arrived_at === 'number' && beatLocalTime >= rs.arrived_at;
+      routeTitleEl.textContent = rs.title || 'TO EXIT 3';
+      routeDistEl.textContent = arrived ? (rs.arrived_dist || '0 m') : (rs.dist || '');
+      routeScreenEl.classList.toggle('arrived', arrived);
+      Array.from(routeStepsEl.children).forEach((el, i) => {
+        const at = steps[i].at;
+        if (typeof at !== 'number') {
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+          return;
+        }
+        const k = clamp01((beatLocalTime - at) / 0.28);
+        el.style.opacity = clamp01((beatLocalTime - at) / 0.12).toFixed(3);
+        el.style.transform = `translateX(${((1 - easeOut(k)) * -40).toFixed(1)}px) scale(${(0.9 + 0.1 * backOut(k, 1.6)).toFixed(3)})`;
+      });
+      if (rs.keep) {
+        routeScreenEl.style.opacity = '1';
+        routeScreenEl.style.transform = arrived
+          ? `rotate(${(Math.sin(clamp01((beatLocalTime - rs.arrived_at) / 0.5) * Math.PI * 3) * 2 * (1 - clamp01((beatLocalTime - rs.arrived_at) / 0.5))).toFixed(2)}deg)`
+          : 'none';
+      } else {
+        const k = backOut(beatLocalTime / 0.34, 1.35);
+        routeScreenEl.style.opacity = clamp01(beatLocalTime / 0.14).toFixed(3);
+        routeScreenEl.style.transform = `translateY(${((1 - easeOut(beatLocalTime / 0.3)) * -36).toFixed(1)}px) scale(${(0.88 + 0.12 * k).toFixed(3)})`;
+      }
+    } else {
+      routeScreenEl.style.opacity = '0';
+    }
+
+    // Rental listing on a phone: `"listing_screen": { "title": "Studio apartment", "sub": "...",
+    //   "pill": "FOR RENT", "price": "...", "tags": [{ "text": "Cozy", "at": 0.5 }, ...], "out_at": t }`.
+    // Tags pop in at `at` seconds into the beat (in step with the line that reads them out).
+    if (beat.listing_screen) {
+      const ls = beat.listing_screen;
+      const tags = ls.tags || [];
+      const sig = JSON.stringify(tags.map((t) => t.text));
+      if (sig !== listingSig) {
+        listingSig = sig;
+        lsTags.innerHTML = tags.map((t) => `<span class="ls-tag">${escapeHtml(t.text)}</span>`).join('');
+      }
+      listingEl.style.top = `${ls.top ?? 196}px`; // lower it when a hook sticker or location chip is up
+      lsPill.textContent = ls.pill || 'FOR RENT';
+      lsTitle.textContent = ls.title || '';
+      lsSub.textContent = ls.sub || '';
+      lsPrice.textContent = ls.price || '';
+      Array.from(lsTags.children).forEach((el, i) => {
+        const at = tags[i].at ?? 0;
+        const k = clamp01((beatLocalTime - at) / 0.26);
+        el.style.opacity = clamp01((beatLocalTime - at) / 0.1).toFixed(3);
+        el.style.transform = `scale(${(0.6 + 0.4 * backOut(k, 2.2)).toFixed(3)})`;
+      });
+      const k = backOut(beatLocalTime / 0.34, 1.35);
+      const out = typeof ls.out_at === 'number' ? clamp01((beatLocalTime - ls.out_at) / 0.3) : 0;
+      listingEl.style.opacity = Math.min(clamp01(beatLocalTime / 0.14), 1 - out).toFixed(3);
+      listingEl.style.transform = `translateY(${((1 - easeOut(beatLocalTime / 0.3)) * -36 - out * 60).toFixed(1)}px) scale(${(0.88 + 0.12 * k).toFixed(3)})`;
+    } else {
+      listingEl.style.opacity = '0';
+    }
+
+    // Closing pick-a-side question: `"end_question": { "title": "...", "a": "...", "b": "...",
+    //   "or": "hay", "at": 0.6 }` (the card from `at`, the two sides just after)
+    if (beat.end_question) {
+      const eq = beat.end_question;
+      eqTitle.textContent = eq.title || '';
+      eqA.textContent = eq.a || '';
+      eqB.textContent = eq.b || '';
+      eqOr.textContent = eq.or || 'hay';
+      const lt = beatLocalTime - (eq.at || 0);
+      const k = backOut(lt / 0.34, 1.35);
+      endQEl.style.opacity = clamp01(lt / 0.14).toFixed(3);
+      endQEl.style.transform = `translateY(${((1 - easeOut(lt / 0.3)) * -36).toFixed(1)}px) scale(${(0.88 + 0.12 * clamp01(k)).toFixed(3)})`;
+      [eqA, eqB].forEach((el, i) => {
+        const t = lt - 0.45 - i * 0.25;
+        el.style.opacity = clamp01(t / 0.12).toFixed(3);
+        el.style.transform = `scale(${(0.7 + 0.3 * backOut(clamp01(t / 0.28), 2)).toFixed(3)})`;
+      });
+    } else {
+      endQEl.style.opacity = '0';
+    }
+
     // Captions for the currently spoken voice line (word-by-word pop)
     // Speaker name tag + Vietnamese translation under an English line
     // Once the line is over and "To be continued" slides in, the captions clear so they never
@@ -619,7 +737,12 @@ export function createHudController() {
     }
     const hasTrans = Boolean(activeLine && activeLine.translation);
     if (hasTrans) {
-      transEl.textContent = activeLine.translation;
+      // Keep the last two words together so the line never ends on a lone word
+      const esc = (w) => w.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const words = activeLine.translation.trim().split(/\s+/).map(esc);
+      transEl.innerHTML = words.length > 3
+        ? `${words.slice(0, -2).join(' ')} <span style="white-space:nowrap">${words.slice(-2).join(' ')}</span>`
+        : words.join(' ');
       transEl.style.opacity = '1';
     } else {
       transEl.style.opacity = '0';

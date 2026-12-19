@@ -2,6 +2,7 @@
 
 - **Nguồn video (`9:16` · `1080×1920`):** `output/s02-tip-ca-phe-my/final.mp4`
 - **Tuyến nội dung:** Câu chuyện văn hóa ngắn 1 tập (khoảng 30 giây, nói tiếng Anh tự nhiên kèm phụ đề tiếng Việt chuẩn xác, mạch truyện liền mạch)
+- **Danh sách phát (YouTube):** `Học tiếng Anh qua chuyện ngắn`
 - **Video liên quan trên YouTube (Related Video):** Video thi thử hỏi đáp OPIc IM đầu tiên hoặc danh sách phát `Thi thử hỏi đáp OPIc theo từng chủ đề`
 
 ---

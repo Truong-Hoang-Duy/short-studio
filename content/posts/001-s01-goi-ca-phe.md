@@ -2,6 +2,7 @@
 
 - **Nguồn video (`9:16` · `1080×1920`):** `output/s01-goi-ca-phe/final.mp4`
 - **Tuyến nội dung:** Hội thoại 2 màu nói tiếng Anh 28 giây (độc lập từng tập, chủ đề quán cà phê)
+- **Danh sách phát (YouTube):** `Luyện nói tiếng Anh theo vai`
 - **Video liên quan trên YouTube (Related Video):** Video thi thử hỏi đáp OPIc IM đầu tiên hoặc danh sách phát `Thi thử hỏi đáp OPIc theo từng chủ đề`
 
 ---

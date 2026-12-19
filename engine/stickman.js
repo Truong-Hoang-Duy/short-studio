@@ -124,6 +124,37 @@ const POSE_LIBRARY = {
     lShoulder: [0.1, 0, -0.2], lElbow: -0.3,
     rShoulder: [-0.25, 0, 2.5], rElbow: -0.2,
   },
+  // Hands over the ears (a train roaring past)
+  // On the phone: right hand at the ear
+  call: {
+    bodyY: 0, torsoLean: 0, torsoTwist: -0.06, headNod: 0, headTilt: 0.1, headYaw: 0,
+    lShoulder: [0.1, 0, -0.16], lElbow: -0.3, rShoulder: [-0.12, 0, 2.6], rElbow: -1.45,
+  },
+  // Both hands forward at chest height, grabbing something (a window, a handle)
+  reach: {
+    bodyY: -0.01, torsoLean: 0.08, torsoTwist: 0.04, headNod: 0.08, headTilt: 0.02, headYaw: 0,
+    lShoulder: [-1.12, 0, -0.06], lElbow: -0.7, rShoulder: [-1.15, 0, 0.05], rElbow: -0.65,
+  },
+  // Pulling hard: leaning back, elbows bent
+  yank: {
+    bodyY: -0.04, torsoLean: -0.18, torsoTwist: -0.06, headNod: 0.06, headTilt: -0.08, headYaw: 0,
+    lShoulder: [-0.85, 0, -0.2], lElbow: -1.45, rShoulder: [-0.9, 0, 0.18], rElbow: -1.5,
+  },
+  // Holding something up in the right hand to stare at it
+  show_item: {
+    bodyY: 0, torsoLean: 0.02, torsoTwist: -0.08, headNod: 0.1, headTilt: 0.12, headYaw: -0.05,
+    lShoulder: [0.1, 0, -0.16], lElbow: -0.3, rShoulder: [-1.0, 0, 0.32], rElbow: -1.35,
+  },
+  // Hiding what is in the right hand behind the back, all innocence
+  hide_item: {
+    bodyY: 0.02, torsoLean: -0.04, torsoTwist: 0, headNod: -0.02, headTilt: 0.16, headYaw: 0,
+    lShoulder: [0.1, 0, -0.16], lElbow: -0.3, rShoulder: [0.62, 0, -0.2], rElbow: 0.1,
+  },
+  cover_ears: {
+    bodyY: -0.02, torsoLean: 0.06, torsoTwist: 0, headNod: 0.06, headTilt: 0.04, headYaw: 0,
+    lShoulder: [-0.12, 0, -2.6], lElbow: -1.45,
+    rShoulder: [-0.12, 0, 2.6], rElbow: -1.45,
+  },
   frozen: {
     bodyY: -0.01, torsoLean: 0.1, torsoTwist: 0.1, headNod: 0.0, headTilt: 0.0, headYaw: 0.08,
     lShoulder: [0.05, 0, -0.06], lElbow: -0.05,
@@ -176,6 +207,24 @@ const POSE_LIBRARY = {
     lShoulder: [-0.55, 0, -0.12], lElbow: -1.05,
     rShoulder: [-0.55, 0, 0.12], rElbow: -1.05,
     legX: -1.3,
+  },
+  // Both arms straight out to the sides (touching both walls of a tiny room)
+  arms_out: {
+    bodyY: 0.01, torsoLean: 0, torsoTwist: 0, headNod: -0.02, headTilt: 0.06, headYaw: 0,
+    lShoulder: [-0.05, 0, -1.52], lElbow: -0.04,
+    rShoulder: [-0.05, 0, 1.52], rElbow: -0.04,
+  },
+  // Showing off a room: right arm sweeps open, palm up
+  present: {
+    bodyY: 0.03, torsoLean: -0.04, torsoTwist: 0.12, headNod: -0.06, headTilt: 0.1, headYaw: 0.05,
+    lShoulder: [-0.35, 0, -0.35], lElbow: -0.9,
+    rShoulder: [-0.85, 0, 1.05], rElbow: -0.25,
+  },
+  // Shoulder against a stuck door, one hand on the knob
+  shove: {
+    bodyY: -0.03, torsoLean: 0.2, torsoTwist: 0.55, headNod: 0.04, headTilt: -0.12, headYaw: -0.35,
+    lShoulder: [-0.55, 0, -0.2], lElbow: -1.35,
+    rShoulder: [-0.75, 0, 0.25], rElbow: -0.7,
   },
   // Seated, reaching out to hold someone's hand
   sit_reach: {
@@ -382,6 +431,50 @@ const LOOKS = {
     blinkPhase: 1.7,
     height: 0.96,
   },
+  // Fellow tourist in Seoul: chin-length bob, glasses, beige trench coat, camera on a neck strap
+  seoul_tourist: {
+    face: { head: [0.97, 1.0, 0.92], jaw: 0.1, eyeShape: 'almond', eyeSize: 1.06, eyeGap: 0.13, browShape: 'arch', browThick: 0.014, browLen: 0.1, browTilt: -0.04, nose: 'dot', mouthWidth: 0.88 },
+    skin: 0xf9dcc6,
+    top: 0xd6b98c,
+    topDark: 0xb89466,
+    pants: 0x1f2937,
+    shoes: 0x111111,
+    hands: 0x2a211c,
+    hair: 0x1c1310,
+    outfit: 'coat',
+    hairStyle: 'bob',
+    glasses: true,
+    neckCamera: 0x475569,
+    lashes: true,
+    brow: 0x1c1310,
+    restLid: 0.12,
+    blush: 0.35,
+    phase: 1.6,
+    blinkPhase: 2.3,
+    height: 0.95,
+  },
+  // Linda: cheerful New York real estate agent. Big dark curls, rose blazer, gold hoops, wide smile.
+  realtor: {
+    face: { head: [1.04, 0.97, 0.93], jaw: -0.03, eyeShape: 'almond', eyeSize: 1.02, eyeGap: 0.135, browShape: 'arch', browThick: 0.018, browLen: 0.11, browTilt: -0.08, nose: 'button', mouthWidth: 1.18, mole: [0.17, 0.06] },
+    skin: 0xe9bf97,
+    top: 0xe11d48,
+    topDark: 0xbe123c,
+    blouse: 0xfdf2f8,
+    pants: 0x1e293b,
+    shoes: 0x111111,
+    hands: 0x2a211c,
+    hair: 0x3b2418,
+    outfit: 'blazer',
+    hairStyle: 'curly',
+    earrings: 0xfacc15,
+    lashes: true,
+    brow: 0x2b1a12,
+    restLid: 0.1,
+    blush: 0.4,
+    phase: 2.7,
+    blinkPhase: 1.4,
+    height: 0.98,
+  },
   // Two backpackers walking into the café: blond guy in a green hoodie, red cap
   tourist_m: {
     face: { head: [1.02, 1.0, 0.94], jaw: -0.06, eyeSize: 0.95, browThick: 0.02, browLen: 0.12, nose: 'line', freckles: 0xc2703d, mouthWidth: 1.1 },
@@ -529,6 +622,24 @@ export function createStickman({ look: lookId, role } = {}) {
       skirt.position.y = -0.03;
       hips.add(skirt);
     }
+  } else if (look.outfit === 'blazer') {
+    // Blazer over a blouse: soft V neckline, lapels, one button, no tie
+    const blouseGeo = new THREE.ConeGeometry(0.11, 0.3, 3);
+    blouseGeo.rotateX(Math.PI);
+    blouseGeo.scale(1, 1, 0.3);
+    const blouse = new THREE.Mesh(blouseGeo, toonMat(look.blouse || 0xf8fafc));
+    blouse.position.set(0, 0.53, 0.155);
+    blouse.rotation.x = -0.18;
+    torsoPivot.add(blouse);
+    for (const side of [-1, 1]) {
+      const lapel = inked(new THREE.BoxGeometry(0.04, 0.3, 0.02), look.topDark, { outline: 0.003, shadow: false });
+      lapel.position.set(side * 0.075, 0.5, 0.17);
+      lapel.rotation.set(-0.15, 0, side * 0.34);
+      torsoPivot.add(lapel);
+    }
+    const btn = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 8), flatMat(look.topDark));
+    btn.position.set(0, 0.24, 0.172);
+    torsoPivot.add(btn);
   } else {
     // Suit: white shirt V, tie, buttons
     const shirtGeo = new THREE.ConeGeometry(0.1, 0.26, 3);
@@ -550,6 +661,55 @@ export function createStickman({ look: lookId, role } = {}) {
       b.position.set(0.05, by, 0.17);
       torsoPivot.add(b);
     }
+  }
+
+  // Staff lanyard: two straps from the neck down to an ID card on the chest
+  if (look.lanyard) {
+    for (const side of [-1, 1]) {
+      const strap = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.3, 0.012), flatMat(look.lanyard));
+      strap.position.set(side * 0.06, 0.47, 0.19);
+      strap.rotation.set(-0.2, 0, side * 0.22);
+      torsoPivot.add(strap);
+    }
+    const card = inked(new THREE.BoxGeometry(0.1, 0.13, 0.01), 0xffffff, { outline: 0.003, shadow: false });
+    card.position.set(0, 0.28, 0.2);
+    card.rotation.x = -0.12;
+    torsoPivot.add(card);
+    const photo = new THREE.Mesh(new THREE.PlaneGeometry(0.04, 0.05), flatMat(0x93c5fd));
+    photo.position.set(-0.022, 0.295, 0.207);
+    photo.rotation.x = -0.12;
+    torsoPivot.add(photo);
+    const band = new THREE.Mesh(new THREE.PlaneGeometry(0.09, 0.022), flatMat(look.lanyard));
+    band.position.set(0, 0.235, 0.211);
+    band.rotation.x = -0.12;
+    torsoPivot.add(band);
+  }
+
+  // Tourist camera on a neck strap, resting on the chest
+  if (look.neckCamera) {
+    for (const side of [-1, 1]) {
+      const strap = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.28, 0.012), flatMat(0x1f2937));
+      strap.position.set(side * 0.075, 0.47, 0.19);
+      strap.rotation.set(-0.2, 0, side * 0.3);
+      torsoPivot.add(strap);
+    }
+    const camBody = inked(new THREE.BoxGeometry(0.17, 0.1, 0.06), look.neckCamera, { outline: 0.003, shadow: false });
+    camBody.position.set(0, 0.31, 0.2);
+    camBody.rotation.x = -0.1;
+    torsoPivot.add(camBody);
+    const grip = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.03, 0.035), flatMat(0x111827));
+    grip.position.set(-0.045, 0.37, 0.19);
+    torsoPivot.add(grip);
+    const lens = inked(new THREE.CylinderGeometry(0.036, 0.04, 0.06, 18), 0x111827, { outline: 0.003, shadow: false });
+    lens.rotation.x = Math.PI / 2;
+    lens.position.set(0.015, 0.305, 0.25);
+    torsoPivot.add(lens);
+    const glass = new THREE.Mesh(new THREE.CircleGeometry(0.025, 16), flatMat(0x60a5fa));
+    glass.position.set(0.015, 0.305, 0.282);
+    torsoPivot.add(glass);
+    const flash = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.018, 0.004), flatMat(0xe5e7eb));
+    flash.position.set(0.05, 0.335, 0.232);
+    torsoPivot.add(flash);
   }
 
   // Head
@@ -864,6 +1024,70 @@ export function createStickman({ look: lookId, role } = {}) {
     headPivot.add(backHair);
   }
 
+  if (look.hairStyle === 'bob') {
+    // Chin-length bob: cap, a fuller back shell, side panels down to the jaw, side-swept fringe
+    hairCap(0.24, 1.05);
+    hairBack(2.2, 1.07, 1.06);
+    for (const side of [-1, 1]) {
+      const panelGeo = new THREE.CapsuleGeometry(0.075, 0.3, 6, 12);
+      panelGeo.scale(1, 1, 1.5);
+      const panel = inked(panelGeo, look.hair, { outline: 0.005, shadow: false });
+      panel.position.set(side * 0.405, HEAD_Y - 0.08, 0.0);
+      panel.rotation.z = side * 0.06;
+      headPivot.add(panel);
+    }
+    // Side-swept fringe: a front shell that comes lower on one side, like a diagonal bang
+    const fr = HEAD_R * 1.055;
+    const fTheta = Math.acos(Math.min(0.98, 0.15 / (fr * HEAD_SCALE.y)));
+    const fringeGeo = new THREE.SphereGeometry(fr, 30, 14, Math.PI * 0.22, Math.PI * 0.62, 0, fTheta);
+    fringeGeo.scale(HEAD_SCALE.x, HEAD_SCALE.y, HEAD_SCALE.z);
+    const fringe = inked(fringeGeo, look.hair, { outline: 0.005, shadow: false, matOpts: { side: THREE.DoubleSide } });
+    fringe.position.y = HEAD_Y;
+    fringe.rotation.z = -0.32;
+    headPivot.add(fringe);
+  }
+  if (look.hairStyle === 'curly') {
+    // Big curls: a cap and back shell, then a cloud of small round curls that frames the face
+    hairCap(0.25, 1.05);
+    hairBack(2.05, 1.07, 1.05);
+    const h01 = (n) => {
+      const v = Math.sin(n * 12.9898) * 43758.5453;
+      return v - Math.floor(v);
+    };
+    let n = 0;
+    for (let ring = 0; ring < 6; ring++) {
+      const th = 0.22 + ring * 0.33;
+      const count = 8 + ring * 3;
+      for (let i = 0; i < count; i++) {
+        n += 1;
+        const ph = (i / count) * Math.PI * 2 + ring * 0.41;
+        const x = Math.sin(th) * Math.sin(ph);
+        const y = Math.cos(th);
+        const z = Math.sin(th) * Math.cos(ph);
+        if (z > 0.18 && y < 0.64) continue; // keep the face clear
+        const r = 0.08 + h01(n) * 0.035;
+        const curl = inked(new THREE.SphereGeometry(r, 10, 8), look.hair, { outline: 0.004, shadow: false });
+        const out = 1.07 + h01(n + 50) * 0.05;
+        curl.position.set(x * HEAD_R * out * HEAD_SCALE.x, HEAD_Y + y * HEAD_R * out * HEAD_SCALE.y, z * HEAD_R * out * HEAD_SCALE.z);
+        headPivot.add(curl);
+      }
+    }
+    // curls falling past the jaw at the sides and back
+    for (let i = 0; i < 14; i++) {
+      const ph = Math.PI * 0.42 + (i / 13) * Math.PI * 1.16;
+      const curl = inked(new THREE.SphereGeometry(0.095, 10, 8), look.hair, { outline: 0.004, shadow: false });
+      curl.position.set(Math.sin(ph) * HEAD_R * 0.98 * HEAD_SCALE.x, HEAD_Y - HEAD_R * 0.72, Math.cos(ph) * HEAD_R * 0.9 * HEAD_SCALE.z);
+      headPivot.add(curl);
+    }
+  }
+  if (look.earrings) {
+    for (const side of [-1, 1]) {
+      const hoop = inked(new THREE.TorusGeometry(0.045, 0.011, 6, 16), look.earrings, { outline: 0.002, shadow: false });
+      hoop.position.set(side * HEAD_R * 0.97 * HEAD_SCALE.x, HEAD_Y - 0.2, 0.04);
+      hoop.rotation.y = Math.PI / 2;
+      headPivot.add(hoop);
+    }
+  }
   if (look.hairStyle === 'bun') {
     hairCap(0.25, 1.04);
     hairBack(1.9, 1.05, 1.0);
@@ -1049,6 +1273,9 @@ export function createStickman({ look: lookId, role } = {}) {
     elbow.add(hand);
     return { shoulder, elbow, hand };
   };
+  const _ikTo = new THREE.Vector3();
+  const _ikFrom = new THREE.Vector3();
+  const _ikQ = new THREE.Quaternion();
   const armL = makeArm(-1);
   const armR = makeArm(1);
 
@@ -1136,6 +1363,14 @@ export function createStickman({ look: lookId, role } = {}) {
     ph.position.set(0, -0.06, 0.05);
     ph.rotation.set(-0.5, 0, 0);
     held.phone = ph;
+    // Phone at the ear (pose `call`): flat side against the head, a little bigger so both ends show
+    const pc = ph.clone();
+    const toHead = new THREE.Vector3(0.83, 0.56, 0).normalize();
+    const up = new THREE.Vector3(0.56, -0.83, 0).normalize();
+    pc.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(up, toHead), up, toHead));
+    pc.position.copy(toHead).multiplyScalar(0.045);
+    pc.scale.setScalar(1.55);
+    held.phone_call = pc;
     // Old photo (same picture as the HUD insert)
     const pg = new THREE.Group();
     const card = inked(new THREE.BoxGeometry(0.2, 0.15, 0.006), 0xf5efe0, { outline: 0.003 });
@@ -1220,6 +1455,36 @@ export function createStickman({ look: lookId, role } = {}) {
     pp.position.set(0, -0.09, 0.07);
     pp.rotation.set(-0.3, 0, 0);
     held.passport = pp;
+    // Bunch of keys on a ring with a red tag (the agent opening an apartment)
+    const ky = new THREE.Group();
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.006, 6, 16), toonMat(0xd4d4d8));
+    ky.add(ring);
+    for (const [rz, c] of [[0.35, 0xd4a72c], [-0.25, 0xa1a1aa]]) {
+      const key = inked(new THREE.BoxGeometry(0.022, 0.09, 0.006), c, { outline: 0.002, shadow: false });
+      key.position.set(Math.sin(rz) * 0.07, -0.06, 0);
+      key.rotation.z = rz;
+      ky.add(key);
+    }
+    const ktag = inked(new THREE.BoxGeometry(0.05, 0.03, 0.006), 0xdc2626, { outline: 0.002, shadow: false });
+    ktag.position.set(-0.05, -0.04, 0.01);
+    ky.add(ktag);
+    ky.position.set(0, -0.08, 0.05);
+    held.keys = ky;
+    // Brass sash handle that came off a window: a bar on two little posts
+    const sh = new THREE.Group();
+    const bar = inked(new THREE.BoxGeometry(0.16, 0.03, 0.03), 0xd4a72c, { outline: 0.003 });
+    sh.add(bar);
+    for (const x of [-0.065, 0.065]) {
+      const post = inked(new THREE.BoxGeometry(0.025, 0.05, 0.025), 0xb8901f, { outline: 0.002, shadow: false });
+      post.position.set(x, -0.035, 0);
+      sh.add(post);
+    }
+    const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.06, 6), flatMat(0x71717a));
+    screw.position.set(0.065, -0.08, 0);
+    sh.add(screw);
+    sh.position.set(0, -0.06, 0.06);
+    sh.rotation.set(0.2, 0, 0.35);
+    held.sash_handle = sh;
     var fallingCup = makeMug(); // dropped cup, animated in the character's own space
     for (const item of Object.values(held)) {
       item.visible = false;
@@ -1422,15 +1687,17 @@ export function createStickman({ look: lookId, role } = {}) {
     clownNoseTime = -1,
     facingY = 0,
     lookYaw = 0, // extra head turn toward whoever the character is looking at
+    lookPitch = 0, // looking up (+) or down (-) at something, radians
     poseAge = 10,
     walking = 0, // 0..1 how much the character is stepping right now
     walkPhase = null, // stride phase from distance travelled (no foot sliding)
-    hold = null, // 'suitcase' | 'phone' | 'photo' | 'letter' | 'wrench' | 'phin' | 'cup' | 'notice' | 'passport' | 'cup_drop'
+    hold = null, // 'phone_call' | 'sash_handle' | 'suitcase' | 'phone' | 'photo' | 'letter' | 'wrench' | 'phin' | 'cup' | 'notice' | 'passport' | 'cup_drop'
     mask = false, // sheet face mask
     layers = 0, // jackets worn over the outfit (0..3)
     layerPop = 1, // 0..1 how far the newest jacket has popped on
     hats = 0, // hats stacked on the head (0..2)
     hatPop = 1,
+    grab = null, // { r: {at:[x,y,z], w}, l: {...} }: put that hand on a world point (w 0..1)
   }) {
     // 'cup_drop': the cup slips from the hand 0.3s into the beat and smashes on the floor
     const DROP_AT = 0.3;
@@ -1513,7 +1780,8 @@ export function createStickman({ look: lookId, role } = {}) {
     const doze = emotion === 'sleepy' ? Math.sin(timeSec * 1.8) * 0.07 : 0;
     const idleDrift = pose === 'frozen' ? 0 : 1;
     headPivot.rotation.x =
-      lerp(p0.headNod, p1.headNod, eHead) + talkNod + doze + Math.sin(timeSec * 0.71 + phase) * 0.015 * idleDrift;
+      lerp(p0.headNod, p1.headNod, eHead) + talkNod + doze + Math.sin(timeSec * 0.71 + phase) * 0.015 * idleDrift - lookPitch * 0.85;
+    torsoPivot.rotation.x -= lookPitch * 0.12;
     headPivot.rotation.z =
       lerp(p0.headTilt, p1.headTilt, eHead) + (speaking ? Math.sin(timeSec * 1.3 + phase) * 0.035 : 0) - shift * 0.015;
     headPivot.rotation.y =
@@ -1545,6 +1813,21 @@ export function createStickman({ look: lookId, role } = {}) {
       // Arms swing opposite to the legs
       armL.shoulder.rotation.x -= stride * 0.35;
       armR.shoulder.rotation.x += stride * 0.35;
+    }
+
+    if (grab) {
+      // The hand really goes to the thing it holds: two-bone IK over the pose, elbow kept low
+      torsoPivot.updateWorldMatrix(true, false);
+      for (const [arm, g1] of [[armR, grab.r], [armL, grab.l]]) {
+        if (!g1 || !(g1.w > 0)) continue;
+        torsoPivot.worldToLocal(_ikTo.set(...g1.at)).sub(arm.shoulder.position);
+        const d = Math.min(0.598, Math.max(0.12, _ikTo.length()));
+        const bend = -2 * Math.acos(d / 0.6);
+        _ikFrom.set(0, -0.3 - 0.3 * Math.cos(bend), -0.3 * Math.sin(bend)).normalize();
+        _ikQ.setFromUnitVectors(_ikFrom, _ikTo.normalize());
+        arm.shoulder.quaternion.slerp(_ikQ, g1.w);
+        arm.elbow.rotation.x = lerp(arm.elbow.rotation.x, bend, g1.w);
+      }
     }
 
     // A blink right as a new pose starts reads as a thought changing

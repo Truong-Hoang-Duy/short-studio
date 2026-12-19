@@ -550,6 +550,99 @@ function facadeWindowsTexture() {
   });
 }
 
+// Seoul subway entrance (beat prop `subway_exit`): stairs going down under a glass canopy, low
+// granite walls with rails, and the lit station sign "안국역 Anguk" with the yellow exit number.
+// Floor plan in stage_layout.json ("seoul_street", obstacle "subway entrance").
+const SUBWAY_EXIT = { x: -2.0, z: -0.75 };
+
+function subwaySignTexture() {
+  return canvasTexture(1024, 400, (ctx, w, h) => {
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#ef7c1c';
+    ctx.fillRect(0, h - 26, w, 26);
+    // Line 3 roundel
+    ctx.fillStyle = '#ef7c1c';
+    ctx.beginPath();
+    ctx.arc(130, 175, 96, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '900 132px "Be Vietnam Pro", sans-serif';
+    ctx.fillText('3', 130, 184);
+    // Station name
+    ctx.fillStyle = '#111827';
+    ctx.textAlign = 'left';
+    ctx.font = '800 118px "Be Vietnam Pro", sans-serif';
+    ctx.fillText('안국역', 262, 132);
+    ctx.font = '800 78px "Be Vietnam Pro", sans-serif';
+    ctx.fillText('Anguk', 266, 262);
+    // Exit number: yellow square
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(742, 52, 236, 236);
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(742, 52, 236, 236);
+    ctx.fillStyle = '#111827';
+    ctx.textAlign = 'center';
+    ctx.font = '900 190px "Be Vietnam Pro", sans-serif';
+    ctx.fillText('3', 860, 182);
+    ctx.font = '800 56px "Be Vietnam Pro", sans-serif';
+    ctx.fillText('EXIT · 출구', 860, 336);
+  });
+}
+
+function buildSubwayExit(glowTex) {
+  const g = new THREE.Group();
+  const W = 1.1; // opening width (x)
+  const D = 1.6; // depth (z), stairs run down toward the back
+  // Dark stairwell opening with lit step edges
+  const hole = new THREE.Mesh(new THREE.PlaneGeometry(W, D), flatMat(0x0b1020));
+  hole.rotation.x = -Math.PI / 2;
+  hole.position.y = 0.006;
+  g.add(hole);
+  for (let i = 0; i < 7; i++) {
+    const edge = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.06, 0.035), flatMat(i < 3 ? 0xfacc15 : 0x334155));
+    edge.rotation.x = -Math.PI / 2;
+    edge.position.set(0, 0.008, D / 2 - 0.12 - i * 0.2);
+    g.add(edge);
+  }
+  // Low granite walls on three sides + steel rail on top
+  for (const sx of [-1, 1]) {
+    g.add(box(0.14, 0.9, D, 0x9ca3af, sx * (W / 2 + 0.07), 0.45, 0, 0.004));
+    g.add(box(0.06, 0.06, D, 0x475569, sx * (W / 2 + 0.07), 0.95, 0, 0.003));
+  }
+  g.add(box(W + 0.28, 0.9, 0.14, 0x9ca3af, 0, 0.45, -D / 2 - 0.07, 0.004));
+  // Glass canopy on four posts, sloping down toward the back
+  for (const [px, pz, ph] of [[-1, 1, 2.35], [1, 1, 2.35], [-1, -1, 1.95], [1, -1, 1.95]]) {
+    g.add(box(0.06, ph, 0.06, 0x334155, px * (W / 2 + 0.07), ph / 2, pz * (D / 2 - 0.05), 0.003));
+  }
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(W + 0.4, 0.04, D + 0.2), new THREE.MeshBasicMaterial({ color: 0x9fd8f5, transparent: true, opacity: 0.35, depthWrite: false }));
+  roof.position.set(0, 2.16, 0);
+  roof.rotation.x = Math.atan2(0.4, D);
+  g.add(roof);
+  g.add(box(W + 0.42, 0.06, 0.06, 0x334155, 0, 2.36, D / 2 + 0.05, 0.003));
+  // Lit station sign across the front of the canopy, facing the street
+  const sign = plane(1.3, 0.51, subwaySignTexture(), { x: 0, y: 2.66, z: D / 2 + 0.06 });
+  g.add(sign);
+  g.add(box(1.36, 0.57, 0.05, 0x1f2937, 0, 2.66, D / 2 + 0.02, 0.003));
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xfff1c2, transparent: true, depthWrite: false, opacity: 0.55 }));
+  halo.scale.set(2.2, 1.3, 1);
+  halo.position.set(0, 2.66, D / 2 - 0.05);
+  g.add(halo);
+  const light = new THREE.PointLight(0xfff1c2, 3, 4, 1.5);
+  light.position.set(0, 2.2, D / 2 + 0.4);
+  g.add(light);
+  // Unlit until the reveal (beat prop `subway_lit`): dim sign, no glow
+  g.userData.setLit = (on) => {
+    sign.material.color.setHex(on ? 0xffffff : 0x3a4060);
+    halo.visible = on;
+    light.visible = on;
+  };
+  return g;
+}
+
 export function buildSeoulStreet(scene) {
   const glowTex = glowTexture();
   scene.add(plane(40, 22, nightSkyTexture(), { y: 6.5, z: -16 }));
@@ -610,17 +703,23 @@ export function buildSeoulStreet(scene) {
   scene.add(epole);
   powerLines(scene, new THREE.Vector3(-2.9, 5.6, -1.7), new THREE.Vector3(8, 5.2, -3), 4, 0.5);
   powerLines(scene, new THREE.Vector3(-2.9, 5.5, -1.7), new THREE.Vector3(-9, 5.0, -2), 4, 0.4);
+  // Curb clutter (trash bags, scooter): cleared when the subway entrance stands there
+  const curb = new THREE.Group();
   for (const [x, z, s, c] of [[-2.4, -1.4, 1, 0xf8fafc], [-2.05, -1.55, 0.8, 0x1f2937], [-2.7, -1.15, 0.7, 0xf8fafc]]) {
     const bag = inked(new THREE.SphereGeometry(0.28, 14, 10), c, { outline: 0.004 });
     bag.scale.set(s, s * 0.85, s);
     bag.position.set(x, 0.22 * s, z);
-    scene.add(bag);
+    curb.add(bag);
   }
   const scooter = createMotorbike(0xf8fafc);
   scooter.scale.setScalar(0.85);
   scooter.position.set(-1.6, 0, -1.6);
   scooter.rotation.y = -0.2;
-  scene.add(scooter);
+  curb.add(scooter);
+  scene.add(curb);
+  const subway = buildSubwayExit(glowTex);
+  subway.position.set(SUBWAY_EXIT.x, 0, SUBWAY_EXIT.z);
+  scene.add(subway);
   const store = plane(2.4, 2.4, canvasTexture(256, 256, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, w, 0);
     g.addColorStop(0, 'rgba(120,220,255,0)');
@@ -631,6 +730,10 @@ export function buildSeoulStreet(scene) {
   store.material.transparent = true;
   store.rotation.y = 0.9;
   scene.add(store);
+  // Soft warm fill from the shop windows across the street, so faces outside the lamp pool read
+  const shopFill = new THREE.PointLight(0xffe0c2, 2.2, 6, 1.4);
+  shopFill.position.set(-0.9, 2.0, 2.0);
+  scene.add(shopFill);
   const coolLight = new THREE.PointLight(0x7dd3fc, 2.5, 6, 1.5);
   coolLight.position.set(-4, 1.5, -0.5);
   scene.add(coolLight);
@@ -641,11 +744,15 @@ export function buildSeoulStreet(scene) {
     for (let i = 0; i < 300; i++) ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
   }, { repeat: [8, 7] }));
   return {
-    update() {},
+    update({ props = [] } = {}) {
+      subway.visible = props.includes('subway_exit');
+      subway.userData.setLit(props.includes('subway_lit'));
+      curb.visible = !subway.visible;
+    },
     lighting: {
       background: 0x141a45,
-      hemi: { sky: 0xaab4ff, ground: 0x3a3358, intensity: 1.35 },
-      key: { color: 0xd4dcff, intensity: 1.25, position: [-2.6, 5.2, 4.2] },
+      hemi: { sky: 0xb8c0ff, ground: 0x4a4368, intensity: 1.6 },
+      key: { color: 0xe2e7ff, intensity: 1.5, position: [-2.6, 5.2, 4.2] },
       fill: { color: 0xffc58a, intensity: 0.8, position: [3, 2.5, 3] },
       palettes: {
         neutral: { key: 0xd4dcff, hemi: 0xaab4ff, accent: 0xffb36b, accentPower: 0 },

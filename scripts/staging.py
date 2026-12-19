@@ -30,6 +30,14 @@ Pt = Tuple[float, float]
 
 # ---------------------------------------------------------------- geometry
 
+
+def _poses(st: dict) -> set:
+    """Every pose a character takes in a beat: "pose" is a name or [[t, name], ...]."""
+    p = st.get("pose")
+    if isinstance(p, list):
+        return {k[1] for k in p if isinstance(k, list) and len(k) > 1}
+    return {p}
+
 def _rect_poly(cx: float, cz: float, w: float, d: float, rot: float, grow: float) -> List[Pt]:
     hw, hd = w / 2 + grow, d / 2 + grow
     c, s = math.cos(rot), math.sin(rot)
@@ -159,7 +167,7 @@ CONTACT_POSES = {"hug"}
 def annotate(episode: Dict[str, Any], log=print) -> List[str]:
     """Adds `path` / `move_dur` to walking characters and stretches beats. Returns warnings."""
     slots = _cast_slots(episode)
-    if not slots or episode.get("staging") != "facing":
+    if not slots or episode.get("staging") not in ("facing", "world"):
         return []
     warnings: List[str] = []
     last: Dict[str, Dict[str, Any]] = {}
@@ -209,7 +217,11 @@ def annotate(episode: Dict[str, Any], log=print) -> List[str]:
                         continue
                     blockers.append(_circle_poly(p[0], p[1], BODY_R, BODY_R))
                     nodes_from.append(_circle_poly(p[0], p[1], BODY_R, BODY_R + 0.08, n=8))
-                path = plan_path(start, end, blockers, nodes_from)
+                # `via`: points the walk must pass, e.g. the middle of a doorway the big head has to clear
+                stops = [start] + [_world(slots[cid], {"x": v[0], "z": v[1]}) for v in st.get("via") or []] + [end]
+                path = [start]
+                for a_, b_ in zip(stops, stops[1:]):
+                    path += plan_path(a_, b_, blockers, nodes_from)[1:]
                 for poly, ob in zip(blockers, obs):
                     for i in range(len(path) - 1):
                         if _seg_hits(path[i], path[i + 1], poly) and not _inside(start, poly) and not _inside(end, poly):
@@ -237,7 +249,7 @@ def annotate(episode: Dict[str, Any], log=print) -> List[str]:
         for i in range(len(names)):
             for j in range(i + 1, len(names)):
                 a, b = names[i], names[j]
-                touching = {beat[a].get("pose"), beat[b].get("pose")} & CONTACT_POSES
+                touching = (_poses(beat[a]) | _poses(beat[b])) & CONTACT_POSES
                 if math.dist(rest[a], rest[b]) < CROWD and not touching:
                     warnings.append(f"{where}: {a} and {b} stand inside each other")
         for cid, p in rest.items():

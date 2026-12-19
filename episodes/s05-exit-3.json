@@ -1,0 +1,753 @@
+{
+  "id": "s05-exit-3",
+  "title": "Hỏi đường ra ga tàu điện ở Seoul và cái kết ngay sau lưng",
+  "hud_mode": "story",
+  "facing": true,
+  "name_tags": false,
+  "set": "seoul_street",
+  "music": "upbeat",
+  "cast": {
+    "minh": {
+      "name": "Minh",
+      "gender": "male",
+      "look": "learner",
+      "slot": "left",
+      "voice": {
+        "en": {
+          "voice": "en-US-AndrewNeural",
+          "rate": "+0%"
+        },
+        "kokoro": "am_fenrir"
+      }
+    },
+    "local": {
+      "name": "Chị du khách",
+      "gender": "female",
+      "look": "seoul_tourist",
+      "slot": "right",
+      "voice": {
+        "en": {
+          "voice": "en-US-AvaNeural",
+          "rate": "+0%"
+        },
+        "kokoro": "af_heart"
+      }
+    }
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "camera": {
+        "pos": [
+          -0.3,
+          1.8,
+          5.4
+        ],
+        "target": [
+          -0.5,
+          1.6,
+          -0.1
+        ],
+        "drift": [
+          0.04,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "cut": true,
+      "lead_pad": 0.12,
+      "tail_pad": 0.28,
+      "min_duration": 3.6,
+      "props": [
+        "subway_exit"
+      ],
+      "minh": {
+        "pose": "phone",
+        "hold": "phone",
+        "emotion": "confused"
+      },
+      "local": {
+        "hidden": true,
+        "x": 1.9
+      },
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "My map says I'm here. But where is \"here\"?",
+          "translation": "Bản đồ nói mình đang ở đây. Nhưng \"đây\" là chỗ nào?"
+        }
+      ],
+      "hook_banner": "Lạc đường ở Seoul",
+      "location": [
+        "Seoul",
+        "Gần ga Anguk, 8 giờ tối"
+      ],
+      "sfx": [
+        {
+          "name": "steps",
+          "offset": 0.0,
+          "volume": 0.25
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "camera": {
+        "pos": [
+          0.2,
+          1.9,
+          6.4
+        ],
+        "target": [
+          0.12,
+          1.45,
+          -0.1
+        ],
+        "drift": [
+          0.06,
+          0.0,
+          -0.22
+        ],
+        "fov": 38
+      },
+      "lead_pad": 0.5,
+      "tail_pad": 0.24,
+      "props": [
+        "subway_exit"
+      ],
+      "minh": {
+        "pose": "confident_talk",
+        "hold": "phone",
+        "emotion": "shy"
+      },
+      "local": {
+        "pose": "idle",
+        "emotion": "happy",
+        "from": {
+          "x": 1.9
+        }
+      },
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "Excuse me, sorry to bother you. Where is Exit 3 of Anguk Station?",
+          "translation": "Xin lỗi đã làm phiền chị. Cửa số 3 của ga Anguk ở đâu ạ?"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "camera": {
+        "pos": [
+          1.3,
+          1.8,
+          5.4
+        ],
+        "target": [
+          0.74,
+          1.6,
+          -0.14
+        ],
+        "drift": [
+          -0.05,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "subway_exit"
+      ],
+      "minh": {
+        "pose": "idle",
+        "hold": "phone",
+        "emotion": "happy"
+      },
+      "local": {
+        "pose": "phone",
+        "hold": "phone",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "local",
+          "lang": "en",
+          "text": "Anguk Station? I'm a tourist too, but let me check the map for you.",
+          "translation": "Ga Anguk à? Tôi cũng là khách du lịch, nhưng để tôi xem bản đồ giúp anh nhé."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "pop",
+          "offset": 0.2,
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": "dir1",
+      "camera": {
+        "pos": [
+          0.2,
+          1.9,
+          6.4
+        ],
+        "target": [
+          0.12,
+          1.45,
+          -0.1
+        ],
+        "drift": [
+          0.06,
+          0.0,
+          -0.22
+        ],
+        "fov": 38
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "subway_exit"
+      ],
+      "minh": {
+        "pose": "idle",
+        "hold": "phone",
+        "emotion": "happy"
+      },
+      "local": {
+        "pose": "point_up",
+        "hold": "phone",
+        "emotion": "confident"
+      },
+      "voice_lines": [
+        {
+          "speaker": "local",
+          "lang": "en",
+          "text": "Okay. Go straight for two blocks, then turn left at the convenience store.",
+          "translation": "Được rồi. Anh đi thẳng hai dãy nhà, rồi rẽ trái ở cửa hàng tiện lợi."
+        }
+      ],
+      "route_screen": {
+        "title": "TO EXIT 3",
+        "dist": "850 m",
+        "steps": [
+          {
+            "icon": "straight",
+            "text": "Go straight 2 blocks",
+            "at": 0.55
+          },
+          {
+            "icon": "left",
+            "text": "Left at the store",
+            "at": 2.2
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "pop",
+          "offset": 0.55,
+          "volume": 0.3
+        },
+        {
+          "name": "pop",
+          "offset": 2.2,
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": "dir2",
+      "camera": {
+        "pos": [
+          1.3,
+          1.8,
+          5.4
+        ],
+        "target": [
+          0.74,
+          1.6,
+          -0.14
+        ],
+        "drift": [
+          -0.05,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "subway_exit"
+      ],
+      "minh": {
+        "pose": "idle",
+        "hold": "phone",
+        "emotion": "neutral"
+      },
+      "local": {
+        "pose": "confident_talk",
+        "hold": "phone",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "local",
+          "lang": "en",
+          "text": "Then turn right at the second traffic light, and cross the little bridge.",
+          "translation": "Sau đó rẽ phải ở đèn giao thông thứ hai, rồi đi qua cây cầu nhỏ."
+        }
+      ],
+      "route_screen": {
+        "title": "TO EXIT 3",
+        "dist": "850 m",
+        "keep": true,
+        "steps": [
+          {
+            "icon": "straight",
+            "text": "Go straight 2 blocks"
+          },
+          {
+            "icon": "left",
+            "text": "Left at the store"
+          },
+          {
+            "icon": "right",
+            "text": "Right at the 2nd light",
+            "at": 0.4
+          },
+          {
+            "icon": "bridge",
+            "text": "Cross the little bridge",
+            "at": 2.5
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "pop",
+          "offset": 0.4,
+          "volume": 0.3
+        },
+        {
+          "name": "pop",
+          "offset": 2.5,
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": "lost",
+      "camera": {
+        "pos": [
+          -0.3,
+          1.8,
+          5.4
+        ],
+        "target": [
+          -0.5,
+          1.6,
+          -0.1
+        ],
+        "drift": [
+          0.04,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.3,
+      "props": [
+        "subway_exit"
+      ],
+      "minh": {
+        "pose": "awkward_sweat",
+        "hold": "phone",
+        "emotion": "confused"
+      },
+      "local": {
+        "pose": "phone",
+        "hold": "phone",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "Left at the store, right at the... second light?",
+          "translation": "Trái ở cửa hàng, phải ở... đèn thứ hai ạ?"
+        }
+      ],
+      "route_screen": {
+        "title": "TO EXIT 3",
+        "dist": "850 m",
+        "keep": true,
+        "steps": [
+          {
+            "icon": "straight",
+            "text": "Go straight 2 blocks"
+          },
+          {
+            "icon": "left",
+            "text": "Left at the store"
+          },
+          {
+            "icon": "right",
+            "text": "Right at the 2nd light"
+          },
+          {
+            "icon": "bridge",
+            "text": "Cross the little bridge"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "boing",
+          "offset": 0.3,
+          "volume": 0.25
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "camera": {
+        "pos": [
+          1.3,
+          1.8,
+          5.4
+        ],
+        "target": [
+          0.74,
+          1.6,
+          -0.14
+        ],
+        "drift": [
+          -0.05,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.3,
+      "props": [
+        "subway_exit"
+      ],
+      "minh": {
+        "pose": "idle",
+        "hold": "phone",
+        "emotion": "confused"
+      },
+      "local": {
+        "pose": "phone",
+        "hold": "phone",
+        "emotion": "shocked"
+      },
+      "voice_lines": [
+        {
+          "speaker": "local",
+          "lang": "en",
+          "text": "Wait a second. This map says we're already there.",
+          "translation": "Khoan đã. Bản đồ nói chúng ta đến nơi rồi."
+        }
+      ],
+      "route_screen": {
+        "title": "TO EXIT 3",
+        "dist": "850 m",
+        "arrived_at": 1.5,
+        "arrived_dist": "0 m",
+        "keep": true,
+        "steps": [
+          {
+            "icon": "straight",
+            "text": "Go straight 2 blocks"
+          },
+          {
+            "icon": "left",
+            "text": "Left at the store"
+          },
+          {
+            "icon": "right",
+            "text": "Right at the 2nd light"
+          },
+          {
+            "icon": "bridge",
+            "text": "Cross the little bridge"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "ding",
+          "offset": 1.5,
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "id": "reveal",
+      "camera": {
+        "pos": [
+          -0.5,
+          2.1,
+          7.6
+        ],
+        "target": [
+          -0.85,
+          1.7,
+          -0.5
+        ],
+        "drift": [
+          0.0,
+          0.05,
+          0.5
+        ],
+        "fov": 48
+      },
+      "cut": true,
+      "lead_pad": 0.35,
+      "tail_pad": 0.35,
+      "min_duration": 2.6,
+      "props": [
+        "subway_exit",
+        "subway_lit"
+      ],
+      "music": "none",
+      "minh": {
+        "pose": "shocked",
+        "hold": "phone",
+        "emotion": "shocked"
+      },
+      "local": {
+        "pose": "point_up",
+        "hold": "phone",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "local",
+          "lang": "en",
+          "text": "It's right behind you.",
+          "translation": "Nó ở ngay sau lưng anh đấy."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "record_scratch",
+          "offset": 0.0,
+          "volume": 0.4
+        },
+        {
+          "name": "sparkle",
+          "offset": 0.15,
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "id": "three_times",
+      "camera": {
+        "pos": [
+          -0.75,
+          1.9,
+          5.8
+        ],
+        "target": [
+          -1.15,
+          1.75,
+          -0.45
+        ],
+        "drift": [
+          0.04,
+          0.0,
+          -0.16
+        ],
+        "fov": 38
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.3,
+      "props": [
+        "subway_exit",
+        "subway_lit"
+      ],
+      "music": "none",
+      "minh": {
+        "pose": "facepalm",
+        "hold": "phone",
+        "emotion": "awkward",
+        "turn": -0.9
+      },
+      "local": {
+        "pose": "idle",
+        "hold": "phone",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "Oh no. I walked past it three times.",
+          "translation": "Trời ơi. Tôi đã đi ngang qua nó ba lần rồi."
+        }
+      ]
+    },
+    {
+      "id": "everyone",
+      "camera": {
+        "pos": [
+          1.3,
+          1.8,
+          5.4
+        ],
+        "target": [
+          0.74,
+          1.6,
+          -0.14
+        ],
+        "drift": [
+          -0.05,
+          0.0,
+          -0.18
+        ],
+        "fov": 34
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "subway_exit",
+        "subway_lit"
+      ],
+      "minh": {
+        "pose": "awkward_sweat",
+        "hold": "phone",
+        "emotion": "awkward"
+      },
+      "local": {
+        "pose": "wave",
+        "hold": "phone",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "local",
+          "lang": "en",
+          "text": "It happens to everyone. Enjoy your evening!",
+          "translation": "Ai cũng từng bị vậy mà. Chúc anh buổi tối vui vẻ!"
+        }
+      ]
+    },
+    {
+      "id": "thanks",
+      "camera": {
+        "pos": [
+          0.2,
+          1.9,
+          6.4
+        ],
+        "target": [
+          0.12,
+          1.45,
+          -0.1
+        ],
+        "drift": [
+          0.06,
+          0.0,
+          -0.22
+        ],
+        "fov": 38
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.24,
+      "props": [
+        "subway_exit",
+        "subway_lit"
+      ],
+      "minh": {
+        "pose": "bow",
+        "hold": "phone",
+        "emotion": "happy"
+      },
+      "local": {
+        "pose": "idle",
+        "hold": "phone",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "Thank you so much. You really helped me!",
+          "translation": "Cảm ơn chị rất nhiều. Chị đã giúp tôi nhiều lắm!"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "ding",
+          "offset": 0.3,
+          "volume": 0.25
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "camera": {
+        "pos": [
+          -0.35,
+          2.1,
+          7.8
+        ],
+        "target": [
+          -0.42,
+          1.6,
+          -0.45
+        ],
+        "drift": [
+          0.1,
+          0.0,
+          -0.3
+        ],
+        "fov": 46
+      },
+      "lead_pad": 0.12,
+      "tail_pad": 0.5,
+      "min_duration": 3.6,
+      "props": [
+        "subway_exit",
+        "subway_lit"
+      ],
+      "minh": {
+        "pose": "shrug",
+        "hold": "phone",
+        "emotion": "happy"
+      },
+      "local": {
+        "pose": "wave",
+        "hold": "phone",
+        "emotion": "happy"
+      },
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "When you're lost, do you ask someone or keep checking the map?",
+          "translation": "Khi lạc đường, bạn hỏi người khác hay cứ xem bản đồ tiếp?"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "levelup",
+          "offset": 0.06,
+          "volume": 0.4
+        }
+      ]
+    }
+  ]
+}

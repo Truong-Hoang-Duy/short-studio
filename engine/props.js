@@ -10,6 +10,8 @@ import {
   toonMat,
 } from './toon.js';
 import { buildRooftopNight } from './rooftop.js';
+import { buildNycStairs, buildNycStreet } from './nycEntrance.js';
+import { buildNycWalkup } from './nycWalkup.js';
 import { addCafeNight, buildAirport, buildCareHome, buildImmigration, buildSeoulStreet, buildSkyFlight, buildStairwell, buildVnHome } from './sets.js';
 
 const fract = (v) => v - Math.floor(v);
@@ -810,6 +812,9 @@ const SET_BUILDERS = {
   seoul_street: buildSeoulStreet,
   stairwell: buildStairwell,
   care_home: buildCareHome,
+  nyc_walkup: buildNycWalkup,
+  nyc_street: buildNycStreet,
+  nyc_stairs: buildNycStairs,
 };
 export const SET_IDS = Object.keys(SET_BUILDERS);
 
@@ -994,8 +999,8 @@ export function createStudioEnvironment(scene, setIds = 'cafe') {
     return Math.max(0.001, easeOutBack(t / dur));
   }
 
-  function update({ timeSec, beatLocalTime, mood = 'neutral', props = [] }) {
-    setPiece.update({ timeSec, beatLocalTime, mood, props });
+  function update({ timeSec, beatLocalTime, mood = 'neutral', props = [], beat = {} }) {
+    setPiece.update({ timeSec, beatLocalTime, mood, props, beat });
 
     // Sunburst
     const burstKey = props.find((p) => p === 'burst' || p === 'burst_examiner');
@@ -1132,5 +1137,8 @@ export function createStudioEnvironment(scene, setIds = 'cafe') {
     }
   }
 
-  return { update, lighting: setPiece.lighting || null, sets, setActive, activeSet: () => activeId };
+  // Named spots of the active set (a bulb, a door...) that characters can look at
+  const points = () => setPiece.points || {};
+  const grips = (beat, t) => setPiece.grips?.(beat, t) || {};
+  return { update, lighting: setPiece.lighting || null, sets, setActive, activeSet: () => activeId, points, grips };
 }

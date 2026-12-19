@@ -2,6 +2,7 @@
 
 - **Nguồn video (`9:16` · `1080×1920`):** `output/s03-nhap-canh-han-quoc/final.mp4`
 - **Tuyến nội dung:** Hội thoại 2 màu nói tiếng Anh 30 giây (độc lập từng tập, chủ đề quầy nhập cảnh sân bay)
+- **Danh sách phát (YouTube):** `Luyện nói tiếng Anh theo vai`
 - **Video liên quan trên YouTube (Related Video):** Video thi thử hỏi đáp OPIc IM đầu tiên hoặc danh sách phát `Thi thử hỏi đáp OPIc theo từng chủ đề`
 
 ---

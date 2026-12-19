@@ -374,6 +374,130 @@ def gen_tape(dur: float = 0.7) -> list[float]:
     return out
 
 
+def gen_creak(dur: float = 0.75) -> list[float]:
+    """Old floorboard under a step: a slow, rough wooden groan that bends in pitch."""
+    rnd = random.Random(21)
+    out: list[float] = []
+    lp = 0.0
+    phase = 0.0
+    for i in range(int(dur * SAMPLE_RATE)):
+        t = i / SAMPLE_RATE
+        f = 150 + 70 * math.sin(t * 5.5) + 35 * math.sin(t * 17.0)
+        phase += f / SAMPLE_RATE
+        # stick-slip: bursts of friction at the groan's own rate
+        grain = 0.5 + 0.5 * math.sin(2 * math.pi * phase)
+        lp += 0.18 * (rnd.uniform(-1, 1) - lp)
+        env = math.sin(math.pi * min(1.0, t / dur)) ** 0.8
+        out.append(0.55 * env * (0.6 * (2 * (phase % 1.0) - 1) * grain + 0.5 * lp))
+    return out
+
+
+def gen_thud(dur: float = 0.45) -> list[float]:
+    """Shoulder against a stuck wooden door: a dull thump and a short rattle of the frame."""
+    rnd = random.Random(23)
+    out: list[float] = []
+    for i in range(int(dur * SAMPLE_RATE)):
+        t = i / SAMPLE_RATE
+        v = 0.8 * math.sin(2 * math.pi * (70 + 50 * math.exp(-t * 30)) * t) * math.exp(-t * 18)
+        v += 0.35 * rnd.uniform(-1, 1) * math.exp(-t * 45)
+        lt = t - 0.05
+        if lt > 0:
+            v += 0.12 * math.sin(2 * math.pi * 420 * lt) * math.exp(-lt * 22) * (1 if int(lt * 60) % 2 == 0 else 0.4)
+        out.append(v)
+    peak = max(abs(v) for v in out) or 1.0
+    return [0.85 * v / peak for v in out]
+
+
+def gen_ringback(dur: float = 1.1) -> list[float]:
+    """What a caller hears while the other phone rings (US ringback, 440 + 480 Hz)."""
+    out: list[float] = []
+    n = int(dur * SAMPLE_RATE)
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        env = min(1.0, t / 0.02, (dur - t) / 0.05)
+        out.append(0.4 * env * (math.sin(2 * math.pi * 440 * t) + math.sin(2 * math.pi * 480 * t)))
+    return out
+
+
+def gen_snap(dur: float = 0.7) -> list[float]:
+    """A brass handle tearing off a window: wood crack, metal clank, the screw tinkling down."""
+    rnd = random.Random(41)
+    out: list[float] = []
+    for i in range(int(dur * SAMPLE_RATE)):
+        t = i / SAMPLE_RATE
+        v = 0.7 * rnd.uniform(-1, 1) * math.exp(-t * 70)
+        v += 0.45 * math.sin(2 * math.pi * 1850 * t) * math.exp(-t * 26)
+        v += 0.3 * math.sin(2 * math.pi * 2930 * t) * math.exp(-t * 34)
+        for t0, f in ((0.22, 4200.0), (0.34, 4600.0), (0.43, 4400.0)):
+            lt = t - t0
+            if lt > 0:
+                v += 0.22 * math.sin(2 * math.pi * f * lt) * math.exp(-lt * 40)
+        out.append(v)
+    peak = max(abs(v) for v in out) or 1.0
+    return [0.85 * v / peak for v in out]
+
+
+def gen_door_burst(dur: float = 1.0) -> list[float]:
+    """Stuck door giving way: a crack, the hinge squeal, the door banging the wall."""
+    rnd = random.Random(29)
+    out: list[float] = []
+    for i in range(int(dur * SAMPLE_RATE)):
+        t = i / SAMPLE_RATE
+        v = 0.0
+        if t < 0.06:
+            v += 0.9 * rnd.uniform(-1, 1) * math.exp(-t * 60)
+        lt = t - 0.04
+        if 0 < lt < 0.4:
+            f = 900 + 500 * math.sin(lt * 14)
+            v += 0.16 * math.sin(2 * math.pi * f * lt) * math.sin(math.pi * lt / 0.4)
+        bt = t - 0.42
+        if bt > 0:
+            v += 0.8 * math.sin(2 * math.pi * (80 + 60 * math.exp(-bt * 30)) * bt) * math.exp(-bt * 14)
+            v += 0.3 * rnd.uniform(-1, 1) * math.exp(-bt * 40)
+        out.append(v)
+    peak = max(abs(v) for v in out) or 1.0
+    return [0.85 * v / peak for v in out]
+
+
+def gen_bulb_buzz(dur: float = 1.6) -> list[float]:
+    """Failing light bulb: mains hum that cuts in and out with little ticks."""
+    rnd = random.Random(31)
+    out: list[float] = []
+    for i in range(int(dur * SAMPLE_RATE)):
+        t = i / SAMPLE_RATE
+        k = int(t * 15)
+        on = 1.0 if random.Random(k * 7 + 3).random() > 0.42 else 0.1
+        hum = math.sin(2 * math.pi * 120 * t) + 0.5 * math.sin(2 * math.pi * 240 * t) + 0.25 * math.sin(2 * math.pi * 360 * t)
+        tick = 0.6 * rnd.uniform(-1, 1) * math.exp(-((t * 15) % 1.0) * 30)
+        out.append(0.16 * on * hum + 0.12 * tick)
+    return out
+
+
+def gen_train(dur: float = 3.2) -> list[float]:
+    """Elevated subway car going past: a low rumble that swells and fades, wheel clacks in pairs
+    over the rail joints, and a thin squeal of steel."""
+    rnd = random.Random(37)
+    out: list[float] = []
+    lp1 = lp2 = 0.0
+    for i in range(int(dur * SAMPLE_RATE)):
+        t = i / SAMPLE_RATE
+        p = t / dur
+        env = math.sin(math.pi * min(1.0, p)) ** 0.8
+        n = rnd.uniform(-1, 1)
+        lp1 += 0.035 * (n - lp1)
+        lp2 += 0.06 * (lp1 - lp2)
+        v = lp2 * 7.0 + 0.25 * math.sin(2 * math.pi * 46 * t) * (0.6 + 0.4 * math.sin(t * 9))
+        ct = t % 0.42  # bogies over a joint: clack-clack
+        for c0 in (0.0, 0.11):
+            dt = ct - c0
+            if 0 <= dt < 0.05:
+                v += 0.55 * math.sin(2 * math.pi * 180 * dt) * math.exp(-dt * 80) + 0.25 * rnd.uniform(-1, 1) * math.exp(-dt * 120)
+        v += 0.035 * math.sin(2 * math.pi * (2300 + 120 * math.sin(t * 3)) * t) * math.sin(math.pi * p) ** 3
+        out.append(v * env)
+    peak = max(abs(v) for v in out) or 1.0
+    return [0.9 * v / peak for v in out]
+
+
 def ensure_sfx_pack(cache_dir: Path) -> dict[str, Path]:
     specs = {
         "pop": (0.20, synth_pop),
@@ -407,7 +531,9 @@ def ensure_sfx_pack(cache_dir: Path) -> dict[str, Path]:
         _write_wav(crickets, gen_crickets())
     paths["crickets"] = crickets
     for name, gen in (("plane", gen_plane), ("steps", gen_steps), ("steam", gen_steam),
-                      ("crash", gen_crash), ("drip", gen_drip), ("tape", gen_tape)):
+                      ("crash", gen_crash), ("drip", gen_drip), ("tape", gen_tape),
+                      ("creak", gen_creak), ("thud", gen_thud), ("door_burst", gen_door_burst),
+                      ("bulb_buzz", gen_bulb_buzz), ("train", gen_train), ("snap", gen_snap), ("ringback", gen_ringback)):
         p = cache_dir / f"sfx_{name}.wav"
         if not p.exists():
             _write_wav(p, gen())

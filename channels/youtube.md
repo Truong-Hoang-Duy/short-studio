@@ -90,7 +90,24 @@ Mỗi video dài `16:9` tích đồng thời vào **2 danh sách phát**: 1 danh
 
 ### Tuyến mở rộng Video Shorts `9:16` (độc lập từng tập, nói tiếng Anh đa chủ đề)
 
-- **Nói tiếng Anh tự nhiên trong 30 giây:** Các tình huống giao tiếp đời sống, hội thoại 2 lượt, đố nhanh 3 giây và cách nâng cấp câu nói tự nhiên như người bản xứ.
+Shorts chia thành **2 danh sách phát riêng**, mỗi video chỉ nằm trong 1 danh sách:
+
+| Tên danh sách phát | Dành cho | Tập hiện có |
+|---|---|---|
+| **Luyện nói tiếng Anh theo vai** | Luyện nói: người xem đọc to theo lượt (tuyến `S01`, khoảng 30 giây) | 001, 003 |
+| **Học tiếng Anh qua chuyện ngắn** | Xem truyện: mỗi tập một câu chuyện trọn vẹn, có tình huống và cái kết bất ngờ (tuyến `S02`, 30 đến 60 giây) | 002, 004, 005, 006 |
+
+Khi tạo trên YouTube Studio: `Visibility: Public`, `Default video order: Date published (newest)`, `Title and description: Vietnamese`.
+
+**Mô tả danh sách luyện nói:**
+```text
+Hội thoại ngắn khoảng 30 giây để luyện nói: nhân vật đọc câu màu xanh, bạn đọc to câu màu vàng trong khoảng nghỉ. Mỗi tập một tình huống quen thuộc như gọi cà phê, nhập cảnh. Tự học 80 chủ đề tiếng Anh và thi thử OPIc 15 câu miễn phí tại https://opicpractice.com/
+```
+
+**Mô tả danh sách truyện:**
+```text
+Mỗi tập là một câu chuyện trọn vẹn khoảng 30 đến 60 giây: đi xem phòng ở New York, hỏi đường ở Seoul, vali quá cân ở sân bay. Nghe hội thoại tiếng Anh tự nhiên kèm phụ đề tiếng Việt, xem giải trí mà vẫn nhớ thêm từ mới. Tự học 80 chủ đề tiếng Anh và thi thử OPIc 15 câu miễn phí tại https://opicpractice.com/
+```
 
 > **Mẹo bố trí Trang chủ kênh (`Home tab`):** Dùng mục **`Multiple playlists`** chia 2 hàng ngang gọn mắt: hàng trên là **5 Playlist theo cách luyện** (Thi thử hỏi đáp, Nghe câu hỏi, Bài mẫu, Shadowing, Nghe 3 phần), hàng dưới là **Playlist theo dạng bài OPIc** (Khảo sát Survey, Nhập vai câu 11 đến 13, Đột xuất, Nâng cao câu 14 đến 15).
 

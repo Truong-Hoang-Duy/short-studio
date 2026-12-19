@@ -302,10 +302,105 @@ function resolvePreset(preset) {
   return CAMERA_PRESETS[preset];
 }
 
+// ---------------------------------------------------------------------------------------------
+// Keyed shots: a camera that moves through the set during a beat (walk-and-talk, following
+// someone through a door, pulling back to reveal a room, whip pans).
+//   "camera": { "keys": [ { "p": 0, "pos": ..., "target": ..., "fov": 40 },
+//                         { "at": 2.1, "move": 0.22, "ease": "smooth", "pos": ..., "target": ... } ],
+//               "handheld": 1 }
+// A key's time is `at` (seconds into the beat) or `p` (share of the beat). The camera holds a key,
+// then travels to the next one during its last `move` seconds (default: the whole gap).
+// `pos` / `target` are [x, y, z] or follow characters:
+//   { "actor": "minh", "offset": [x, y, z] }        world offset from the head
+//   { "actors": ["linda", "minh"], "offset": [...] } from the middle of their heads
+//   { "actor": "minh", "local": [x, y, z] }          from the feet, in the character's frame:
+//                                                    x = your right when you face them, z = their front
+// ---------------------------------------------------------------------------------------------
+function keyPoint(spec, world) {
+  if (Array.isArray(spec)) return new THREE.Vector3(...spec);
+  const ids = spec.actors || (spec.actor ? [spec.actor] : []);
+  const list = ids.map((id) => world.find((a) => a.id === id)).filter(Boolean);
+  if (!list.length) return new THREE.Vector3(...(spec.fallback || [0, 1.6, 0]));
+  if (spec.local) {
+    const a = list[0];
+    const [lx, ly, lz] = spec.local;
+    const s = Math.sin(a.yaw);
+    const c = Math.cos(a.yaw);
+    return new THREE.Vector3(a.x + c * lx + s * lz, (a.y || 0) + ly, a.z - s * lx + c * lz);
+  }
+  const v = new THREE.Vector3();
+  for (const a of list) v.add(new THREE.Vector3(a.x, a.headY, a.z));
+  v.multiplyScalar(1 / list.length);
+  if (spec.offset) v.add(new THREE.Vector3(...spec.offset));
+  return v;
+}
+
+const EASES = {
+  linear: (k) => k,
+  smooth: (k) => k * k * (3 - 2 * k),
+  out: (k) => 1 - Math.pow(1 - k, 3),
+  in: (k) => k * k * k,
+  // whip pan: almost all of the turn happens in the middle of the move
+  whip: (k) => (k < 0.5 ? 16 * Math.pow(k, 5) : 1 - Math.pow(-2 * k + 2, 5) / 2),
+};
+
+function applyKeyedShot(camera, shot, { world = [], beatLocalTime = 0, beatDuration = 1 }) {
+  const keys = shot.keys.map((k) => ({ ...k, t: typeof k.at === 'number' ? k.at : (k.p || 0) * beatDuration })).sort((a, b) => a.t - b.t);
+  let i = keys.findIndex((k) => k.t > beatLocalTime);
+  if (i === -1) i = keys.length;
+  const a = keys[Math.max(0, i - 1)];
+  const b = keys[Math.min(keys.length - 1, i)];
+  let k = 0;
+  if (a !== b) {
+    const move = Math.min(b.move ?? b.t - a.t, b.t - a.t);
+    k = Math.max(0, Math.min(1, (beatLocalTime - (b.t - move)) / Math.max(1e-3, move)));
+    k = (EASES[b.ease] || EASES.smooth)(k);
+  }
+  const pa = keyPoint(a.pos, world);
+  const ta = keyPoint(a.target, world);
+  const pos = k > 0 ? pa.lerp(keyPoint(b.pos, world), k) : pa;
+  const target = k > 0 ? ta.lerp(keyPoint(b.target, world), k) : ta;
+  const fa = a.fov ?? shot.fov ?? DEFAULT_FOV;
+  const fov = fa + ((b.fov ?? shot.fov ?? DEFAULT_FOV) - fa) * k;
+
+  // handheld: slow, layered sway (a person holding the camera), deterministic in time
+  const h = shot.handheld || 0;
+  if (h) {
+    const t = beatLocalTime + (shot.seed || 0);
+    pos.x += h * 0.018 * (Math.sin(t * 1.7) + 0.5 * Math.sin(t * 3.9 + 1.3));
+    pos.y += h * 0.014 * (Math.sin(t * 2.3 + 0.7) + 0.4 * Math.sin(t * 5.1));
+    target.x += h * 0.012 * Math.sin(t * 1.1 + 2.1);
+    target.y += h * 0.01 * Math.sin(t * 1.9 + 0.4);
+  }
+  // rumble: `"shake": [[from, to, amp], ...]` seconds into the beat (a train going past),
+  // fast jitter under a smooth swell, deterministic in time
+  for (const [t0, t1, amp = 1] of shot.shake || []) {
+    if (beatLocalTime < t0 || beatLocalTime > t1) continue;
+    const env = Math.sin((Math.PI * (beatLocalTime - t0)) / Math.max(0.05, t1 - t0));
+    const t = beatLocalTime;
+    const s = amp * 0.03 * env;
+    pos.x += s * (Math.sin(t * 71) + 0.5 * Math.sin(t * 113 + 1.7));
+    pos.y += s * (Math.sin(t * 89 + 0.4) + 0.5 * Math.sin(t * 131));
+    target.x += s * 0.7 * Math.sin(t * 97 + 2.2);
+    target.y += s * 0.7 * Math.sin(t * 79 + 0.9);
+  }
+  if (Math.abs(camera.fov - fov) > 1e-4) {
+    camera.fov = fov;
+    camera.updateProjectionMatrix();
+  }
+  camera.position.copy(pos);
+  camera.lookAt(target);
+  const ra = a.roll ?? shot.roll ?? 0;
+  const roll = ra + ((b.roll ?? shot.roll ?? 0) - ra) * k;
+  if (Math.abs(roll) > 1e-4) camera.rotateZ(roll);
+}
+
 export function applyCameraShot(
   camera,
   {
     stage = null,
+    world = [],
+    beatDuration = 1,
     preset = 'two_shot',
     prevPreset = 'two_shot',
     beatLocalTime = 0,
@@ -313,8 +408,13 @@ export function applyCameraShot(
     cut = false,
   }
 ) {
+  if (preset && typeof preset === 'object' && Array.isArray(preset.keys)) {
+    applyKeyedShot(camera, preset, { world, beatLocalTime, beatDuration });
+    return;
+  }
   const curr = resolvePreset(preset) || CAMERA_PRESETS.two_shot;
-  const prev = resolvePreset(prevPreset) || curr;
+  let prev = resolvePreset(prevPreset) || curr;
+  if (!prev.pos && !prev.orbit) prev = curr; // after a keyed shot: no blend from it
 
   const transT = cut ? 1 : easeOutCubic(beatLocalTime / 0.42);
   const p = clamp01(beatProgress);

@@ -2,6 +2,7 @@
 
 - **Nguồn video (`9:16` · `1080×1920`):** `output/s04-qua-can-2-ky/final.mp4`
 - **Tuyến nội dung:** Câu chuyện đời thường 1 tập (khoảng 40 giây, nói tiếng Anh tự nhiên kèm phụ đề tiếng Việt, bối cảnh quầy làm thủ tục sân bay)
+- **Danh sách phát (YouTube):** `Học tiếng Anh qua chuyện ngắn`
 - **Video liên quan trên YouTube (Related Video):** Video thi thử hỏi đáp OPIc IM đầu tiên hoặc danh sách phát `Thi thử hỏi đáp OPIc theo từng chủ đề`
 
 ---

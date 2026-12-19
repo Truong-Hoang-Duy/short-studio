@@ -181,6 +181,9 @@ def build_audio_and_timeline(
 
         # Synthesize each spoken line in the beat
         for ln in beat.get("voice_lines", []):
+            # "at": the line starts no earlier than this many seconds into the beat
+            if "at" in ln:
+                line_cursor = max(line_cursor, beat_start + float(ln["at"]))
             spoken_text = ln.get("tts_text") or ln["text"]
             speaker = ln.get("speaker", "narrator")
             wav_path, dur, cached, segments = synthesize_mixed_line(

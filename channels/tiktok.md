@@ -38,7 +38,7 @@ Tự học miễn phí: opicpractice.com
 2. **Định dạng tối ưu cho TikTok:**
    - Ưu tiên các video ngắn `9:16` độc lập (20 đến 40 giây) tập trung vào **nói tiếng Anh giao tiếp đa chủ đề**: hội thoại 2 lượt *Bạn đọc câu màu vàng*, đố nhanh 3 giây *Câu này tiếng Anh nói sao?*, nâng cấp câu nói tự nhiên và tình huống hài 3D Stickman.
    - Video dài `16:9` (4 đến 15 phút) **không** nên đăng nguyên bản lên TikTok; thay vào đó hãy ghim bình luận dẫn sang kênh YouTube hoặc trang `opicpractice.com`.
-3. **Tạo Danh sách phát (Playlist) trên TikTok ngay khi đủ điều kiện:** Gom riêng Playlist **`Nói tiếng Anh tự nhiên`** và **`Luyện phản xạ 2 lượt`** để người xem dễ lướt luyện liên tục.
+3. **Tạo Danh sách phát (Playlist) trên TikTok ngay khi đủ điều kiện:** Gom riêng Playlist **`Luyện nói tiếng Anh theo vai`** (tuyến `S01`, người xem đọc theo) và **`Học tiếng Anh qua chuyện ngắn`** (tuyến `S02`, xem truyện có cái kết bất ngờ), không trộn 2 loại vào nhau.
 4. **Cấu trúc Caption ngắn gọn cho TikTok (tối đa 1 đến 2 dòng và 4 đến 6 hashtag):**
    - Dòng 1: Câu hỏi gợi tò mò hoặc câu tiếng Anh trọng tâm của video.
    - Dòng 2: Hashtag đúng ngách (không nhồi 15 đến 20 hashtag loãng tệp).

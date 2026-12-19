@@ -1,0 +1,2350 @@
+{
+  "id": "s06-cozy-room",
+  "title": "Đi xem phòng ở New York: \"cozy\" nghĩa là gì?",
+  "hud_mode": "story",
+  "staging": "world",
+  "name_tags": false,
+  "set": "nyc_walkup",
+  "music": "upbeat",
+  "cast": {
+    "minh": {
+      "name": "Minh",
+      "gender": "male",
+      "look": "learner",
+      "slot": "origin",
+      "voice": {
+        "en": {
+          "voice": "en-US-AndrewNeural",
+          "rate": "+0%"
+        },
+        "kokoro": "am_fenrir"
+      }
+    },
+    "linda": {
+      "name": "Linda",
+      "gender": "female",
+      "look": "realtor",
+      "slot": "origin",
+      "voice": {
+        "en": {
+          "voice": "en-US-AriaNeural",
+          "rate": "+6%"
+        },
+        "kokoro": "af_bella"
+      }
+    }
+  },
+  "beats": [
+    {
+      "id": "sign",
+      "set": "nyc_street",
+      "cut": true,
+      "lead_pad": 0.5,
+      "tail_pad": 0.35,
+      "hook_banner": "Đi xem phòng ở New York",
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "Cozy, vintage, and close to everything. Sounds perfect!",
+          "translation": "Ấm cúng, cổ điển và gần mọi thứ. Nghe tuyệt quá!"
+        }
+      ],
+      "camera": {
+        "handheld": 0.4,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              2.4,
+              2.5,
+              9.6
+            ],
+            "target": [
+              1.5,
+              1.75,
+              0.9
+            ],
+            "fov": 48
+          },
+          {
+            "at": 1.5,
+            "ease": "smooth",
+            "pos": [
+              3.05,
+              2.2,
+              6.5
+            ],
+            "target": [
+              2.45,
+              1.3,
+              0.9
+            ],
+            "fov": 44
+          },
+          {
+            "at": 2.75,
+            "pos": [
+              3.0,
+              2.15,
+              6.0
+            ],
+            "target": [
+              2.5,
+              1.3,
+              0.9
+            ],
+            "fov": 42
+          },
+          {
+            "at": 2.8,
+            "move": 0.01,
+            "pos": [
+              1.3,
+              1.95,
+              0.3
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.35,
+                0
+              ]
+            },
+            "fov": 46
+          },
+          {
+            "p": 1,
+            "pos": [
+              1.35,
+              1.95,
+              0.4
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 43
+          }
+        ]
+      },
+      "linda": {
+        "hidden": true,
+        "x": 0,
+        "z": 0.75
+      },
+      "minh": {
+        "x": 1.7,
+        "z": 3.1,
+        "face_to": "sign",
+        "look": "sign",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            2.9,
+            "confident_talk"
+          ]
+        ],
+        "emotion": "happy"
+      }
+    },
+    {
+      "id": "call",
+      "set": "nyc_street",
+      "cut": true,
+      "lead_pad": 1.5,
+      "tail_pad": 0.25,
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "Hi! I'm calling about the apartment. Is it still available?",
+          "translation": "Chào chị! Em gọi hỏi căn hộ cho thuê. Phòng còn trống không ạ?"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "pop",
+          "offset": 0.15,
+          "volume": 0.25
+        },
+        {
+          "name": "pop",
+          "offset": 0.35,
+          "volume": 0.25
+        },
+        {
+          "name": "ringback",
+          "offset": 0.6,
+          "volume": 0.3
+        }
+      ],
+      "camera": {
+        "handheld": 0.5,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              0.1,
+              2.15,
+              0.9
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.22,
+                0
+              ]
+            },
+            "fov": 44
+          },
+          {
+            "p": 1,
+            "pos": [
+              0.25,
+              2.15,
+              0.85
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.12,
+                0
+              ]
+            },
+            "fov": 39
+          }
+        ]
+      },
+      "linda": {
+        "hidden": true,
+        "x": 0,
+        "z": 0.75
+      },
+      "minh": {
+        "x": 1.7,
+        "z": 3.1,
+        "face": 3.6,
+        "pose": [
+          [
+            0,
+            "phone"
+          ],
+          [
+            0.7,
+            "call"
+          ]
+        ],
+        "hold": [
+          [
+            0,
+            "phone"
+          ],
+          [
+            0.85,
+            "phone_call"
+          ]
+        ],
+        "emotion": "happy",
+        "look": [
+          [
+            0,
+            "down"
+          ],
+          [
+            0.75,
+            "forward"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "answer",
+      "set": "nyc_street",
+      "cut": true,
+      "lead_pad": 0.75,
+      "tail_pad": 0.55,
+      "min_duration": 3.2,
+      "door": {
+        "state": "burst",
+        "open_at": 0.12
+      },
+      "voice_lines": [
+        {
+          "speaker": "linda",
+          "lang": "en",
+          "text": "It is! Look up!",
+          "translation": "Còn chứ! Em nhìn lên đi!"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "door",
+          "offset": 0.1,
+          "volume": 0.5
+        },
+        {
+          "name": "boing",
+          "offset": 1.9,
+          "volume": 0.3
+        }
+      ],
+      "camera": {
+        "handheld": 0.5,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              2.0,
+              2.05,
+              6.7
+            ],
+            "target": [
+              0.5,
+              2.15,
+              0.9
+            ],
+            "fov": 42
+          },
+          {
+            "p": 1,
+            "pos": [
+              1.9,
+              2.05,
+              6.4
+            ],
+            "target": [
+              0.42,
+              2.2,
+              0.9
+            ],
+            "fov": 40
+          }
+        ]
+      },
+      "linda": {
+        "from": {
+          "x": 0,
+          "z": -0.7
+        },
+        "x": 0,
+        "z": 0.8,
+        "speed": 1.5,
+        "pose": [
+          [
+            0,
+            "call"
+          ],
+          [
+            1.35,
+            "wave"
+          ]
+        ],
+        "hold": [
+          [
+            0,
+            "phone_call"
+          ],
+          [
+            1.45,
+            "phone"
+          ]
+        ],
+        "emotion": "happy",
+        "face_to": "minh",
+        "look": "minh"
+      },
+      "minh": {
+        "x": 1.7,
+        "z": 3.1,
+        "face_to": "linda",
+        "settled": true,
+        "pose": [
+          [
+            0,
+            "call"
+          ],
+          [
+            2.2,
+            "idle"
+          ]
+        ],
+        "hold": [
+          [
+            0,
+            "phone_call"
+          ],
+          [
+            2.3,
+            "phone"
+          ]
+        ],
+        "emotion": [
+          [
+            0,
+            "happy"
+          ],
+          [
+            1.5,
+            "shocked"
+          ]
+        ],
+        "look": [
+          [
+            0,
+            "sign"
+          ],
+          [
+            1.5,
+            "linda"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "stairs",
+      "set": "nyc_stairs",
+      "cut": true,
+      "lead_pad": 0.3,
+      "tail_pad": 0.6,
+      "line_gap": 0.22,
+      "voice_lines": [
+        {
+          "speaker": "linda",
+          "lang": "en",
+          "text": "It's on the third floor.",
+          "translation": "Phòng ở tầng ba nhé."
+        },
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "Is there an elevator?",
+          "translation": "Có thang máy không chị?"
+        },
+        {
+          "speaker": "linda",
+          "lang": "en",
+          "text": "Even better. A free gym!",
+          "translation": "Còn hơn thế nữa. Phòng gym miễn phí!"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "steps",
+          "offset": 0.0,
+          "volume": 0.2
+        },
+        {
+          "name": "steps",
+          "offset": 2.4,
+          "volume": 0.2
+        },
+        {
+          "name": "creak",
+          "offset": 1.6,
+          "volume": 0.35
+        },
+        {
+          "name": "creak",
+          "offset": 4.3,
+          "volume": 0.35
+        }
+      ],
+      "camera": {
+        "handheld": 0.7,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              0.2,
+              4.6,
+              -3.3
+            ],
+            "target": [
+              -0.05,
+              2.0,
+              1.1
+            ],
+            "fov": 44
+          },
+          {
+            "p": 1,
+            "pos": [
+              0.2,
+              5.35,
+              -5.7
+            ],
+            "target": [
+              -0.1,
+              3.0,
+              -0.5
+            ],
+            "fov": 42
+          }
+        ]
+      },
+      "linda": {
+        "from": {
+          "x": -0.52,
+          "z": 1.1
+        },
+        "x": -0.52,
+        "z": -1.5,
+        "move_dur": 6.0,
+        "pose": "idle",
+        "hold": "keys",
+        "emotion": "happy",
+        "face": 3.1416,
+        "look": [
+          [
+            0,
+            "forward"
+          ]
+        ]
+      },
+      "minh": {
+        "from": {
+          "x": 0.56,
+          "z": 2.5
+        },
+        "x": 0.56,
+        "z": 0.1,
+        "move_dur": 6.0,
+        "pose": "idle",
+        "emotion": "awkward",
+        "face": 3.1416,
+        "look": [
+          [
+            0,
+            "linda"
+          ],
+          [
+            3.9,
+            "forward"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "door",
+      "cut": true,
+      "lead_pad": 1.45,
+      "tail_pad": 0.3,
+      "min_duration": 4.35,
+      "door": {
+        "state": "stuck",
+        "bump_at": [
+          1.15,
+          3.35
+        ]
+      },
+      "camera": {
+        "handheld": 0.8,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              -1.05,
+              2.35,
+              5.0
+            ],
+            "target": {
+              "actor": "linda",
+              "offset": [
+                0.1,
+                -0.35,
+                0
+              ]
+            },
+            "fov": 36
+          },
+          {
+            "at": 1.4,
+            "pos": [
+              -1.0,
+              2.35,
+              4.9
+            ],
+            "target": {
+              "actor": "linda",
+              "offset": [
+                0.1,
+                -0.35,
+                0
+              ]
+            },
+            "fov": 36
+          },
+          {
+            "at": 1.41,
+            "move": 0.01,
+            "pos": [
+              0.55,
+              2.2,
+              4.3
+            ],
+            "target": {
+              "actor": "linda",
+              "offset": [
+                0.0,
+                -0.2,
+                0
+              ]
+            },
+            "fov": 30
+          },
+          {
+            "at": 3.65,
+            "pos": [
+              0.5,
+              2.2,
+              4.2
+            ],
+            "target": {
+              "actor": "linda",
+              "offset": [
+                0.0,
+                -0.2,
+                0
+              ]
+            },
+            "fov": 30
+          },
+          {
+            "at": 3.66,
+            "move": 0.01,
+            "pos": [
+              0.15,
+              2.1,
+              -0.85
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.1,
+                0
+              ]
+            },
+            "fov": 44
+          },
+          {
+            "at": 4.0,
+            "move": 0.3,
+            "ease": "out",
+            "pos": [
+              0.15,
+              2.1,
+              -0.85
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.1,
+                0
+              ]
+            },
+            "fov": 34
+          }
+        ]
+      },
+      "linda": {
+        "x": 0.5,
+        "z": 0.5,
+        "speed": 1.2,
+        "pose": "shove",
+        "hold": "keys",
+        "emotion": "happy",
+        "face_to": "door",
+        "look": [
+          [
+            0,
+            "door"
+          ],
+          [
+            1.6,
+            "minh"
+          ],
+          [
+            3.1,
+            "door"
+          ]
+        ],
+        "bump_at": [
+          1.15,
+          3.35
+        ]
+      },
+      "minh": {
+        "x": -0.9,
+        "z": 1.6,
+        "pose": "idle",
+        "hold": "phone",
+        "emotion": "awkward",
+        "face_to": "linda",
+        "look": [
+          [
+            0,
+            "linda"
+          ],
+          [
+            3.6,
+            "forward"
+          ]
+        ],
+        "speed": 0.9,
+        "from": {
+          "x": -0.9,
+          "z": 2.6
+        }
+      },
+      "voice_lines": [
+        {
+          "speaker": "linda",
+          "lang": "en",
+          "text": "The door just needs a little love.",
+          "translation": "Cánh cửa này chỉ hơi khó tính chút thôi."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "thud",
+          "offset": 1.15,
+          "volume": 0.75
+        },
+        {
+          "name": "thud",
+          "offset": 3.35,
+          "volume": 0.75
+        },
+        {
+          "name": "zoom_hit",
+          "offset": 3.66,
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "id": "cozy_enter",
+      "cut": true,
+      "lead_pad": 1.5,
+      "tail_pad": 0.35,
+      "min_duration": 3.6,
+      "props": [
+        "door_open"
+      ],
+      "door": {
+        "state": "burst",
+        "bump_at": [
+          0.25
+        ],
+        "open_at": 0.3
+      },
+      "camera": {
+        "handheld": 0.6,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              -1.0,
+              2.35,
+              4.6
+            ],
+            "target": [
+              1.0,
+              1.45,
+              0.45
+            ],
+            "fov": 38
+          },
+          {
+            "at": 0.9,
+            "pos": [
+              -1.0,
+              2.35,
+              4.6
+            ],
+            "target": [
+              1.0,
+              1.45,
+              0.45
+            ],
+            "fov": 38
+          },
+          {
+            "at": 2.2,
+            "pos": [
+              -0.97,
+              2.35,
+              4.5
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0.3,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 38
+          },
+          {
+            "at": 2.21,
+            "move": 0.01,
+            "pos": [
+              4.75,
+              2.4,
+              0.75
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 44
+          },
+          {
+            "p": 1,
+            "pos": [
+              4.75,
+              2.45,
+              0.72
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 52
+          }
+        ]
+      },
+      "linda": {
+        "x": 0.6,
+        "z": -0.45,
+        "speed": 0.9,
+        "move_delay": 0.55,
+        "pose": "present",
+        "hold": "keys",
+        "emotion": "happy",
+        "face_to": "minh",
+        "look": "minh",
+        "bump_at": [
+          0.25
+        ]
+      },
+      "minh": {
+        "x": 2.55,
+        "z": 0.5,
+        "speed": 1.0,
+        "move_delay": 0.9,
+        "pose": "idle",
+        "hold": "phone",
+        "emotion": "confused",
+        "look": [
+          [
+            0,
+            "door"
+          ],
+          [
+            1.1,
+            "forward"
+          ],
+          [
+            3.7,
+            "kitchen"
+          ],
+          [
+            4.3,
+            "forward"
+          ]
+        ],
+        "face_to": "window",
+        "via": [
+          [
+            0.85,
+            0.5
+          ],
+          [
+            1.35,
+            0.5
+          ]
+        ]
+      },
+      "voice_lines": [
+        {
+          "speaker": "linda",
+          "lang": "en",
+          "text": "And here it is! Cozy, right?",
+          "translation": "Đây rồi! Ấm cúng nhỉ?"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "door_burst",
+          "offset": 0.22,
+          "volume": 0.8
+        },
+        {
+          "name": "steps",
+          "offset": 0.95,
+          "volume": 0.15
+        }
+      ]
+    },
+    {
+      "id": "cozy_reveal",
+      "cut": true,
+      "lead_pad": 0.35,
+      "tail_pad": 0.45,
+      "line_gap": 0.25,
+      "min_duration": 2.6,
+      "props": [
+        "door_open"
+      ],
+      "door": {
+        "state": "open"
+      },
+      "camera": {
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              0.4,
+              2.05,
+              0.75
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                0.02,
+                0
+              ]
+            },
+            "fov": 46
+          },
+          {
+            "p": 0.8,
+            "pos": [
+              -1.15,
+              2.35,
+              0.55
+            ],
+            "target": [
+              3.4,
+              1.35,
+              0.45
+            ],
+            "fov": 58
+          },
+          {
+            "p": 1,
+            "pos": [
+              -1.18,
+              2.36,
+              0.55
+            ],
+            "target": [
+              3.4,
+              1.35,
+              0.45
+            ],
+            "fov": 58
+          }
+        ]
+      },
+      "linda": {
+        "x": 0.8,
+        "z": -0.2,
+        "pose": "confident_talk",
+        "hold": "keys",
+        "emotion": "happy",
+        "face_to": "minh",
+        "look": "minh",
+        "speed": 0.8
+      },
+      "minh": {
+        "x": 2.55,
+        "z": 0.5,
+        "face": -1.5708,
+        "pose": [
+          [
+            0,
+            "arms_out"
+          ]
+        ],
+        "emotion": "awkward",
+        "look": "linda"
+      },
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "I can touch both walls.",
+          "translation": "Em chạm được cả hai bức tường luôn."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "boing",
+          "offset": 0.2,
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "id": "vintage",
+      "cut": true,
+      "lead_pad": 0.35,
+      "tail_pad": 0.4,
+      "min_duration": 5.0,
+      "props": [
+        "door_open"
+      ],
+      "door": {
+        "state": "open"
+      },
+      "window_handle": {
+        "pull_at": 2.3,
+        "off_at": 2.75
+      },
+      "voice_lines": [
+        {
+          "speaker": "linda",
+          "lang": "en",
+          "text": "And look at this window. So vintage!",
+          "translation": "Còn cái cửa sổ này nữa. Cổ điển lắm luôn!"
+        },
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "at": 3.35,
+          "text": "Yeah... very vintage.",
+          "translation": "Dạ... cổ tới rụng cả tay nắm luôn."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "steps",
+          "offset": 0.0,
+          "volume": 0.15
+        },
+        {
+          "name": "creak",
+          "offset": 2.3,
+          "volume": 0.45
+        },
+        {
+          "name": "snap",
+          "offset": 2.72,
+          "volume": 0.8
+        },
+        {
+          "name": "zoom_hit",
+          "offset": 3.1,
+          "volume": 0.3
+        }
+      ],
+      "camera": {
+        "handheld": 0.4,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              10.4,
+              2.0,
+              0.5
+            ],
+            "target": [
+              4.2,
+              1.3,
+              0.42
+            ],
+            "fov": 26
+          },
+          {
+            "at": 2.95,
+            "pos": [
+              10.2,
+              2.0,
+              0.48
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.7,
+                0
+              ]
+            },
+            "fov": 25
+          },
+          {
+            "at": 3.1,
+            "move": 0.01,
+            "pos": [
+              10.0,
+              1.98,
+              0.42
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.14,
+                0
+              ]
+            },
+            "fov": 19.5
+          },
+          {
+            "p": 1,
+            "pos": [
+              9.95,
+              1.98,
+              0.42
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.12,
+                0
+              ]
+            },
+            "fov": 19
+          }
+        ]
+      },
+      "linda": {
+        "x": 2.86,
+        "z": 0.72,
+        "speed": 1.0,
+        "move_delay": 0.5,
+        "via": [
+          [
+            1.0,
+            0.5
+          ],
+          [
+            1.55,
+            0.5
+          ]
+        ],
+        "pose": "confident_talk",
+        "hold": "keys",
+        "emotion": "happy",
+        "face_to": "minh",
+        "look": [
+          [
+            0,
+            "forward"
+          ],
+          [
+            0.9,
+            "window"
+          ],
+          [
+            2.6,
+            "minh"
+          ]
+        ]
+      },
+      "minh": {
+        "x": 4.22,
+        "z": 0.32,
+        "speed": 1.25,
+        "via": [
+          [
+            3.0,
+            0.42
+          ],
+          [
+            3.95,
+            0.38
+          ]
+        ],
+        "face": 1.5708,
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            2.0,
+            "reach"
+          ],
+          [
+            2.45,
+            "yank"
+          ],
+          [
+            2.95,
+            "show_item"
+          ]
+        ],
+        "hold": [
+          [
+            0,
+            null
+          ],
+          [
+            2.75,
+            "sash_handle"
+          ]
+        ],
+        "emotion": "confused",
+        "look": [
+          [
+            0,
+            "forward"
+          ],
+          [
+            1.5,
+            "window_handle"
+          ],
+          [
+            2.9,
+            [
+              4.7,
+              1.55,
+              0.27
+            ]
+          ],
+          [
+            3.3,
+            "forward"
+          ]
+        ],
+        "settled": true,
+        "grab": {
+          "from": 1.7,
+          "to": 2.75,
+          "r": "window_handle"
+        }
+      }
+    },
+    {
+      "id": "close_to",
+      "cut": true,
+      "lead_pad": 0.2,
+      "tail_pad": 0.2,
+      "props": [
+        "door_open"
+      ],
+      "door": {
+        "state": "open"
+      },
+      "window_handle": "gone",
+      "voice_lines": [
+        {
+          "speaker": "linda",
+          "lang": "en",
+          "text": "And it's close to everything!",
+          "translation": "Và gần mọi thứ nữa!"
+        }
+      ],
+      "camera": {
+        "handheld": 0.5,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              4.3,
+              1.75,
+              2.6
+            ],
+            "target": {
+              "actor": "linda",
+              "offset": [
+                0,
+                -0.14,
+                0
+              ]
+            },
+            "fov": 54
+          },
+          {
+            "p": 1,
+            "pos": [
+              4.1,
+              1.8,
+              2.5
+            ],
+            "target": {
+              "actor": "linda",
+              "offset": [
+                0,
+                -0.14,
+                0
+              ]
+            },
+            "fov": 52
+          }
+        ]
+      },
+      "linda": {
+        "x": 2.86,
+        "z": 0.72,
+        "hold": "keys",
+        "emotion": "happy",
+        "look": [
+          4.0,
+          1.75,
+          1.7
+        ],
+        "pose": "present",
+        "face": 1.25,
+        "settled": true
+      },
+      "minh": {
+        "x": 4.36,
+        "z": 0.34,
+        "hold": "sash_handle",
+        "emotion": "awkward",
+        "face_to": "linda",
+        "look": "linda",
+        "pose": "idle",
+        "settled": true
+      }
+    },
+    {
+      "id": "train",
+      "cut": true,
+      "lead_pad": 1.35,
+      "tail_pad": 0.3,
+      "props": [
+        "door_open"
+      ],
+      "door": {
+        "state": "open"
+      },
+      "train": {
+        "at": 0.1,
+        "dur": 2.3,
+        "dir": 1
+      },
+      "camera": {
+        "shake": [
+          [
+            0.3,
+            2.4,
+            0.5
+          ]
+        ],
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              11.2,
+              1.95,
+              0.4
+            ],
+            "target": [
+              4.9,
+              1.85,
+              0.4
+            ],
+            "fov": 22
+          },
+          {
+            "p": 1,
+            "pos": [
+              10.5,
+              1.95,
+              0.4
+            ],
+            "target": [
+              4.9,
+              1.85,
+              0.4
+            ],
+            "fov": 20
+          }
+        ]
+      },
+      "linda": {
+        "x": 2.86,
+        "z": 0.72,
+        "hold": "keys",
+        "emotion": "happy",
+        "face_to": "minh",
+        "look": "minh",
+        "pose": "confident_talk"
+      },
+      "minh": {
+        "x": 4.36,
+        "z": 0.34,
+        "hold": "sash_handle",
+        "emotion": "shocked",
+        "face_to": "linda",
+        "look": "forward",
+        "face": 1.5708,
+        "pose": "cover_ears",
+        "settled": true
+      },
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "Close to the train!",
+          "translation": "Gần đường tàu thì có!"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "train",
+          "offset": 0.0,
+          "volume": 0.75
+        }
+      ],
+      "window_handle": "gone"
+    },
+    {
+      "id": "ask",
+      "cut": true,
+      "lead_pad": 0.2,
+      "tail_pad": 0.2,
+      "props": [
+        "door_open"
+      ],
+      "door": {
+        "state": "open"
+      },
+      "window_handle": "gone",
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "And how much is it?",
+          "translation": "Giá thuê bao nhiêu vậy chị?"
+        }
+      ],
+      "camera": {
+        "handheld": 0.4,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              2.2,
+              2.1,
+              2.6
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.16,
+                0
+              ]
+            },
+            "fov": 37
+          },
+          {
+            "p": 1,
+            "pos": [
+              2.25,
+              2.1,
+              2.55
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.16,
+                0
+              ]
+            },
+            "fov": 36
+          }
+        ]
+      },
+      "linda": {
+        "x": 2.86,
+        "z": 0.72,
+        "hold": "keys",
+        "emotion": "happy",
+        "face_to": "minh",
+        "look": "minh",
+        "pose": "idle"
+      },
+      "minh": {
+        "x": 4.36,
+        "z": 0.34,
+        "hold": "sash_handle",
+        "emotion": "confused",
+        "face_to": "linda",
+        "look": "linda",
+        "pose": [
+          [
+            0,
+            "shrug"
+          ]
+        ],
+        "settled": true
+      }
+    },
+    {
+      "id": "price",
+      "cut": true,
+      "lead_pad": 0.12,
+      "tail_pad": 0.15,
+      "props": [
+        "door_open"
+      ],
+      "door": {
+        "state": "open"
+      },
+      "window_handle": "gone",
+      "voice_lines": [
+        {
+          "speaker": "linda",
+          "lang": "en",
+          "text": "Only twenty-two hundred a month!",
+          "translation": "Chỉ 2.200 đô một tháng thôi!"
+        }
+      ],
+      "camera": {
+        "handheld": 0.4,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              4.2,
+              2.1,
+              2.7
+            ],
+            "target": {
+              "actor": "linda",
+              "offset": [
+                0,
+                -0.14,
+                0
+              ]
+            },
+            "fov": 53
+          },
+          {
+            "p": 1,
+            "pos": [
+              4.15,
+              2.1,
+              2.65
+            ],
+            "target": {
+              "actor": "linda",
+              "offset": [
+                0,
+                -0.14,
+                0
+              ]
+            },
+            "fov": 51
+          }
+        ]
+      },
+      "linda": {
+        "x": 2.86,
+        "z": 0.72,
+        "hold": "keys",
+        "emotion": "happy",
+        "look": [
+          4.0,
+          1.75,
+          1.7
+        ],
+        "pose": "present",
+        "face": 1.25
+      },
+      "minh": {
+        "x": 4.36,
+        "z": 0.34,
+        "hold": "sash_handle",
+        "emotion": "confused",
+        "face_to": "linda",
+        "look": "linda",
+        "pose": "idle"
+      }
+    },
+    {
+      "id": "zoom",
+      "cut": true,
+      "min_duration": 2.3,
+      "lead_pad": 0.1,
+      "tail_pad": 0.2,
+      "props": [
+        "door_open"
+      ],
+      "door": {
+        "state": "open"
+      },
+      "music": "none",
+      "train": {
+        "at": 0.2,
+        "dur": 2.2,
+        "dir": -1
+      },
+      "camera": {
+        "shake": [
+          [
+            0.3,
+            2.3,
+            0.35
+          ]
+        ],
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              2.2,
+              2.1,
+              2.6
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.05,
+                0
+              ]
+            },
+            "fov": 27
+          },
+          {
+            "at": 0.55,
+            "move": 0.01,
+            "pos": [
+              2.2,
+              2.1,
+              2.6
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.02,
+                0
+              ]
+            },
+            "fov": 23
+          },
+          {
+            "at": 1.1,
+            "move": 0.01,
+            "pos": [
+              2.2,
+              2.1,
+              2.6
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.02,
+                0
+              ]
+            },
+            "fov": 19
+          }
+        ]
+      },
+      "linda": {
+        "hidden": true,
+        "x": 2.86,
+        "z": 0.72
+      },
+      "minh": {
+        "x": 4.36,
+        "z": 0.34,
+        "hold": "sash_handle",
+        "emotion": "shocked",
+        "look": "forward",
+        "pose": "frozen",
+        "face": -1.244
+      },
+      "sfx": [
+        {
+          "name": "zoom_hit",
+          "offset": 0.0,
+          "volume": 0.45
+        },
+        {
+          "name": "zoom_hit",
+          "offset": 0.55,
+          "volume": 0.5
+        },
+        {
+          "name": "zoom_hit",
+          "offset": 1.1,
+          "volume": 0.55
+        },
+        {
+          "name": "train",
+          "offset": 0.2,
+          "volume": 0.45
+        }
+      ],
+      "window_handle": "gone"
+    },
+    {
+      "id": "think",
+      "cut": true,
+      "lead_pad": 0.15,
+      "tail_pad": 0.2,
+      "props": [
+        "door_open"
+      ],
+      "door": {
+        "state": "open"
+      },
+      "window_handle": "gone",
+      "voice_lines": [
+        {
+          "speaker": "linda",
+          "lang": "en",
+          "text": "So, what do you think?",
+          "translation": "Em thấy sao?"
+        }
+      ],
+      "camera": {
+        "handheld": 0.4,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              -0.5,
+              2.05,
+              0.52
+            ],
+            "target": {
+              "actor": "linda",
+              "offset": [
+                0,
+                -0.2,
+                0
+              ]
+            },
+            "fov": 44
+          },
+          {
+            "p": 1,
+            "pos": [
+              -0.4,
+              2.05,
+              0.52
+            ],
+            "target": {
+              "actor": "linda",
+              "offset": [
+                0,
+                -0.2,
+                0
+              ]
+            },
+            "fov": 43
+          }
+        ]
+      },
+      "linda": {
+        "from": {
+          "x": 2.55,
+          "z": 0.42
+        },
+        "x": 2.55,
+        "z": 0.42,
+        "face": -1.5708,
+        "look": "forward",
+        "hold": "keys",
+        "emotion": "happy",
+        "pose": "confident_talk",
+        "settled": true
+      },
+      "minh": {
+        "hidden": true,
+        "x": 1.52,
+        "z": 0.5
+      }
+    },
+    {
+      "id": "leave",
+      "cut": true,
+      "lead_pad": 0.3,
+      "tail_pad": 0.45,
+      "line_gap": 0.25,
+      "props": [
+        "door_open"
+      ],
+      "door": {
+        "state": "open"
+      },
+      "window_handle": "gone",
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "It's cozy. It's vintage.",
+          "translation": "Ấm cúng ạ. Cổ điển nữa ạ."
+        },
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "And I'm very close... to the door. Bye!",
+          "translation": "Và em đang ở rất gần... cửa ra vào. Em chào chị!"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "steps",
+          "offset": 2.9,
+          "volume": 0.15
+        }
+      ],
+      "camera": {
+        "handheld": 0.4,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              -1.2,
+              2.15,
+              0.6
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.16,
+                0
+              ]
+            },
+            "fov": 44
+          },
+          {
+            "at": 2.6,
+            "pos": [
+              -1.2,
+              2.15,
+              0.6
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.16,
+                0
+              ]
+            },
+            "fov": 44
+          },
+          {
+            "p": 1,
+            "pos": [
+              -1.25,
+              2.2,
+              0.75
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0.2,
+                -0.25,
+                0.13
+              ]
+            },
+            "fov": 62
+          }
+        ]
+      },
+      "linda": {
+        "x": 2.55,
+        "z": 0.42,
+        "face": -1.5708,
+        "look": "forward",
+        "hold": "keys",
+        "emotion": [
+          [
+            0,
+            "happy"
+          ],
+          [
+            3.0,
+            "confused"
+          ]
+        ],
+        "pose": "confident_talk"
+      },
+      "minh": {
+        "from": {
+          "x": 1.52,
+          "z": 0.5
+        },
+        "x": 0.75,
+        "z": 0.5,
+        "move_delay": 2.7,
+        "move_dur": 1.6,
+        "face": -1.5708,
+        "look": "forward",
+        "hold": "sash_handle",
+        "emotion": [
+          [
+            0,
+            "awkward"
+          ],
+          [
+            2.6,
+            "happy"
+          ]
+        ],
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            0.35,
+            "confident_talk"
+          ],
+          [
+            2.5,
+            "idle"
+          ],
+          [
+            4.2,
+            "wave"
+          ]
+        ],
+        "settled": true
+      }
+    },
+    {
+      "id": "wait",
+      "cut": true,
+      "lead_pad": 0.75,
+      "tail_pad": 0.35,
+      "line_gap": 0.55,
+      "props": [
+        "door_open"
+      ],
+      "door": {
+        "state": "open"
+      },
+      "window_handle": "gone",
+      "voice_lines": [
+        {
+          "speaker": "linda",
+          "lang": "en",
+          "text": "Oh, wait!",
+          "translation": "Ơ, khoan đã em!"
+        },
+        {
+          "speaker": "linda",
+          "lang": "en",
+          "text": "It's fifty dollars for the handle.",
+          "translation": "Tiền tay nắm cửa là 50 đô nhé."
+        }
+      ],
+      "sfx": [
+        {
+          "name": "steps",
+          "offset": 0.0,
+          "volume": 0.2
+        },
+        {
+          "name": "ding",
+          "offset": 1.5,
+          "volume": 0.3
+        }
+      ],
+      "camera": {
+        "handheld": 0.5,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              0.05,
+              2.25,
+              6.8
+            ],
+            "target": [
+              0.12,
+              1.55,
+              1.6
+            ],
+            "fov": 42
+          },
+          {
+            "p": 1,
+            "pos": [
+              0.05,
+              2.2,
+              6.5
+            ],
+            "target": [
+              0.03,
+              1.55,
+              1.6
+            ],
+            "fov": 43
+          }
+        ]
+      },
+      "linda": {
+        "x": 0.6,
+        "z": 0.8,
+        "via": [
+          [
+            1.75,
+            0.5
+          ],
+          [
+            1.2,
+            0.5
+          ]
+        ],
+        "speed": 1.7,
+        "face": -0.2,
+        "look": [
+          [
+            0,
+            "forward"
+          ],
+          [
+            0.9,
+            "minh"
+          ]
+        ],
+        "hold": "keys",
+        "emotion": "happy",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            0.8,
+            "give"
+          ],
+          [
+            1.9,
+            "confident_talk"
+          ],
+          [
+            2.7,
+            "give"
+          ]
+        ]
+      },
+      "minh": {
+        "x": -0.36,
+        "z": 2.5,
+        "speed": 1.3,
+        "face": 0.1,
+        "look": "forward",
+        "hold": "sash_handle",
+        "emotion": [
+          [
+            0,
+            "happy"
+          ],
+          [
+            2.9,
+            "shocked"
+          ]
+        ],
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            2.9,
+            "show_item"
+          ]
+        ],
+        "settled": true
+      }
+    },
+    {
+      "id": "what_handle",
+      "cut": true,
+      "lead_pad": 0.75,
+      "tail_pad": 0.7,
+      "props": [
+        "door_open"
+      ],
+      "door": {
+        "state": "open"
+      },
+      "window_handle": "gone",
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "What handle?",
+          "translation": "Tay nắm nào ạ?"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "offset": 0.4,
+          "volume": 0.3
+        },
+        {
+          "name": "boing",
+          "offset": 1.5,
+          "volume": 0.35
+        }
+      ],
+      "camera": {
+        "handheld": 0.4,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              0.05,
+              2.15,
+              6.3
+            ],
+            "target": [
+              0.02,
+              1.5,
+              1.8
+            ],
+            "fov": 43
+          },
+          {
+            "p": 1,
+            "pos": [
+              0.05,
+              2.15,
+              6.15
+            ],
+            "target": [
+              0.0,
+              1.52,
+              1.8
+            ],
+            "fov": 41
+          }
+        ]
+      },
+      "linda": {
+        "x": 0.6,
+        "z": 0.8,
+        "face": -0.2,
+        "look": "minh",
+        "hold": "keys",
+        "emotion": "confused",
+        "pose": "give"
+      },
+      "minh": {
+        "x": -0.36,
+        "z": 2.5,
+        "face": 0.1,
+        "look": [
+          [
+            0,
+            "down"
+          ],
+          [
+            0.45,
+            "forward"
+          ]
+        ],
+        "hold": "sash_handle",
+        "emotion": [
+          [
+            0,
+            "shocked"
+          ],
+          [
+            0.45,
+            "awkward"
+          ]
+        ],
+        "pose": [
+          [
+            0,
+            "show_item"
+          ],
+          [
+            0.4,
+            "hide_item"
+          ]
+        ],
+        "settled": true
+      }
+    },
+    {
+      "id": "ending",
+      "cut": true,
+      "min_duration": 6.0,
+      "lead_pad": 0.1,
+      "tail_pad": 0.5,
+      "door": {
+        "state": "open"
+      },
+      "end_question": {
+        "title": "Bạn chọn bên nào?",
+        "a": "Phòng cozy giữa trung tâm",
+        "b": "Phòng rộng ở xa",
+        "or": "hay",
+        "at": 3.3
+      },
+      "camera": {
+        "handheld": 0.3,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              1.2,
+              2.6,
+              8.6
+            ],
+            "target": [
+              0.7,
+              2.3,
+              0.5
+            ],
+            "fov": 44
+          },
+          {
+            "at": 2.6,
+            "ease": "smooth",
+            "pos": [
+              1.5,
+              2.9,
+              10.6
+            ],
+            "target": [
+              1.4,
+              3.75,
+              0.5
+            ],
+            "fov": 57
+          },
+          {
+            "p": 1,
+            "pos": [
+              1.5,
+              2.9,
+              10.8
+            ],
+            "target": [
+              1.4,
+              3.8,
+              0.5
+            ],
+            "fov": 57.5
+          }
+        ]
+      },
+      "linda": {
+        "hidden": true
+      },
+      "minh": {
+        "from": {
+          "x": 0.1,
+          "z": -0.7
+        },
+        "x": 0.9,
+        "z": 3.3,
+        "via": [
+          [
+            0,
+            1.2
+          ],
+          [
+            0.1,
+            2.6
+          ]
+        ],
+        "speed": 1.7,
+        "face": 0.0,
+        "look": "forward",
+        "hold": "sash_handle",
+        "emotion": "happy",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            2.9,
+            "show_item"
+          ]
+        ]
+      },
+      "sfx": [
+        {
+          "name": "door",
+          "offset": 0.05,
+          "volume": 0.35
+        },
+        {
+          "name": "steps",
+          "offset": 0.3,
+          "volume": 0.25
+        },
+        {
+          "name": "pop",
+          "offset": 2.5,
+          "volume": 0.3
+        },
+        {
+          "name": "levelup",
+          "offset": 3.3,
+          "volume": 0.4
+        }
+      ],
+      "card": {
+        "type": "compare",
+        "kicker": "Trong tin cho thuê nhà",
+        "delay": 2.5,
+        "rows": [
+          {
+            "tone": "info",
+            "text": "cozy → thường là nhỏ",
+            "highlights": [
+              "cozy"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "vintage → thường là cũ",
+            "highlights": [
+              "vintage"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "close to everything → thường là ồn",
+            "highlights": [
+              "close to everything"
+            ]
+          }
+        ]
+      },
+      "set": "nyc_street"
+    }
+  ]
+}

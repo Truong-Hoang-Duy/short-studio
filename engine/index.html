@@ -1006,6 +1006,144 @@
       #scale-screen.counting .scale-lcd { background: #1f2937; color: #e5e7eb; text-shadow: none; }
       #scale-screen.counting .scale-pill { background: #e5e7eb; color: #1f2937; }
 
+      /* Phone-map directions card (asking the way gag) */
+      #route-screen {
+        position: absolute;
+        top: 196px;
+        left: 150px;
+        right: 150px;
+        opacity: 0;
+        z-index: 29;
+        transform-origin: 50% 30%;
+      }
+      .route-box {
+        background: #ffffff;
+        border: 6px solid var(--ink);
+        border-radius: 30px;
+        padding: 14px 18px 12px;
+        box-shadow: 0 12px 0 var(--ink);
+      }
+      .route-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        font-size: 24px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        color: #475569;
+      }
+      .route-dist {
+        font-size: 24px;
+        font-weight: 900;
+        letter-spacing: 0;
+        padding: 4px 14px;
+        border-radius: 999px;
+        border: 3px solid var(--ink);
+        background: #dbeafe;
+        color: #1e3a8a;
+        font-variant-numeric: tabular-nums;
+      }
+      #route-screen.arrived .route-dist { background: #ef4444; color: #ffffff; }
+      .route-steps { margin-top: 8px; }
+      .route-step {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 6px 0;
+        font-size: 36px;
+        font-weight: 800;
+        color: var(--ink);
+        border-top: 2px dashed #cbd5e1;
+        opacity: 0;
+        transform-origin: 0 50%;
+      }
+      .route-step:first-child { border-top: none; }
+      .route-icon {
+        flex: 0 0 56px;
+        height: 56px;
+        border-radius: 16px;
+        border: 3px solid var(--ink);
+        background: #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .route-icon svg { width: 38px; height: 38px; }
+      #route-screen.arrived .route-step { color: #94a3b8; text-decoration: line-through; text-decoration-thickness: 4px; }
+      #route-screen.arrived .route-icon { background: #94a3b8; }
+
+      /* Rental listing on a phone (hook): photo, title, tags that pop in, price line */
+      #listing-screen {
+        position: absolute;
+        top: 196px;
+        left: 150px;
+        right: 150px;
+        opacity: 0;
+        z-index: 29;
+        transform-origin: 50% 30%;
+      }
+      .ls-box {
+        background: #ffffff;
+        border: 6px solid var(--ink);
+        border-radius: 30px;
+        padding: 16px 20px 18px;
+        box-shadow: 0 12px 0 var(--ink);
+        color: var(--ink);
+      }
+      .ls-head { display: flex; justify-content: space-between; align-items: center; }
+      .ls-pill {
+        font-size: 22px; font-weight: 900; letter-spacing: 0.1em;
+        padding: 4px 14px; border-radius: 999px; border: 3px solid var(--ink);
+        background: #ef4444; color: #ffffff;
+      }
+      .ls-heart { font-size: 34px; font-weight: 900; color: #ef4444; line-height: 1; }
+      .ls-photo {
+        position: relative; height: 104px; margin-top: 10px; border-radius: 18px;
+        border: 4px solid var(--ink); overflow: hidden;
+        background: linear-gradient(180deg, #f3dfae 0%, #ecd197 72%, #b07b49 72%, #9a6a3e 100%);
+      }
+      .ls-win {
+        position: absolute; left: 50%; top: 10px; width: 96px; height: 72px; margin-left: -48px;
+        background: linear-gradient(180deg, #7dd3fc, #e0f2fe); border: 6px solid #f8fafc;
+        box-shadow: 0 0 0 3px #94a3b8;
+      }
+      .ls-win::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 5px; margin-left: -2.5px; background: #f8fafc; }
+      .ls-win::after { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 5px; margin-top: -2.5px; background: #f8fafc; }
+      .ls-sun { position: absolute; right: 18px; top: 14px; width: 38px; height: 38px; border-radius: 50%; background: #fde047; box-shadow: 0 0 0 6px rgba(253, 224, 71, 0.35); }
+      .ls-title { margin-top: 12px; font-size: 40px; font-weight: 900; }
+      .ls-sub { font-size: 26px; font-weight: 700; color: #64748b; }
+      .ls-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+      .ls-tag {
+        font-size: 28px; font-weight: 900; padding: 6px 16px; border-radius: 999px;
+        border: 3px solid var(--ink); background: #fef3c7; opacity: 0; transform-origin: 0 50%;
+      }
+      .ls-price { margin-top: 14px; padding-top: 10px; border-top: 2px dashed #cbd5e1; font-size: 28px; font-weight: 800; color: #475569; }
+
+      /* Closing pick-a-side question */
+      #end-question {
+        position: absolute;
+        top: 230px;
+        left: 90px;
+        right: 170px;
+        opacity: 0;
+        z-index: 29;
+        transform-origin: 50% 30%;
+      }
+      .eq-box {
+        background: #ffffff; border: 6px solid var(--ink); border-radius: 30px;
+        padding: 20px 24px 24px; box-shadow: 0 12px 0 var(--ink); color: var(--ink); text-align: center;
+      }
+      .eq-title { font-size: 44px; font-weight: 900; }
+      .eq-opts { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+      .eq-opt {
+        flex: 1; font-size: 30px; font-weight: 900; line-height: 1.2; padding: 14px 12px;
+        border-radius: 22px; border: 4px solid var(--ink); opacity: 0;
+      }
+      .eq-opt.a { background: #fde68a; }
+      .eq-opt.b { background: #bae6fd; }
+      .eq-or { font-size: 28px; font-weight: 900; color: #64748b; }
+
       /* Comic iPad POS Tip Screen gag prop */
       #tip-screen {
         position: absolute;
@@ -1188,6 +1326,28 @@
 
         <div class="reaction-banner" id="reaction-banner"></div>
         <div id="story-hook"><span id="story-hook-pill"></span></div>
+        <div id="listing-screen">
+          <div class="ls-box">
+            <div class="ls-head"><span class="ls-pill" id="ls-pill">FOR RENT</span><span class="ls-heart">&#9825;</span></div>
+            <div class="ls-photo"><div class="ls-win"></div><div class="ls-sun"></div></div>
+            <div class="ls-title" id="ls-title"></div>
+            <div class="ls-sub" id="ls-sub"></div>
+            <div class="ls-tags" id="ls-tags"></div>
+            <div class="ls-price" id="ls-price"></div>
+          </div>
+        </div>
+        <div id="end-question">
+          <div class="eq-box">
+            <div class="eq-title" id="eq-title"></div>
+            <div class="eq-opts"><span class="eq-opt a" id="eq-a"></span><span class="eq-or" id="eq-or">hay</span><span class="eq-opt b" id="eq-b"></span></div>
+          </div>
+        </div>
+        <div id="route-screen">
+          <div class="route-box">
+            <div class="route-head"><span id="route-title">TO EXIT 3</span><span class="route-dist" id="route-dist">850 m</span></div>
+            <div class="route-steps" id="route-steps"></div>
+          </div>
+        </div>
         <div id="scale-screen">
           <div class="scale-box">
             <div class="scale-head">BAGGAGE</div>

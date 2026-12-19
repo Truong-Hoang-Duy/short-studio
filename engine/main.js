@@ -74,6 +74,8 @@ keyLight.shadow.camera.bottom = -2;
 keyLight.shadow.bias = -0.0006;
 keyLight.shadow.normalBias = 0.02;
 scene.add(keyLight);
+scene.add(keyLight.target);
+const DEFAULT_SHADOW = { left: -4.5, right: 4.5, top: 4.5, bottom: -2, near: 0.5, far: 16 };
 
 const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.55);
 fillLight.position.set(-3, 2.5, 3);
@@ -108,6 +110,8 @@ const SLOTS = {
   center: { x: 0.03, z: -0.1, facing: 0 },
   far_left: { x: -1.3, z: -0.45, facing: 0.45 },
   far_right: { x: 1.35, z: -0.5, facing: -0.5 },
+  // 360° sets ("staging": "world"): x / z in a beat are world coordinates
+  origin: { x: 0, z: 0, facing: 0 },
 };
 
 const DEFAULT_LIGHTING = {
@@ -146,6 +150,11 @@ function applyLighting(setLighting) {
   hemiLight.intensity = lighting.hemi.intensity;
   keyLight.intensity = lighting.key.intensity;
   keyLight.position.set(...lighting.key.position);
+  // A set may aim the sun elsewhere and widen its shadow box (sets bigger than the stage)
+  keyLight.target.position.set(...(lighting.key.target || [0, 0, 0]));
+  const sh = { ...DEFAULT_SHADOW, ...(lighting.key.shadow || {}) };
+  Object.assign(keyLight.shadow.camera, sh);
+  keyLight.shadow.camera.updateProjectionMatrix();
   fillLight.color.set(lighting.fill.color);
   fillLight.intensity = lighting.fill.intensity;
   fillLight.position.set(...lighting.fill.position);
@@ -287,6 +296,156 @@ function animLocal(beat, localTime) {
   return localTime * (typeof beat.slowmo === 'number' ? beat.slowmo : 1);
 }
 
+// ---------------------------------------------------------------------------------------------
+// "staging": "world" (360° sets): bodies face where they walk or what a beat names, heads look at
+// people, set spots or points, no cheating toward an audience (the camera goes round them).
+//   "face": 1.57            body yaw in radians (0 = toward +z)
+//   "face_to": "linda"      or a set spot ("door") or [x, z]
+//   "look": "bulb"          or [[0, "linda"], [1.6, "bulb"], [3.0, "forward"]] (seconds into the beat)
+//                           targets: a character, a set spot, [x, y, z], "forward", "down", "up"
+//   "bump_at": [0.4, 1.5]   shove forward (a stuck door) at these seconds
+// ---------------------------------------------------------------------------------------------
+const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const lerpAngle = (a, b, k) => a + wrapAngle(b - a) * k;
+const smooth01 = (v) => {
+  const x = Math.max(0, Math.min(1, v));
+  return x * x * (3 - 2 * x);
+};
+
+// Direction of travel smoothed over the corners of a planned path: the chord from a little
+// behind to a little ahead, so a walker rounds a corner instead of snapping to the next leg
+function travelDir(path, d, total, at) {
+  if (path.length < 3) return [at.dx, at.dz];
+  const a = pointOnPath(path, Math.max(0, d - 0.3));
+  const b = pointOnPath(path, Math.min(total, d + 0.4));
+  const cx = b.x - a.x;
+  const cz = b.z - a.z;
+  return Math.hypot(cx, cz) > 0.05 ? [cx, cz] : [at.dx, at.dz];
+}
+
+// A beat value that may change during the beat: "pose": "idle" or [[0, "idle"], [1.2, "present"]]
+// (seconds into the beat). Before the first key the previous beat's value holds.
+const isKeyed = (v) => Array.isArray(v) && Array.isArray(v[0]);
+const lastKeyed = (v) => (isKeyed(v) ? v[v.length - 1][1] : v);
+function keyedAt(v, local, before) {
+  if (!isKeyed(v)) return { cur: v, prev: before, since: local };
+  let i = -1;
+  for (let k = 0; k < v.length; k++) if (local >= v[k][0]) i = k;
+  if (i < 0) return { cur: before, prev: before, since: 99 };
+  return { cur: v[i][1], prev: i > 0 ? v[i - 1][1] : before, since: i > 0 ? local - v[i][0] : local };
+}
+
+function nearestOther(self, list) {
+  const others = list.filter((o) => o !== self && !o.hidden);
+  if (!others.length) return null;
+  return others.reduce((a, b) => (Math.hypot(a.x - self.x, a.z - self.z) <= Math.hypot(b.x - self.x, b.z - self.z) ? a : b));
+}
+
+function targetPoint(spec, self, list) {
+  if (spec == null) return null;
+  if (Array.isArray(spec) && typeof spec[0] === 'number') return spec.length === 2 ? [spec[0], self.headY, spec[1]] : spec;
+  if (typeof spec === 'string') {
+    const o = list.find((q) => q.actor.id === spec && q !== self && !q.hidden);
+    if (o) return [o.x, o.headY - 0.05, o.z];
+    const pt = env?.points?.()[spec];
+    if (pt) return pt;
+  }
+  return null;
+}
+
+function standYaw(st, self, list, fallback) {
+  if (typeof st.face === 'number') return st.face;
+  let tp = targetPoint(st.face_to, self, list);
+  if (!tp) {
+    const n = nearestOther(self, list);
+    tp = n ? [n.x, 0, n.z] : null;
+  }
+  return tp ? Math.atan2(tp[0] - self.x, tp[2] - self.z) : fallback;
+}
+
+function lookKeys(st, local) {
+  const lk = st.look;
+  if (Array.isArray(lk) && Array.isArray(lk[0])) {
+    let spec = lk[0][1];
+    let prevSpec = spec;
+    let since = 99;
+    for (const [t0, sp] of lk) {
+      if (local >= t0) {
+        prevSpec = spec;
+        spec = sp;
+        since = local - t0;
+      }
+    }
+    return { spec, prevSpec, since };
+  }
+  return { spec: lk ?? null, prevSpec: lk ?? null, since: 99 };
+}
+
+const lastLook = (st) => (Array.isArray(st.look) && Array.isArray(st.look[0]) ? st.look[st.look.length - 1][1] : st.look ?? null);
+
+// [yaw relative to the body, pitch] for a look target
+function headAngles(spec, self, yaw, list, speakerId) {
+  if (spec === 'forward') return [0, 0];
+  if (spec === 'down') return [0, -0.45];
+  if (spec === 'up') return [0, 0.55];
+  let tp = null;
+  if (spec == null) {
+    if (self.moving) return [0, 0];
+    const talker = list.find((o) => o !== self && !o.hidden && o.actor.id === speakerId);
+    const n = talker || nearestOther(self, list);
+    tp = n ? [n.x, n.headY - 0.05, n.z] : null;
+  } else {
+    tp = targetPoint(spec, self, list);
+  }
+  if (!tp) return [0, 0];
+  const dx = tp[0] - self.x;
+  const dz = tp[2] - self.z;
+  const rel = wrapAngle(Math.atan2(dx, dz) - yaw);
+  const pitch = Math.atan2(tp[1] - self.headY, Math.max(0.2, Math.hypot(dx, dz)));
+  return [Math.max(-1.55, Math.min(1.55, rel)), Math.max(-0.6, Math.min(0.65, pitch))];
+}
+
+// `cut`: the shot opens with everyone already turned the right way (no half-second swivel)
+function worldPose(p, list, local, speakerId, cut = false) {
+  const { st, prev } = p;
+  const cur = standYaw(st, p, list, p.actor.slot.facing);
+  const from = p.samePrev || cut ? cur : standYaw(prev, p, list, cur);
+  let yaw = lerpAngle(from, cur, smooth01(local / 0.5));
+  if (p.moving) {
+    // walking: turn into the direction of travel, then toward what the beat faces at the end
+    const w = Math.min(1, Math.sin(Math.PI * p.mk) * 2.2);
+    yaw = lerpAngle(yaw, Math.atan2(p.dir[0], p.dir[1]), w);
+  }
+  const { spec, prevSpec, since } = lookKeys(st, local);
+  let [hy, hp] = headAngles(spec, p, yaw, list, speakerId);
+  if (since < 0.32) {
+    const [py, pp] = headAngles(prevSpec, p, yaw, list, speakerId);
+    const k = smooth01(since / 0.32);
+    hy = py + (hy - py) * k;
+    hp = pp + (hp - pp) * k;
+  }
+  const kb = smooth01(local / 0.4);
+  if (kb < 1 && !p.samePrev && !cut) {
+    const [py, pp] = headAngles(lastLook(prev), p, yaw, list, speakerId);
+    hy = py + (hy - py) * kb;
+    hp = pp + (hp - pp) * kb;
+  }
+  return { yaw, lookYaw: hy, lookPitch: hp };
+}
+
+// Shoulder-shove: lean back, slam forward, bounce back (metres along the facing direction)
+function bumpOffset(st, local) {
+  let b = 0;
+  for (const t0 of st.bump_at || []) {
+    const dt = local - t0;
+    if (dt < -0.15 || dt > 0.8) continue;
+    if (dt < 0) b += -0.06 * Math.sin(((dt + 0.15) / 0.15) * (Math.PI / 2));
+    else if (dt < 0.06) b += -0.06 + 0.2 * (dt / 0.06);
+    else b += 0.14 * Math.exp(-(dt - 0.06) * 8);
+  }
+  return b;
+}
+
 function renderAt(timeSec) {
   if (!resolvedBeats.length) return;
   const t = Math.max(0, Math.min(timeSec, totalDuration));
@@ -345,6 +504,7 @@ function renderAt(timeSec) {
   // `"staging": "facing"` (episode): partners turn toward each other and look at each other,
   // close-ups become eyeline shots from the partner's side. Older episodes keep slot facing.
   const facingMode = episodeData?.staging === 'facing';
+  const worldMode = episodeData?.staging === 'world';
   const frozenNow = typeof beat.freeze_at === 'number' && beatLocalTime > beat.freeze_at;
 
   // Pass 1: where everyone stands this frame (eased from the previous beat)
@@ -381,11 +541,14 @@ function renderAt(timeSec) {
     // height: `on_stairs` follows the stairwell steps, otherwise `y` (eased like x/z)
     const py = prev.y || 0;
     const ny = st.y || 0;
-    const y = st.on_stairs ? stairHeight(x) : py + (ny - py) * along;
+    // a set with `heightAt(x, z)` (steps, a stoop) lifts everyone to its ground
+    const ground = env.sets[wantSet].piece.heightAt;
+    const y = ground ? ground(x, at.z) : st.on_stairs ? stairHeight(x) : py + (ny - py) * along;
     return {
       actor,
       st,
       prev,
+      samePrev,
       x,
       y,
       z: at.z,
@@ -393,7 +556,7 @@ function renderAt(timeSec) {
       mk,
       stride: moving ? Math.min(1, Math.min(tw, moveDur - tw) / 0.3) : 0,
       walkDist: along * total,
-      dir: [at.dx, at.dz],
+      dir: samePrev ? [at.dx, at.dz] : travelDir(path, along * total, total, at),
       turn: (prev.turn || 0) + ((st.turn || 0) - (prev.turn || 0)) * turnK,
       hidden: Boolean(st.hidden),
       headY: y + 1.72 * (actor.figure.height || 1),
@@ -438,6 +601,17 @@ function renderAt(timeSec) {
       }
     }
 
+    let lookPitch = 0;
+    if (worldMode) {
+      const wp = worldPose(p, placed, localAnim, activeSpeaker, Boolean(beat.cut));
+      facing = wp.yaw;
+      lookYaw = wp.lookYaw;
+      lookPitch = wp.lookPitch;
+      const b = bumpOffset(st, localAnim);
+      if (b) actor.figure.root.position.set(p.x + Math.sin(facing) * b, p.y, p.z + Math.cos(facing) * b);
+    }
+    p.yaw = facing;
+
     const speaking = activeSpeaker === actor.id && !frozenNow;
     let talkLevel = null;
     if (speaking && activeLine.env?.length) {
@@ -447,21 +621,39 @@ function renderAt(timeSec) {
 
     const clownActive = Boolean(st.clown_nose);
     const prevClown = Boolean(prev.clown_nose);
+    // `"settled": true`: already in the beat's first pose when the shot opens
+    const firstPose = isKeyed(st.pose) ? st.pose[0][1] : st.pose;
+    const pk = keyedAt(st.pose, localAnim, (st.settled ? firstPose : lastKeyed(prev.pose)) || actor.defaultPose);
+    const hk = keyedAt(st.hold, localAnim, lastKeyed(prev.hold) || null);
+    // `"grab": {"from": 2.0, "to": 2.75, "r": "window_handle"}`: that hand (r / l) stays on the
+    // set's grip point, moving with it, until `to`. A prop must be held before it moves or breaks.
+    let grab = null;
+    if (st.grab) {
+      const ease = (k) => ((k = Math.max(0, Math.min(1, k))), k * k * (3 - 2 * k));
+      const w = ease((localAnim - st.grab.from) / (st.grab.ease || 0.3)) * (1 - ease((localAnim - st.grab.to) / 0.12));
+      const grips = env?.grips?.(beat, localAnim) || {};
+      if (w > 0) {
+        grab = {};
+        for (const h of ['r', 'l']) if (grips[st.grab[h]]) grab[h] = { at: grips[st.grab[h]], w };
+      }
+    }
     actor.figure.update({
       timeSec: tAnim,
-      pose: st.pose || actor.defaultPose,
-      prevPose: prev.pose || actor.defaultPose,
-      blend: localAnim / 0.35,
-      emotion: st.emotion || 'happy',
+      pose: pk.cur || actor.defaultPose,
+      prevPose: pk.prev || actor.defaultPose,
+      blend: pk.since / 0.35,
+      emotion: keyedAt(st.emotion, localAnim, lastKeyed(prev.emotion)).cur || 'happy',
       speaking,
       talkLevel,
       clownNoseTime: clownActive ? (prevClown ? 1.0 : localAnim) : -1,
       facingY: facing,
       lookYaw,
-      poseAge: localAnim,
+      lookPitch,
+      poseAge: pk.since,
       walking: p.stride,
-      walkPhase: facingMode ? (p.walkDist / 0.17) * Math.PI : null,
-      hold: st.hold || null,
+      walkPhase: facingMode || worldMode ? (p.walkDist / 0.17) * Math.PI : null,
+      hold: hk.cur || null,
+      grab,
       mask: Boolean(st.mask),
       ...wornStack(st, 'layers', localAnim),
       ...wornStack(st, 'hats', localAnim),
@@ -473,6 +665,7 @@ function renderAt(timeSec) {
     beatLocalTime: localAnim,
     mood: beat.mood || 'neutral',
     props: beat.props || [],
+    beat,
   });
 
   const camLocal = typeof beat.freeze_at === 'number' ? localAnim : beatLocalTime;
@@ -485,6 +678,10 @@ function renderAt(timeSec) {
             .map((p) => ({ id: p.actor.id, slot: p.actor.slotName, x: p.x, y: p.y, z: p.z, headY: p.headY })),
         }
       : null,
+    world: placed
+      .filter((p) => !p.hidden)
+      .map((p) => ({ id: p.actor.id, x: p.x, y: p.y, z: p.z, headY: p.headY, yaw: p.yaw ?? 0 })),
+    beatDuration: beat.duration,
     preset: beat.camera || 'two_shot',
     prevPreset: setChanged ? beat.camera || 'two_shot' : prevBeat.camera || 'two_shot',
     beatLocalTime: camLocal,
@@ -514,6 +711,18 @@ window.__loadResolvedTimeline = (resolvedJson) => {
 window.__renderAt = (t) => {
   renderAt(t);
 };
+
+// QA: scene handles for probing lights and materials from a test page
+window.__debugScene = () => ({ scene, camera, keyLight, renderer, THREE });
+
+// QA: where each character stands and which way it faces (after the last __renderAt)
+window.__debugActors = () =>
+  actors.map((a) => ({
+    id: a.id,
+    x: +a.figure.root.position.x.toFixed(3),
+    z: +a.figure.root.position.z.toFixed(3),
+    yaw: +a.figure.root.rotation.y.toFixed(3),
+  }));
 
 window.__setSafezone = (visible) => {
   document.getElementById('safezone-overlay')?.classList.toggle('visible', Boolean(visible));
