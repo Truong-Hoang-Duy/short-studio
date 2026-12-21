@@ -1,17 +1,29 @@
 {
   "id": "s04-qua-can-2-ky",
-  "title": "Vali quá cân 2 ký ở sân bay và màn mặc 3 áo khoác",
+  "title": "Mặc 3 áo khoác để né phí quá cân và cái kết ở cửa an ninh",
   "hud_mode": "story",
-  "facing": true,
+  "staging": "world",
   "name_tags": false,
-  "set": "airport",
+  "set": "airport_checkin",
   "music": "upbeat",
+  "_production": {
+    "status": "Sẵn sàng đăng. Video xuất 2026-12-21 (68,8 giây). Cảnh mở đầu (zip) ở phòng ngủ vn_bedroom, fade_out sang fade_in vào quầy làm thủ tục. Cảnh cuối tách làm hai: ending giữ lời thoại, outro không lời mang thẻ từ vựng và câu hỏi.",
+    "built": [
+      "sets airport_checkin and airport_security (engine/airport.js, items in engine/airportItems.js)",
+      "looks airline_agent (Grace) and security_officer",
+      "props bag_floor (+ bag_zip), bag_on_scale (+ bag_on_scale_at lift), bag_open, bag_take_noodles, noodles_gone; trays (keyed count, trays move on into the x-ray)",
+      "holds boarding_pass, noodles, tray, jacket_pile; poses sit_zip, lift, carry_pile",
+      "layers_off / hats_off (dressing motion played backwards); restart (start again from 'from' after a cut)",
+      "sfx zip, rustle, sigh (scripts/sfx_synth.py)"
+    ],
+    "engine_todo": []
+  },
   "cast": {
     "minh": {
       "name": "Minh",
       "gender": "male",
       "look": "learner",
-      "slot": "left",
+      "slot": "origin",
       "voice": {
         "en": {
           "voice": "en-US-AndrewNeural",
@@ -21,161 +33,459 @@
       }
     },
     "agent": {
-      "name": "Nhân viên",
+      "name": "Grace",
       "gender": "female",
-      "look": "checkin_agent",
-      "slot": "right",
+      "look": "airline_agent",
+      "slot": "origin",
       "voice": {
         "en": {
-          "voice": "en-US-AvaNeural",
-          "rate": "+0%"
+          "voice": "en-US-EmmaNeural",
+          "rate": "+2%"
         },
         "kokoro": "af_heart"
       }
+    },
+    "officer": {
+      "name": "Officer",
+      "gender": "male",
+      "look": "security_officer",
+      "slot": "origin",
+      "voice": {
+        "en": {
+          "voice": "en-US-ChristopherNeural",
+          "rate": "-4%",
+          "pitch": "-6Hz"
+        },
+        "kokoro": "am_michael"
+      }
+    },
+    "guest_a": {
+      "name": "Khách 1",
+      "gender": "male",
+      "look": "tourist_m",
+      "slot": "origin"
+    },
+    "guest_b": {
+      "name": "Khách 2",
+      "gender": "female",
+      "look": "tourist_f",
+      "slot": "origin"
+    },
+    "guest_c": {
+      "name": "Khách 3",
+      "gender": "female",
+      "look": "seoul_tourist",
+      "slot": "origin"
     }
   },
   "beats": [
     {
-      "id": "hook",
-      "camera": {
-        "pos": [
-          0.0,
-          2.0,
-          7.4
-        ],
-        "target": [
-          0.03,
-          1.4,
-          -0.1
-        ],
-        "drift": [
-          0.12,
-          0.0,
-          -0.3
-        ],
-        "fov": 42
-      },
-      "lead_pad": 0.12,
-      "tail_pad": 0.24,
-      "props": [
-        "checkin"
-      ],
-      "minh": {
-        "pose": "idle",
-        "hold": "suitcase",
-        "emotion": "happy"
-      },
-      "agent": {
-        "pose": "idle",
-        "emotion": "happy"
-      },
+      "id": "zip",
+      "cut": true,
       "voice_lines": [
         {
           "speaker": "minh",
           "lang": "en",
-          "text": "My suitcase is full of gifts for my family. What could go wrong?",
-          "translation": "Vali của mình đầy quà cho cả nhà. Chắc không có vấn đề gì đâu nhỉ?"
+          "text": "Gifts for the whole family. It'll be fine!",
+          "translation": "Quà cho cả nhà. Chắc không sao đâu!"
         }
       ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              -2.45,
+              1.55,
+              3.6
+            ],
+            "target": [
+              -0.2,
+              0.92,
+              0.4
+            ],
+            "fov": 57
+          },
+          {
+            "p": 0.72,
+            "ease": "smooth",
+            "pos": [
+              -2.3,
+              1.52,
+              3.35
+            ],
+            "target": [
+              -0.2,
+              0.94,
+              0.4
+            ],
+            "fov": 55
+          },
+          {
+            "p": 1,
+            "ease": "smooth",
+            "pos": [
+              -2.2,
+              1.6,
+              3.2
+            ],
+            "target": [
+              -0.75,
+              1.85,
+              -2.2
+            ],
+            "fov": 52
+          }
+        ]
+      },
+      "lead_pad": 0.4,
+      "tail_pad": 1.0,
+      "fx": [
+        "fade_out"
+      ],
+      "hook_banner": "Vali quá cân ở sân bay",
+      "sfx": [
+        {
+          "name": "crickets",
+          "offset": 0.0,
+          "volume": 0.12
+        },
+        {
+          "name": "zip",
+          "offset": 0.4,
+          "volume": 0.5
+        },
+        {
+          "name": "boing",
+          "offset": 1.95,
+          "volume": 0.35
+        }
+      ],
+      "minh": {
+        "x": -0.45,
+        "z": 0.35,
+        "face": 0.5,
+        "look": [
+          [
+            0,
+            "down"
+          ],
+          [
+            2.0,
+            "forward"
+          ]
+        ],
+        "emotion": [
+          [
+            0,
+            "awkward"
+          ],
+          [
+            2.0,
+            "happy"
+          ]
+        ],
+        "pose": "sit_zip",
+        "grab": {
+          "from": 0.15,
+          "to": 2.05,
+          "r": "zip_pull",
+          "l": "bag_press"
+        }
+      },
+      "set": "vn_bedroom",
+      "bag_zip": [
+        0.35,
+        1.9
+      ],
+      "agent": {
+        "hidden": true
+      },
+      "officer": {
+        "hidden": true
+      },
+      "guest_a": {
+        "hidden": true
+      },
+      "guest_b": {
+        "hidden": true
+      },
+      "guest_c": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "next",
       "cut": true,
-      "min_duration": 3.6,
-      "hook_banner": "Vali quá cân 2 ký",
-      "location": [
-        "Sân bay",
-        "Quầy làm thủ tục"
+      "voice_lines": [
+        {
+          "speaker": "agent",
+          "lang": "en",
+          "text": "Next, please! Bag on the scale, please.",
+          "translation": "Mời người tiếp theo! Anh đặt vali lên cân giúp tôi."
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              0.45,
+              1.95,
+              0.55
+            ],
+            "target": [
+              -0.2,
+              3.2,
+              -3.4
+            ],
+            "fov": 50
+          },
+          {
+            "at": 1.15,
+            "move": 0.95,
+            "ease": "smooth",
+            "pos": [
+              0.45,
+              1.95,
+              0.55
+            ],
+            "target": {
+              "actor": "agent",
+              "offset": [
+                0,
+                -0.4,
+                0
+              ]
+            },
+            "fov": 48
+          },
+          {
+            "at": 2.0,
+            "pos": [
+              0.42,
+              1.94,
+              0.5
+            ],
+            "target": {
+              "actor": "agent",
+              "offset": [
+                0,
+                -0.38,
+                0
+              ]
+            },
+            "fov": 46
+          },
+          {
+            "at": 2.05,
+            "move": 0.01,
+            "pos": [
+              -3.9,
+              1.8,
+              0.35
+            ],
+            "target": [
+              -1.4,
+              1.0,
+              -0.95
+            ],
+            "fov": 54
+          },
+          {
+            "p": 1,
+            "pos": [
+              -3.8,
+              1.78,
+              0.3
+            ],
+            "target": [
+              -1.4,
+              0.98,
+              -1.0
+            ],
+            "fov": 52
+          }
+        ]
+      },
+      "lead_pad": 1.3,
+      "tail_pad": 0.35,
+      "fx": [
+        "fade_in"
       ],
       "sfx": [
         {
           "name": "plane",
           "offset": 0.0,
-          "volume": 0.25
-        }
-      ]
-    },
-    {
-      "id": "scale_please",
-      "camera": {
-        "pos": [
-          1.3,
-          1.8,
-          5.4
-        ],
-        "target": [
-          0.74,
-          1.6,
-          -0.14
-        ],
-        "drift": [
-          -0.05,
-          0.0,
-          -0.18
-        ],
-        "fov": 34
-      },
-      "lead_pad": 0.12,
-      "tail_pad": 0.24,
-      "props": [
-        "checkin"
-      ],
-      "minh": {
-        "pose": "idle",
-        "hold": "suitcase",
-        "emotion": "happy"
-      },
-      "agent": {
-        "pose": "confident_talk",
-        "emotion": "happy"
-      },
-      "voice_lines": [
+          "volume": 0.3
+        },
         {
-          "speaker": "agent",
-          "lang": "en",
-          "text": "Good morning! Please put your bag on the scale.",
-          "translation": "Chào buổi sáng! Anh đặt vali lên cân giúp tôi nhé."
+          "name": "thud",
+          "offset": 3.58,
+          "volume": 0.5
         }
-      ]
+      ],
+      "agent": {
+        "x": -0.2,
+        "z": -2.2,
+        "face": 0,
+        "look": "minh",
+        "emotion": "happy",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            1.2,
+            "wave"
+          ],
+          [
+            2.0,
+            "present"
+          ]
+        ]
+      },
+      "minh": {
+        "x": -1.2,
+        "z": -0.8,
+        "from": {
+          "x": -1.2,
+          "z": -0.8
+        },
+        "restart": true,
+        "face": -2.55,
+        "look": [
+          [
+            0,
+            "agent"
+          ],
+          [
+            2.6,
+            "bag"
+          ]
+        ],
+        "emotion": "happy",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            2.75,
+            "lift"
+          ],
+          [
+            3.75,
+            "idle"
+          ]
+        ],
+        "grab": {
+          "from": 2.85,
+          "to": 3.7,
+          "r": "bag_handle",
+          "l": "bag_side"
+        }
+      },
+      "props": [
+        "bag_on_scale"
+      ],
+      "bag_on_scale_at": 3.55,
+      "guest_a": {
+        "x": -0.4,
+        "z": 0.75,
+        "from": {
+          "x": -0.5,
+          "z": 1.35
+        },
+        "start": 2.0,
+        "speed": 0.9,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -0.55,
+        "z": 1.8,
+        "from": {
+          "x": -0.55,
+          "z": 3.2
+        },
+        "speed": 0.9,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": -0.4,
+        "z": 2.85,
+        "from": {
+          "x": -0.4,
+          "z": 4.25
+        },
+        "speed": 0.9,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "officer": {
+        "hidden": true
+      }
     },
     {
       "id": "weigh",
-      "camera": {
-        "pos": [
-          0.0,
-          2.0,
-          7.4
-        ],
-        "target": [
-          0.03,
-          1.4,
-          -0.1
-        ],
-        "drift": [
-          0.12,
-          0.0,
-          -0.3
-        ],
-        "fov": 42
-      },
-      "lead_pad": 0.12,
-      "tail_pad": 0.24,
-      "props": [
-        "checkin",
-        "bag_on_scale"
-      ],
-      "minh": {
-        "pose": "idle",
-        "emotion": "neutral"
-      },
-      "agent": {
-        "pose": "point_up",
-        "emotion": "neutral"
-      },
+      "cut": true,
       "voice_lines": [
         {
           "speaker": "agent",
           "lang": "en",
-          "text": "Your bag is twenty-five kilos. The limit is twenty-three.",
-          "translation": "Vali của anh nặng 25 ký. Giới hạn là 23 ký."
+          "at": 1.2,
+          "text": "Twenty-five kilos. The limit is twenty-three.",
+          "translation": "25 ký. Giới hạn là 23 ký."
         }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              -3.9,
+              1.85,
+              -0.75
+            ],
+            "target": [
+              -1.6,
+              1.4,
+              -1.42
+            ],
+            "fov": 56
+          },
+          {
+            "p": 1,
+            "pos": [
+              -3.8,
+              1.83,
+              -0.76
+            ],
+            "target": [
+              -1.6,
+              1.38,
+              -1.42
+            ],
+            "fov": 52
+          }
+        ]
+      },
+      "lead_pad": 0.9,
+      "tail_pad": 0.3,
+      "props": [
+        "bag_on_scale"
       ],
       "scale_screen": {
         "from": 0,
@@ -186,572 +496,2369 @@
       "sfx": [
         {
           "name": "buzzer",
-          "offset": 1.2,
-          "volume": 0.35
+          "offset": 1.05,
+          "volume": 0.45
         }
       ],
-      "min_duration": 3.4
+      "agent": {
+        "x": -0.2,
+        "z": -2.2,
+        "face": 0,
+        "look": [
+          [
+            0,
+            "scale_screen"
+          ],
+          [
+            1.2,
+            "minh"
+          ]
+        ],
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "minh": {
+        "x": -1.2,
+        "z": -0.8,
+        "face": -2.55,
+        "look": [
+          [
+            0,
+            "scale_screen"
+          ],
+          [
+            1.6,
+            "agent"
+          ]
+        ],
+        "emotion": [
+          [
+            0,
+            "happy"
+          ],
+          [
+            1.1,
+            "awkward"
+          ]
+        ],
+        "pose": "idle"
+      },
+      "guest_a": {
+        "x": -0.4,
+        "z": 0.75,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -0.55,
+        "z": 1.8,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": -0.4,
+        "z": 2.85,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "officer": {
+        "hidden": true
+      }
     },
     {
       "id": "fee",
-      "camera": {
-        "pos": [
-          1.3,
-          1.8,
-          5.4
-        ],
-        "target": [
-          0.74,
-          1.6,
-          -0.14
-        ],
-        "drift": [
-          -0.05,
-          0.0,
-          -0.18
-        ],
-        "fov": 34
-      },
-      "lead_pad": 0.12,
-      "tail_pad": 0.24,
-      "props": [
-        "checkin",
-        "bag_on_scale"
-      ],
-      "minh": {
-        "pose": "idle",
-        "emotion": "neutral"
-      },
-      "agent": {
-        "pose": "confident_talk",
-        "emotion": "happy"
-      },
+      "cut": true,
       "voice_lines": [
         {
           "speaker": "agent",
           "lang": "en",
-          "text": "That will be fifty dollars for the extra weight.",
-          "translation": "Phần cân dư sẽ tính phí 50 đô ạ."
+          "text": "That's a fifty-dollar overweight fee.",
+          "translation": "Phí quá cân là 50 đô ạ."
         }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              0.45,
+              1.95,
+              0.55
+            ],
+            "target": {
+              "actor": "agent",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 48
+          },
+          {
+            "p": 1,
+            "pos": [
+              0.42,
+              1.94,
+              0.5
+            ],
+            "target": {
+              "actor": "agent",
+              "offset": [
+                0,
+                -0.27,
+                0
+              ]
+            },
+            "fov": 44
+          }
+        ]
+      },
+      "lead_pad": 0.2,
+      "tail_pad": 0.3,
+      "props": [
+        "bag_on_scale"
       ],
       "scale_screen": {
         "kg": 25.0,
         "limit": 23,
         "keep": true
+      },
+      "agent": {
+        "x": -0.2,
+        "z": -2.2,
+        "face": 0,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "confident_talk"
+      },
+      "minh": {
+        "x": -1.2,
+        "z": -0.8,
+        "face": 2.6,
+        "look": "agent",
+        "emotion": "awkward",
+        "pose": "idle"
+      },
+      "guest_a": {
+        "x": -0.4,
+        "z": 0.75,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -0.55,
+        "z": 1.8,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": -0.4,
+        "z": 2.85,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "officer": {
+        "hidden": true
       }
     },
     {
       "id": "shock",
-      "camera": {
-        "pos": [
-          -1.25,
-          1.8,
-          5.4
-        ],
-        "target": [
-          -0.68,
-          1.6,
-          -0.08
-        ],
-        "drift": [
-          0.05,
-          0.0,
-          -0.18
-        ],
-        "fov": 34
-      },
-      "lead_pad": 0.12,
-      "tail_pad": 0.24,
-      "props": [
-        "checkin",
-        "bag_on_scale"
-      ],
-      "minh": {
-        "pose": "shocked",
-        "emotion": "shocked"
-      },
-      "agent": {
-        "pose": "idle",
-        "emotion": "happy"
-      },
+      "cut": true,
       "voice_lines": [
         {
           "speaker": "minh",
           "lang": "en",
-          "text": "Fifty dollars for two kilos? That's more than my lunch for a week!",
-          "translation": "50 đô cho 2 ký sao? Bằng tiền ăn trưa cả tuần của em luôn!"
+          "text": "Fifty dollars? For two kilos?!",
+          "translation": "50 đô? Cho có 2 ký?!"
         }
       ],
-      "scale_screen": {
-        "kg": 25.0,
-        "limit": 23,
-        "keep": true
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              -1.85,
+              2.05,
+              -3.25
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.45,
+                0
+              ]
+            },
+            "fov": 56
+          },
+          {
+            "p": 1,
+            "pos": [
+              -1.82,
+              2.03,
+              -3.2
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.42,
+                0
+              ]
+            },
+            "fov": 52
+          }
+        ]
       },
-      "music": "none",
+      "lead_pad": 0.15,
+      "tail_pad": 0.3,
+      "props": [
+        "bag_on_scale"
+      ],
       "sfx": [
         {
           "name": "record_scratch",
           "offset": 0.02,
           "volume": 0.4
         }
-      ]
+      ],
+      "agent": {
+        "x": -0.2,
+        "z": -2.2,
+        "face": 0,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "minh": {
+        "x": -1.2,
+        "z": -0.8,
+        "face": 2.6,
+        "look": "agent",
+        "emotion": "shocked",
+        "pose": "shocked"
+      },
+      "guest_a": {
+        "x": -0.4,
+        "z": 0.75,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "blank",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            0.5,
+            "peek_left"
+          ]
+        ]
+      },
+      "guest_b": {
+        "x": -0.55,
+        "z": 1.8,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "blank",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            0.65,
+            "peek_right"
+          ]
+        ]
+      },
+      "guest_c": {
+        "x": -0.4,
+        "z": 2.85,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "blank",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            0.8,
+            "peek_left"
+          ]
+        ]
+      },
+      "officer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "options",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "agent",
+          "lang": "en",
+          "text": "Or you can take some things out.",
+          "translation": "Hoặc anh lấy bớt đồ ra."
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              0.45,
+              1.95,
+              0.55
+            ],
+            "target": {
+              "actor": "agent",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 48
+          },
+          {
+            "p": 1,
+            "pos": [
+              0.42,
+              1.94,
+              0.5
+            ],
+            "target": {
+              "actor": "agent",
+              "offset": [
+                0,
+                -0.27,
+                0
+              ]
+            },
+            "fov": 45
+          }
+        ]
+      },
+      "lead_pad": 0.2,
+      "tail_pad": 0.3,
+      "props": [
+        "bag_on_scale"
+      ],
+      "agent": {
+        "x": -0.2,
+        "z": -2.2,
+        "face": 0,
+        "look": "minh",
+        "emotion": "happy",
+        "pose": "present"
+      },
+      "minh": {
+        "x": -1.2,
+        "z": -0.8,
+        "face": 2.6,
+        "look": "agent",
+        "emotion": "confused",
+        "pose": "idle"
+      },
+      "guest_a": {
+        "x": -0.4,
+        "z": 0.75,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -0.55,
+        "z": 1.8,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": -0.4,
+        "z": 2.85,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "officer": {
+        "hidden": true
+      }
     },
     {
       "id": "one_minute",
-      "camera": {
-        "pos": [
-          -1.25,
-          1.8,
-          5.4
-        ],
-        "target": [
-          -0.68,
-          1.6,
-          -0.08
-        ],
-        "drift": [
-          0.05,
-          0.0,
-          -0.18
-        ],
-        "fov": 34
-      },
-      "lead_pad": 0.12,
-      "tail_pad": 0.24,
-      "props": [
-        "checkin",
-        "bag_on_scale"
-      ],
-      "minh": {
-        "pose": "hand_on_heart",
-        "emotion": "neutral"
-      },
-      "agent": {
-        "pose": "idle",
-        "emotion": "happy"
-      },
+      "cut": true,
       "voice_lines": [
         {
           "speaker": "minh",
           "lang": "en",
-          "text": "Could you give me one minute, please?",
-          "translation": "Chị cho em xin một phút được không ạ?"
+          "text": "Give me one minute!",
+          "translation": "Cho em một phút!"
         }
       ],
-      "scale_screen": {
-        "kg": 25.0,
-        "limit": 23,
-        "keep": true
-      },
-      "music": "none"
-    },
-    {
-      "id": "take_time",
       "camera": {
-        "pos": [
-          1.3,
-          1.8,
-          5.4
-        ],
-        "target": [
-          0.74,
-          1.6,
-          -0.14
-        ],
-        "drift": [
-          -0.05,
-          0.0,
-          -0.18
-        ],
-        "fov": 34
-      },
-      "lead_pad": 0.12,
-      "tail_pad": 0.24,
-      "props": [
-        "checkin",
-        "bag_on_scale"
-      ],
-      "minh": {
-        "pose": "idle",
-        "emotion": "neutral"
-      },
-      "agent": {
-        "pose": "examiner_listen",
-        "emotion": "happy"
-      },
-      "voice_lines": [
-        {
-          "speaker": "agent",
-          "lang": "en",
-          "text": "Of course. Take your time.",
-          "translation": "Dạ được ạ. Anh cứ từ từ."
-        }
-      ],
-      "scale_screen": {
-        "kg": 25.0,
-        "limit": 23,
-        "keep": true
-      },
-      "music": "none"
-    },
-    {
-      "id": "jackets",
-      "camera": {
-        "pos": [
-          0.0,
-          2.0,
-          7.4
-        ],
-        "target": [
-          0.03,
-          1.4,
-          -0.1
-        ],
-        "drift": [
-          0.12,
-          0.0,
-          -0.3
-        ],
-        "fov": 42
-      },
-      "lead_pad": 0.12,
-      "tail_pad": 0.24,
-      "props": [
-        "checkin",
-        "bag_on_scale"
-      ],
-      "minh": {
-        "pose": "confident_talk",
-        "emotion": "happy",
-        "layers_at": [
-          0.55,
-          1.45,
-          2.35
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              -1.85,
+              2.05,
+              -3.25
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.42,
+                0
+              ]
+            },
+            "fov": 52
+          },
+          {
+            "p": 1,
+            "pos": [
+              -1.82,
+              2.03,
+              -3.2
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.38,
+                0
+              ]
+            },
+            "fov": 48
+          }
         ]
       },
-      "agent": {
-        "pose": "idle",
-        "emotion": "happy"
-      },
-      "voice_lines": [
-        {
-          "speaker": "minh",
-          "lang": "en",
-          "text": "One jacket, two jackets, three jackets…",
-          "translation": "Một áo khoác, hai áo khoác, ba áo khoác…"
-        }
-      ],
-      "scale_screen": {
-        "kg": 25.0,
-        "limit": 23,
-        "keep": true,
-        "steps": [
-          [
-            0.55,
-            24.4
-          ],
-          [
-            1.45,
-            23.8
-          ],
-          [
-            2.35,
-            23.2
-          ]
-        ]
-      },
-      "music": "upbeat",
-      "min_duration": 3.6,
-      "sfx": [
-        {
-          "name": "whoosh",
-          "offset": 0.5,
-          "volume": 0.5
-        },
-        {
-          "name": "whoosh",
-          "offset": 1.4,
-          "volume": 0.5
-        },
-        {
-          "name": "whoosh",
-          "offset": 2.3,
-          "volume": 0.5
-        }
-      ]
-    },
-    {
-      "id": "hats",
-      "camera": {
-        "pos": [
-          0.0,
-          2.0,
-          7.4
-        ],
-        "target": [
-          0.03,
-          1.4,
-          -0.1
-        ],
-        "drift": [
-          0.12,
-          0.0,
-          -0.3
-        ],
-        "fov": 42
-      },
-      "lead_pad": 0.12,
-      "tail_pad": 0.24,
+      "lead_pad": 0.15,
+      "tail_pad": 0.25,
       "props": [
-        "checkin",
         "bag_on_scale"
       ],
-      "minh": {
-        "pose": "point_up",
-        "emotion": "happy",
-        "layers": 3,
-        "hats_at": [
-          0.35,
-          0.95
-        ]
-      },
-      "agent": {
-        "pose": "idle",
-        "emotion": "happy"
-      },
-      "voice_lines": [
-        {
-          "speaker": "minh",
-          "lang": "en",
-          "text": "…and two hats. Please check again!",
-          "translation": "…và thêm hai cái mũ. Chị cân lại giúp em nhé!"
-        }
-      ],
-      "scale_screen": {
-        "kg": 23.2,
-        "limit": 23,
-        "keep": true,
-        "steps": [
-          [
-            0.35,
-            23.1
-          ],
-          [
-            0.95,
-            23.0
-          ]
-        ]
-      },
-      "sfx": [
-        {
-          "name": "pop",
-          "offset": 0.33,
-          "volume": 0.55
-        },
-        {
-          "name": "pop",
-          "offset": 0.93,
-          "volume": 0.55
-        }
-      ]
-    },
-    {
-      "id": "all_set",
-      "camera": {
-        "pos": [
-          1.3,
-          1.8,
-          5.4
-        ],
-        "target": [
-          0.74,
-          1.6,
-          -0.14
-        ],
-        "drift": [
-          -0.05,
-          0.0,
-          -0.18
-        ],
-        "fov": 34
-      },
-      "lead_pad": 0.12,
-      "tail_pad": 0.24,
-      "props": [
-        "checkin",
-        "bag_on_scale"
-      ],
-      "minh": {
-        "pose": "idle",
-        "emotion": "happy",
-        "layers": 3,
-        "hats": 2
-      },
-      "agent": {
-        "pose": "give",
-        "hold": "passport",
-        "emotion": "happy"
-      },
-      "voice_lines": [
-        {
-          "speaker": "agent",
-          "lang": "en",
-          "text": "Twenty-three kilos exactly. You're all set!",
-          "translation": "Đúng 23 ký. Xong rồi anh nhé!"
-        }
-      ],
-      "scale_screen": {
-        "kg": 23.0,
-        "limit": 23,
-        "keep": true
-      },
       "sfx": [
         {
           "name": "ding",
           "offset": 0.1,
-          "volume": 0.45
+          "volume": 0.35
         }
-      ]
+      ],
+      "agent": {
+        "x": -0.2,
+        "z": -2.2,
+        "face": 0,
+        "look": "minh",
+        "emotion": "happy",
+        "pose": "idle"
+      },
+      "minh": {
+        "x": -1.2,
+        "z": -0.8,
+        "face": 2.6,
+        "look": "agent",
+        "emotion": "eureka",
+        "pose": "point_up"
+      },
+      "guest_a": {
+        "x": -0.4,
+        "z": 0.75,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -0.55,
+        "z": 1.8,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": -0.4,
+        "z": 2.85,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "officer": {
+        "hidden": true
+      }
     },
     {
-      "id": "gate",
-      "camera": {
-        "pos": [
-          1.3,
-          1.8,
-          5.4
-        ],
-        "target": [
-          0.74,
-          1.6,
-          -0.14
-        ],
-        "drift": [
-          -0.05,
-          0.0,
-          -0.18
-        ],
-        "fov": 34
-      },
-      "lead_pad": 0.12,
-      "tail_pad": 0.24,
-      "props": [
-        "checkin"
+      "id": "jackets",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "at": 3.0,
+          "text": "One jacket…",
+          "translation": "Một áo…"
+        },
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "at": 5.85,
+          "text": "two jackets…",
+          "translation": "hai áo…"
+        },
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "at": 7.9,
+          "text": "three!",
+          "translation": "ba áo!"
+        }
       ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              1.35,
+              1.85,
+              0.65
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.55,
+                0
+              ]
+            },
+            "fov": 54
+          },
+          {
+            "at": 6.6,
+            "pos": [
+              1.25,
+              1.82,
+              0.55
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.55,
+                0
+              ]
+            },
+            "fov": 52
+          },
+          {
+            "at": 6.65,
+            "move": 0.01,
+            "pos": [
+              -1.85,
+              2.2,
+              -3.25
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.55,
+                0
+              ]
+            },
+            "fov": 58
+          },
+          {
+            "p": 1,
+            "pos": [
+              -1.8,
+              2.15,
+              -3.15
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.5,
+                0
+              ]
+            },
+            "fov": 55
+          }
+        ]
+      },
+      "music": "upbeat",
+      "min_duration": 8.9,
+      "lead_pad": 0.2,
+      "tail_pad": 0.4,
+      "props": [
+        "bag_on_scale",
+        "bag_open"
+      ],
+      "sfx": [
+        {
+          "name": "zip",
+          "offset": 3.15,
+          "volume": 0.4
+        },
+        {
+          "name": "zip",
+          "offset": 5.95,
+          "volume": 0.45
+        },
+        {
+          "name": "zip",
+          "offset": 7.95,
+          "volume": 0.5
+        }
+      ],
+      "agent": {
+        "x": -0.2,
+        "z": -2.2,
+        "face": 0,
+        "look": "minh",
+        "emotion": [
+          [
+            0,
+            "happy"
+          ],
+          [
+            5.5,
+            "blank"
+          ]
+        ],
+        "pose": "idle"
+      },
       "minh": {
+        "x": -1.2,
+        "z": -0.8,
+        "face": [
+          [
+            0,
+            1.1
+          ],
+          [
+            6.1,
+            2.6
+          ]
+        ],
+        "look": [
+          [
+            0,
+            "forward"
+          ],
+          [
+            6.1,
+            "agent"
+          ]
+        ],
+        "emotion": [
+          [
+            0,
+            "happy"
+          ],
+          [
+            6.6,
+            "proud"
+          ]
+        ],
         "pose": "idle",
-        "emotion": "happy",
+        "layers_on": [
+          [
+            0.4,
+            3.4
+          ],
+          [
+            4.0,
+            2.5
+          ],
+          [
+            6.7,
+            1.6
+          ]
+        ]
+      },
+      "guest_a": {
+        "x": -0.4,
+        "z": 0.75,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "blank",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            3.5,
+            "peek_left"
+          ]
+        ]
+      },
+      "guest_b": {
+        "x": -0.55,
+        "z": 1.8,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "blank",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            3.9,
+            "peek_right"
+          ]
+        ]
+      },
+      "guest_c": {
+        "x": -0.4,
+        "z": 2.85,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "blank",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            4.3,
+            "peek_left"
+          ]
+        ]
+      },
+      "officer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "hats",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "at": 3.2,
+          "text": "And two hats. Check again, please!",
+          "translation": "Thêm hai cái mũ. Chị cân lại giúp em!"
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              1.25,
+              1.9,
+              0.55
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.4,
+                0
+              ]
+            },
+            "fov": 50
+          },
+          {
+            "at": 3.0,
+            "pos": [
+              1.2,
+              1.9,
+              0.5
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.38,
+                0
+              ]
+            },
+            "fov": 48
+          },
+          {
+            "at": 3.05,
+            "move": 0.01,
+            "pos": [
+              -1.85,
+              2.05,
+              -3.25
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.42,
+                0
+              ]
+            },
+            "fov": 52
+          },
+          {
+            "p": 1,
+            "pos": [
+              -1.82,
+              2.03,
+              -3.2
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.38,
+                0
+              ]
+            },
+            "fov": 48
+          }
+        ]
+      },
+      "lead_pad": 0.1,
+      "tail_pad": 0.3,
+      "props": [
+        "bag_on_scale",
+        "bag_open"
+      ],
+      "sfx": [
+        {
+          "name": "pop",
+          "offset": 0.9,
+          "volume": 0.35
+        },
+        {
+          "name": "pop",
+          "offset": 2.2,
+          "volume": 0.35
+        }
+      ],
+      "agent": {
+        "x": -0.2,
+        "z": -2.2,
+        "face": 0,
+        "look": "minh",
+        "emotion": "blank",
+        "pose": "idle"
+      },
+      "minh": {
+        "x": -1.2,
+        "z": -0.8,
+        "face": [
+          [
+            0,
+            1.1
+          ],
+          [
+            2.9,
+            2.6
+          ]
+        ],
+        "look": [
+          [
+            0,
+            "forward"
+          ],
+          [
+            2.9,
+            "agent"
+          ]
+        ],
+        "emotion": [
+          [
+            0,
+            "awkward"
+          ],
+          [
+            3.1,
+            "proud"
+          ]
+        ],
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            3.2,
+            "point_up"
+          ]
+        ],
+        "layers": 3,
+        "hats_on": [
+          [
+            0.2,
+            1.3
+          ],
+          [
+            1.6,
+            1.15
+          ]
+        ]
+      },
+      "guest_a": {
+        "x": -0.4,
+        "z": 0.75,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "blank",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -0.55,
+        "z": 1.8,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "blank",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": -0.4,
+        "z": 2.85,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "blank",
+        "pose": "idle"
+      },
+      "officer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "point_two",
+      "cut": true,
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              -3.05,
+              1.7,
+              -0.05
+            ],
+            "target": [
+              -1.7,
+              1.0,
+              -1.15
+            ],
+            "fov": 44
+          },
+          {
+            "at": 1.0,
+            "pos": [
+              -3.0,
+              1.69,
+              -0.08
+            ],
+            "target": [
+              -1.7,
+              0.98,
+              -1.15
+            ],
+            "fov": 40
+          },
+          {
+            "at": 1.05,
+            "move": 0.01,
+            "pos": [
+              -1.85,
+              2.05,
+              -3.25
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.35,
+                0
+              ]
+            },
+            "fov": 52
+          },
+          {
+            "p": 1,
+            "pos": [
+              -1.82,
+              2.03,
+              -3.2
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.32,
+                0
+              ]
+            },
+            "fov": 48
+          }
+        ]
+      },
+      "lead_pad": 0.1,
+      "tail_pad": 0.2,
+      "min_duration": 2.9,
+      "props": [
+        "bag_on_scale",
+        "bag_open"
+      ],
+      "bag_take_noodles": 1.2,
+      "scale_screen": {
+        "from": 25.0,
+        "kg": 23.2,
+        "limit": 23,
+        "count": 0.7
+      },
+      "sfx": [
+        {
+          "name": "buzzer",
+          "offset": 0.75,
+          "volume": 0.4
+        },
+        {
+          "name": "rustle",
+          "offset": 1.4,
+          "volume": 0.4
+        },
+        {
+          "name": "pop",
+          "offset": 2.2,
+          "volume": 0.35
+        }
+      ],
+      "agent": {
+        "x": -0.2,
+        "z": -2.2,
+        "face": 0,
+        "look": [
+          [
+            0,
+            "scale_screen"
+          ],
+          [
+            1.2,
+            "minh"
+          ]
+        ],
+        "emotion": "blank",
+        "pose": "idle"
+      },
+      "minh": {
+        "x": -1.2,
+        "z": -0.8,
+        "face": 2.6,
+        "look": [
+          [
+            0,
+            "scale_screen"
+          ],
+          [
+            1.2,
+            "bag"
+          ],
+          [
+            2.0,
+            "down"
+          ]
+        ],
+        "emotion": [
+          [
+            0,
+            "awkward"
+          ],
+          [
+            2.2,
+            "proud"
+          ]
+        ],
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            1.3,
+            "show_item"
+          ],
+          [
+            2.1,
+            "hand_on_heart"
+          ]
+        ],
+        "hold": [
+          [
+            1.2,
+            "noodles"
+          ],
+          [
+            2.15,
+            null
+          ]
+        ],
         "layers": 3,
         "hats": 2
       },
-      "agent": {
-        "pose": "point_up",
-        "emotion": "happy"
+      "guest_a": {
+        "x": -0.4,
+        "z": 0.75,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "blank",
+        "pose": "idle"
       },
+      "guest_b": {
+        "x": -0.55,
+        "z": 1.8,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "blank",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": -0.4,
+        "z": 2.85,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "blank",
+        "pose": "idle"
+      },
+      "officer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "all_set",
+      "cut": true,
       "voice_lines": [
         {
           "speaker": "agent",
           "lang": "en",
-          "text": "Your gate is number twenty-four. Have a nice flight!",
-          "translation": "Cửa ra máy bay của anh là số 24. Chúc anh bay vui vẻ!"
+          "text": "Twenty-three exactly. You're all set!",
+          "translation": "Đúng 23 ký. Xong rồi anh nhé!"
         }
-      ]
-    },
-    {
-      "id": "heat",
-      "camera": {
-        "pos": [
-          -1.25,
-          1.8,
-          5.4
-        ],
-        "target": [
-          -0.68,
-          1.6,
-          -0.08
-        ],
-        "drift": [
-          0.05,
-          0.0,
-          -0.18
-        ],
-        "fov": 34
-      },
-      "lead_pad": 0.12,
-      "tail_pad": 0.24,
-      "props": [
-        "checkin"
       ],
-      "minh": {
-        "pose": "awkward_sweat",
-        "emotion": "neutral",
-        "layers": 3,
-        "hats": 2
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              -3.05,
+              1.7,
+              -0.05
+            ],
+            "target": [
+              -1.7,
+              1.0,
+              -1.15
+            ],
+            "fov": 42
+          },
+          {
+            "at": 0.6,
+            "pos": [
+              -3.03,
+              1.7,
+              -0.06
+            ],
+            "target": [
+              -1.7,
+              1.0,
+              -1.15
+            ],
+            "fov": 42
+          },
+          {
+            "at": 0.65,
+            "move": 0.01,
+            "pos": [
+              0.45,
+              1.95,
+              0.55
+            ],
+            "target": {
+              "actor": "agent",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 48
+          },
+          {
+            "p": 1,
+            "pos": [
+              0.42,
+              1.94,
+              0.5
+            ],
+            "target": {
+              "actor": "agent",
+              "offset": [
+                0,
+                -0.27,
+                0
+              ]
+            },
+            "fov": 45
+          }
+        ]
       },
-      "agent": {
-        "pose": "idle",
-        "emotion": "happy"
+      "lead_pad": 0.6,
+      "tail_pad": 0.3,
+      "props": [
+        "bag_on_scale"
+      ],
+      "noodles_gone": true,
+      "scale_screen": {
+        "from": 23.2,
+        "kg": 23.0,
+        "limit": 23,
+        "count": 0.35
       },
-      "voice_lines": [
+      "sfx": [
         {
-          "speaker": "minh",
-          "lang": "en",
-          "text": "I saved fifty dollars. Now I just need to survive the heat.",
-          "translation": "Mình tiết kiệm được 50 đô. Giờ chỉ cần chịu nóng thêm một chút."
+          "name": "keypad_ok",
+          "offset": 0.35,
+          "volume": 0.5
         }
-      ]
-    },
-    {
-      "id": "ending",
-      "camera": {
-        "pos": [
-          0.0,
-          2.0,
-          7.4
-        ],
-        "target": [
-          0.03,
-          1.4,
-          -0.1
-        ],
-        "drift": [
-          0.12,
-          0.0,
-          -0.3
-        ],
-        "fov": 42
-      },
-      "lead_pad": 0.12,
-      "tail_pad": 0.5,
-      "props": [
-        "checkin"
       ],
-      "minh": {
-        "pose": "shrug",
+      "agent": {
+        "x": -0.2,
+        "z": -2.2,
+        "face": 0,
+        "look": "minh",
         "emotion": "happy",
+        "pose": "confident_talk",
+        "smile": [
+          [
+            0,
+            1.0
+          ],
+          [
+            1.6,
+            1.3
+          ]
+        ]
+      },
+      "minh": {
+        "x": -1.2,
+        "z": -0.8,
+        "face": 2.6,
+        "look": "agent",
+        "emotion": "proud",
+        "pose": "idle",
         "layers": 3,
         "hats": 2
       },
-      "agent": {
-        "pose": "wave",
-        "emotion": "happy"
+      "guest_a": {
+        "x": -0.4,
+        "z": 0.75,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
       },
+      "guest_b": {
+        "x": -0.55,
+        "z": 1.8,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": -0.4,
+        "z": 2.85,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "officer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "boarding",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "agent",
+          "lang": "en",
+          "text": "Here's your boarding pass. Security is on your left.",
+          "translation": "Thẻ lên máy bay đây. Khu kiểm tra an ninh ở bên trái."
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              2.2,
+              1.95,
+              0.45
+            ],
+            "target": [
+              -0.35,
+              1.3,
+              -1.6
+            ],
+            "fov": 48
+          },
+          {
+            "p": 1,
+            "pos": [
+              2.1,
+              1.93,
+              0.38
+            ],
+            "target": [
+              -0.35,
+              1.3,
+              -1.6
+            ],
+            "fov": 45
+          }
+        ]
+      },
+      "lead_pad": 0.2,
+      "tail_pad": 0.3,
+      "agent": {
+        "x": -0.2,
+        "z": -2.2,
+        "face": 0,
+        "look": "minh",
+        "emotion": "happy",
+        "pose": [
+          [
+            0,
+            "give"
+          ],
+          [
+            1.8,
+            "present"
+          ]
+        ],
+        "hold": [
+          [
+            0,
+            "boarding_pass"
+          ],
+          [
+            1.4,
+            null
+          ]
+        ]
+      },
+      "minh": {
+        "x": -0.5,
+        "z": -1.0,
+        "from": {
+          "x": -1.2,
+          "z": -0.8
+        },
+        "speed": 1.0,
+        "face": 3.1416,
+        "look": "agent",
+        "emotion": "happy",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            1.2,
+            "give"
+          ],
+          [
+            1.7,
+            "idle"
+          ]
+        ],
+        "hold": [
+          [
+            1.4,
+            "boarding_pass"
+          ]
+        ],
+        "layers": 3,
+        "hats": 2
+      },
+      "guest_a": {
+        "x": -0.4,
+        "z": 0.75,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -0.55,
+        "z": 1.8,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": -0.4,
+        "z": 2.85,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "officer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "saved",
+      "cut": true,
       "voice_lines": [
         {
           "speaker": "minh",
           "lang": "en",
-          "text": "Would you pay the fee or wear everything like me?",
-          "translation": "Nếu là bạn, bạn trả phí hay mặc hết lên người như mình?"
+          "text": "Fifty dollars saved!",
+          "translation": "Tiết kiệm được 50 đô!"
         }
       ],
-      "min_duration": 3.6,
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              2.6,
+              1.95,
+              1.9
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.5,
+                0
+              ]
+            },
+            "fov": 50
+          },
+          {
+            "p": 1,
+            "ease": "smooth",
+            "pos": [
+              3.85,
+              1.95,
+              2.4
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.5,
+                0
+              ]
+            },
+            "fov": 54
+          }
+        ]
+      },
+      "lead_pad": 0.2,
+      "tail_pad": 0.5,
       "sfx": [
         {
           "name": "levelup",
-          "offset": 0.06,
+          "offset": 0.15,
+          "volume": 0.4
+        },
+        {
+          "name": "steps",
+          "offset": 1.4,
+          "volume": 0.25
+        }
+      ],
+      "agent": {
+        "x": -0.2,
+        "z": -2.2,
+        "face": 0,
+        "look": "minh",
+        "emotion": "happy",
+        "pose": "wave"
+      },
+      "minh": {
+        "x": 3.4,
+        "z": -0.4,
+        "from": {
+          "x": -0.5,
+          "z": -1.0
+        },
+        "start": 0.15,
+        "speed": 1.1,
+        "face_to": "walk",
+        "look": "forward",
+        "emotion": [
+          [
+            0,
+            "proud"
+          ],
+          [
+            1.2,
+            "awkward"
+          ]
+        ],
+        "pose": "idle",
+        "hold": "boarding_pass",
+        "layers": 3,
+        "hats": 2
+      },
+      "guest_a": {
+        "x": -0.4,
+        "z": 0.75,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -0.55,
+        "z": 1.8,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": -0.4,
+        "z": 2.85,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "officer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "tray",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "officer",
+          "lang": "en",
+          "at": 1.0,
+          "text": "Jackets in the tray, please. Hats too.",
+          "translation": "Áo khoác bỏ vào khay nhé. Cả mũ nữa."
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              1.0,
+              2.2,
+              2.75
+            ],
+            "target": [
+              -1.6,
+              1.15,
+              -0.5
+            ],
+            "fov": 60
+          },
+          {
+            "at": 1.0,
+            "ease": "smooth",
+            "pos": [
+              0.6,
+              2.1,
+              2.4
+            ],
+            "target": [
+              -1.5,
+              1.2,
+              -0.7
+            ],
+            "fov": 56
+          },
+          {
+            "at": 1.05,
+            "move": 0.01,
+            "pos": [
+              -0.45,
+              1.95,
+              1.75
+            ],
+            "target": {
+              "actor": "officer",
+              "offset": [
+                0,
+                -0.45,
+                0
+              ]
+            },
+            "fov": 50
+          },
+          {
+            "p": 1,
+            "pos": [
+              -0.43,
+              1.93,
+              1.7
+            ],
+            "target": {
+              "actor": "officer",
+              "offset": [
+                0,
+                -0.42,
+                0
+              ]
+            },
+            "fov": 46
+          }
+        ]
+      },
+      "set": "airport_security",
+      "lead_pad": 0.9,
+      "tail_pad": 0.3,
+      "officer": {
+        "x": -1.3,
+        "z": -1.45,
+        "face": 0,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            1.0,
+            "present"
+          ]
+        ]
+      },
+      "minh": {
+        "x": -1.6,
+        "z": 0.05,
+        "from": {
+          "x": -2.0,
+          "z": 1.45
+        },
+        "speed": 1.2,
+        "face": 3.1416,
+        "look": "officer",
+        "emotion": "happy",
+        "pose": "idle",
+        "layers": 3,
+        "hats": 2
+      },
+      "guest_c": {
+        "hidden": true
+      },
+      "guest_a": {
+        "x": -2.95,
+        "z": 0.15,
+        "face": 1.5708,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -3.75,
+        "z": 0.2,
+        "face": 1.5708,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "agent": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "all_of_them",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "All of them?",
+          "translation": "Hết luôn ạ?"
+        },
+        {
+          "speaker": "officer",
+          "lang": "en",
+          "at": 1.45,
+          "text": "All of them.",
+          "translation": "Hết luôn."
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              -3.6,
+              2.3,
+              -2.45
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 52
+          },
+          {
+            "at": 1.25,
+            "pos": [
+              -3.55,
+              2.28,
+              -2.4
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.28,
+                0
+              ]
+            },
+            "fov": 48
+          },
+          {
+            "at": 1.3,
+            "move": 0.01,
+            "pos": [
+              -0.45,
+              1.95,
+              1.75
+            ],
+            "target": {
+              "actor": "officer",
+              "offset": [
+                0,
+                -0.42,
+                0
+              ]
+            },
+            "fov": 46
+          },
+          {
+            "p": 1,
+            "pos": [
+              -0.43,
+              1.93,
+              1.7
+            ],
+            "target": {
+              "actor": "officer",
+              "offset": [
+                0,
+                -0.4,
+                0
+              ]
+            },
+            "fov": 42
+          }
+        ]
+      },
+      "set": "airport_security",
+      "music": "none",
+      "lead_pad": 0.2,
+      "tail_pad": 0.5,
+      "sfx": [
+        {
+          "name": "crickets",
+          "offset": 0.6,
+          "volume": 0.3
+        }
+      ],
+      "officer": {
+        "x": -1.3,
+        "z": -1.45,
+        "face": 0,
+        "look": "minh",
+        "emotion": "cool",
+        "pose": "idle"
+      },
+      "minh": {
+        "x": -1.6,
+        "z": 0.05,
+        "face": 3.1416,
+        "look": "officer",
+        "emotion": "blank",
+        "pose": "frozen",
+        "layers": 3,
+        "hats": 2
+      },
+      "guest_c": {
+        "hidden": true
+      },
+      "guest_a": {
+        "x": -2.95,
+        "z": 0.15,
+        "face": 1.5708,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -3.75,
+        "z": 0.2,
+        "face": 1.5708,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "agent": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "another_tray",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "officer",
+          "lang": "en",
+          "at": 3.9,
+          "text": "Need another tray?",
+          "translation": "Cần thêm khay không?"
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              -3.6,
+              2.3,
+              -2.45
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.32,
+                0
+              ]
+            },
+            "fov": 56
+          },
+          {
+            "at": 3.6,
+            "pos": [
+              -3.55,
+              2.26,
+              -2.4
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 53
+          },
+          {
+            "at": 3.65,
+            "move": 0.01,
+            "pos": [
+              -0.45,
+              1.95,
+              1.75
+            ],
+            "target": {
+              "actor": "officer",
+              "offset": [
+                0,
+                -0.45,
+                0
+              ]
+            },
+            "fov": 50
+          },
+          {
+            "p": 1,
+            "pos": [
+              -0.43,
+              1.93,
+              1.7
+            ],
+            "target": {
+              "actor": "officer",
+              "offset": [
+                0,
+                -0.42,
+                0
+              ]
+            },
+            "fov": 46
+          }
+        ]
+      },
+      "set": "airport_security",
+      "music": "upbeat",
+      "min_duration": 5.6,
+      "lead_pad": 0.1,
+      "tail_pad": 0.4,
+      "trays": [
+        [
+          0.4,
+          1
+        ],
+        [
+          1.7,
+          2
+        ],
+        [
+          3.0,
+          3
+        ],
+        [
+          3.95,
+          4
+        ]
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "offset": 0.4,
+          "volume": 0.3
+        },
+        {
+          "name": "whoosh",
+          "offset": 1.7,
+          "volume": 0.3
+        },
+        {
+          "name": "whoosh",
+          "offset": 3.0,
+          "volume": 0.3
+        },
+        {
+          "name": "sigh",
+          "offset": 2.4,
+          "volume": 0.35
+        }
+      ],
+      "officer": {
+        "x": -1.3,
+        "z": -1.45,
+        "face": 0,
+        "look": "minh",
+        "emotion": [
+          [
+            0,
+            "cool"
+          ],
+          [
+            3.8,
+            "happy"
+          ]
+        ],
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            3.8,
+            "present"
+          ]
+        ]
+      },
+      "minh": {
+        "x": -1.6,
+        "z": 0.05,
+        "face": 3.1416,
+        "look": "down",
+        "emotion": "awkward",
+        "pose": "idle",
+        "layers": 3,
+        "hats": 2,
+        "layers_off": [
+          [
+            0.2,
+            1.3
+          ],
+          [
+            1.5,
+            1.2
+          ],
+          [
+            2.8,
+            1.1
+          ]
+        ],
+        "hats_off": [
+          [
+            4.0,
+            0.5
+          ],
+          [
+            4.6,
+            0.5
+          ]
+        ]
+      },
+      "guest_c": {
+        "hidden": true
+      },
+      "guest_a": {
+        "x": -2.95,
+        "z": 0.15,
+        "face": 1.5708,
+        "look": "minh",
+        "emotion": [
+          [
+            0,
+            "neutral"
+          ],
+          [
+            2.3,
+            "blank"
+          ]
+        ],
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            2.3,
+            "shrug"
+          ]
+        ]
+      },
+      "guest_b": {
+        "x": -3.75,
+        "z": 0.2,
+        "face": 1.5708,
+        "look": "minh",
+        "emotion": [
+          [
+            0,
+            "neutral"
+          ],
+          [
+            2.3,
+            "blank"
+          ]
+        ],
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            2.3,
+            "shrug"
+          ]
+        ]
+      },
+      "agent": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "ending",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "at": 1.4,
+          "text": "Next time, I'm packing less.",
+          "translation": "Lần sau mình mang ít đồ thôi."
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              3.6,
+              2.0,
+              2.85
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.55,
+                0
+              ]
+            },
+            "fov": 54
+          },
+          {
+            "at": 2.4,
+            "ease": "smooth",
+            "pos": [
+              3.7,
+              2.1,
+              2.95
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.5,
+                0
+              ]
+            },
+            "fov": 56
+          }
+        ]
+      },
+      "set": "airport_security",
+      "min_duration": 3.4,
+      "lead_pad": 0.1,
+      "tail_pad": 0.2,
+      "officer": {
+        "x": -1.3,
+        "z": -1.45,
+        "face": 0,
+        "look": "minh",
+        "emotion": "happy",
+        "pose": "wave"
+      },
+      "minh": {
+        "x": 2.75,
+        "z": 0.55,
+        "from": {
+          "x": 1.95,
+          "z": -0.15
+        },
+        "restart": true,
+        "speed": 0.8,
+        "face_to": "walk",
+        "look": [
+          [
+            0,
+            "forward"
+          ],
+          [
+            1.2,
+            [
+              3.4,
+              1.8,
+              2.8
+            ]
+          ]
+        ],
+        "emotion": [
+          [
+            0,
+            "awkward"
+          ],
+          [
+            2.4,
+            "happy"
+          ]
+        ],
+        "pose": "carry_pile",
+        "hold": "jacket_pile"
+      },
+      "guest_c": {
+        "hidden": true
+      },
+      "guest_a": {
+        "x": -2.95,
+        "z": 0.15,
+        "face": 1.5708,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -3.75,
+        "z": 0.2,
+        "face": 1.5708,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "agent": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "outro",
+      "cut": true,
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              3.9,
+              2.25,
+              3.1
+            ],
+            "target": [
+              2.55,
+              2.93,
+              -0.3
+            ],
+            "fov": 62
+          },
+          {
+            "p": 1,
+            "pos": [
+              3.9,
+              2.25,
+              3.1
+            ],
+            "target": [
+              2.55,
+              2.93,
+              -0.3
+            ],
+            "fov": 63
+          }
+        ]
+      },
+      "set": "airport_security",
+      "min_duration": 3.6,
+      "lead_pad": 0,
+      "tail_pad": 0.5,
+      "sfx": [
+        {
+          "name": "pop",
+          "offset": 0.3,
+          "volume": 0.3
+        },
+        {
+          "name": "levelup",
+          "offset": 1.1,
           "volume": 0.4
         }
-      ]
+      ],
+      "officer": {
+        "x": -1.3,
+        "z": -1.45,
+        "face": 0,
+        "look": "minh",
+        "emotion": "happy",
+        "pose": "wave"
+      },
+      "minh": {
+        "x": 2.75,
+        "z": 0.55,
+        "face": 0.85,
+        "look": [
+          3.6,
+          1.8,
+          2.9
+        ],
+        "emotion": "happy",
+        "pose": "carry_pile",
+        "hold": "jacket_pile"
+      },
+      "guest_c": {
+        "hidden": true
+      },
+      "guest_a": {
+        "x": -2.95,
+        "z": 0.15,
+        "face": 1.5708,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -3.75,
+        "z": 0.2,
+        "face": 1.5708,
+        "look": "minh",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "card": {
+        "type": "compare",
+        "kicker": "Ở sân bay",
+        "delay": 0.3,
+        "rows": [
+          {
+            "tone": "info",
+            "text": "overweight fee → phí quá cân",
+            "highlights": [
+              "overweight fee"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "boarding pass → thẻ lên máy bay",
+            "highlights": [
+              "boarding pass"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "tray → khay ở cửa an ninh",
+            "highlights": [
+              "tray"
+            ]
+          }
+        ]
+      },
+      "end_question": {
+        "title": "Bạn chọn bên nào?",
+        "a": "Trả 50 đô",
+        "b": "Mặc hết lên người",
+        "or": "hay",
+        "at": 1.1
+      },
+      "agent": {
+        "hidden": true
+      }
     }
   ]
 }

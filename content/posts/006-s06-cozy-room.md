@@ -1,4 +1,4 @@
-# [S06] Đi xem phòng ở New York: "cozy" nghĩa là gì?
+# [S06] Tôi đi xem phòng ở New York và cái kết
 
 - **Nguồn video (`9:16` · `1080×1920`):** `output/s06-cozy-room/final.mp4`
 - **Tuyến nội dung:** Câu chuyện đời thường 1 tập (khoảng 1 phút, nói tiếng Anh tự nhiên kèm phụ đề tiếng Việt, bối cảnh một tòa nhà cũ không thang máy ở New York, từ bảng cho thuê trên vỉa hè, leo cầu thang, qua hành lang vào phòng, quay qua cửa sổ từ bên kia đường, rồi trở lại trước tấm bảng cho thuê với một món đồ cầm nhầm)
@@ -9,9 +9,9 @@
 
 ## 1. YouTube Shorts
 
-**Tiêu đề** *(44 ký tự, câu móc tự nhiên, không dùng dấu gạch ngang)*:
+**Tiêu đề** *(38 ký tự, câu móc tự nhiên, không dùng dấu gạch ngang)*:
 ```text
-Đi xem phòng ở New York: "cozy" nghĩa là gì?
+Tôi đi xem phòng ở New York và cái kết
 ```
 
 **Mô tả:**

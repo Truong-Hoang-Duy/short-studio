@@ -188,7 +188,8 @@ def annotate(episode: Dict[str, Any], log=print) -> List[str]:
                 continue
             end = _world(slot, st)
             prev_st = last.get(cid, {})
-            walks_in = bool(st.get("from")) and (set_changed or bi == 0 or prev_st.get("hidden", cid not in last))
+            # "restart": true lets a character start again from "from" after a cut (a time skip)
+            walks_in = bool(st.get("from")) and (set_changed or bi == 0 or prev_st.get("hidden", cid not in last) or bool(st.get("restart")))
             if walks_in:
                 start = _world(slot, {**st, **st["from"]})
             elif set_changed or bi == 0:
@@ -229,13 +230,16 @@ def annotate(episode: Dict[str, Any], log=print) -> List[str]:
                             break
             length = _length(path)
             speed = float(st.get("speed") or WALK_SPEED)
-            auto = length / speed + START_STOP
+            # "walk_on": already walking when the shot opens and still walking at the cut
+            walk_on = bool(st.get("walk_on"))
+            auto = length / speed + (0 if walk_on else START_STOP)
             dur = float(st["move_dur"]) if st.get("move_dur") else auto
             if st.get("move_dur") and length / max(0.1, dur) > speed * 1.6 and not st.get("on_stairs"):
                 warnings.append(f"{where}: {cid} rushes {length:.1f}m in {dur:.1f}s (natural walk: {auto:.1f}s)")
             st["path"] = [[round(x, 3), round(z, 3)] for x, z in path]
             st["move_dur"] = round(dur, 3)
-            longest = max(longest, float(st.get("move_delay") or 0) + dur)
+            if not walk_on:
+                longest = max(longest, float(st.get("move_delay") or 0) + dur)
             if log:
                 log(f"      [walk] {where}: {cid} {length:.2f}m in {dur:.2f}s via {len(path) - 2} turn(s)")
 

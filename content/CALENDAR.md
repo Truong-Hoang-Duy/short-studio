@@ -2,6 +2,8 @@
 
 Chiến lược hiện tại tập trung **toàn bộ giai đoạn đầu vào tuyến Video dài `16:9` (`1920×1080`)** trên **YouTube** (kênh chủ lực kéo tìm kiếm tự nhiên) và **Facebook Fanpage** (tải trực tiếp tệp MP4, đặt liên kết ở bình luận đầu tiên). Tuyến **Video ngắn Shorts `9:16`** (mỗi tập độc lập 20 đến 40 giây nói tiếng Anh theo chủ đề đời sống tự do, không làm phim nhiều tập) sẽ triển khai song song hoặc ngay sau khi kho Video dài ổn định.
 
+Video nào đã đăng, ở đâu và ngày nào: xem [PUBLISHED.md](./PUBLISHED.md).
+
 ---
 
 ## 1. Phân chia hệ thống Playlist để người học dễ tìm kiếm
@@ -111,7 +113,7 @@ Video luyện nói (`S01`) dài **20 đến 40 giây**, video truyện (`S02`) d
 | Mã tuyến | Định dạng Shorts (`9:16`) | Nội dung chính |
 |---|---|---|
 | `S01` | **Playlist `Luyện nói tiếng Anh theo vai`.** Hội thoại 2 màu (`I read Blue, You read Yellow`) | 3D Stickman nói câu màu xanh, để trống ~4 giây kèm chữ chạy cho người xem đọc câu màu vàng thành tiếng. Tập 1 sẵn sàng: [001-s01-goi-ca-phe.md](./posts/001-s01-goi-ca-phe.md) (`output/s01-goi-ca-phe/final.mp4`, 28,8 giây). Tập 3 sẵn sàng (bối cảnh quầy nhập cảnh): [003-s03-nhap-canh-han-quoc.md](./posts/003-s03-nhap-canh-han-quoc.md) (`output/s03-nhap-canh-han-quoc/final.mp4`, 30 giây) |
-| `S02` | **Playlist `Học tiếng Anh qua chuyện ngắn`.** Câu chuyện văn hóa và đời thường 1 tập (30 đến 60 giây) | Kể chuyện ngắn liền mạch, lịch sự và hài hước nhẹ bằng tiếng Anh tự nhiên kèm phụ đề tiếng Việt. Tập mẫu sẵn sàng: [002-s02-tip-ca-phe-my.md](./posts/002-s02-tip-ca-phe-my.md) (`output/s02-tip-ca-phe-my/final.mp4`). Tập 4 sẵn sàng (quầy làm thủ tục sân bay, khoảng 40 giây): [004-s04-qua-can-2-ky.md](./posts/004-s04-qua-can-2-ky.md) (`output/s04-qua-can-2-ky/final.mp4`). Tập 5 sẵn sàng (hỏi đường ra ga tàu điện ở Seoul, khoảng 40 giây): [005-s05-exit-3.md](./posts/005-s05-exit-3.md) (`output/s05-exit-3/final.mp4`). Tập 6 sẵn sàng (đi xem phòng ở New York, từ bảng cho thuê trước tòa nhà đến cái kết bất ngờ, khoảng 1 phút): [006-s06-cozy-room.md](./posts/006-s06-cozy-room.md) (`output/s06-cozy-room/final.mp4`) |
+| `S02` | **Playlist `Học tiếng Anh qua chuyện ngắn`.** Câu chuyện văn hóa và đời thường 1 tập (30 đến 60 giây) | Kể chuyện ngắn liền mạch, lịch sự và hài hước nhẹ bằng tiếng Anh tự nhiên kèm phụ đề tiếng Việt. Tập 2 sẵn sàng (quán cà phê tự phục vụ ở Mỹ, khoảng 1 phút): [002-s02-tip-ca-phe-my.md](./posts/002-s02-tip-ca-phe-my.md) (`output/s02-tip-ca-phe-my/final.mp4`). Tập 4 sẵn sàng (ép vali ở nhà tối hôm trước, rồi quầy làm thủ tục có cân hành lý và cửa kiểm tra an ninh, khoảng 1 phút): [004-s04-qua-can-2-ky.md](./posts/004-s04-qua-can-2-ky.md) (`output/s04-qua-can-2-ky/final.mp4`). Tập 5 sẵn sàng (hỏi đường ở Seoul, đi theo lời chỉ đường của chị du khách cầm bản đồ giấy và vòng về chỗ cũ, khoảng 1 phút): [005-s05-exit-3.md](./posts/005-s05-exit-3.md) (`output/s05-exit-3/final.mp4`). Tập 6 sẵn sàng (đi xem phòng ở New York, từ bảng cho thuê trước tòa nhà đến cái kết bất ngờ, khoảng 1 phút): [006-s06-cozy-room.md](./posts/006-s06-cozy-room.md) (`output/s06-cozy-room/final.mp4`) |
 | `S04` | Thử thách 3 giây: Câu này tiếng Anh nói sao? | Đưa tình huống đời thường hoặc câu cửa miệng quen thuộc, đếm ngược 3 giây rồi bật câu nói tự nhiên và ví dụ ngắn |
 
 ---

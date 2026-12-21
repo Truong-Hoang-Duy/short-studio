@@ -374,6 +374,59 @@ def gen_tape(dur: float = 0.7) -> list[float]:
     return out
 
 
+def gen_zip(dur: float = 1.1) -> list[float]:
+    """A zip pulled in jerks around a stuffed suitcase: fast ratchet clicks in three pulls."""
+    rnd = random.Random(31)
+    out: list[float] = []
+    pulls = [(0.0, 0.28), (0.38, 0.62), (0.72, 1.02)]
+    for i in range(int(dur * SAMPLE_RATE)):
+        t = i / SAMPLE_RATE
+        v = 0.0
+        for a, b in pulls:
+            if a <= t < b:
+                u = (t - a) / (b - a)
+                rate = 70 + 90 * u  # teeth per second speed up through each pull
+                ph = (t - a) * rate
+                tooth = ph - math.floor(ph)
+                v += rnd.uniform(-1, 1) * math.exp(-tooth * 18) * math.sin(math.pi * u) ** 0.5
+        out.append(0.6 * v)
+    return out
+
+
+def gen_rustle(dur: float = 0.6) -> list[float]:
+    """Plastic wrapper crinkled in the hand (the noodle pack)."""
+    rnd = random.Random(44)
+    out: list[float] = []
+    hp_prev = 0.0
+    for i in range(int(dur * SAMPLE_RATE)):
+        t = i / SAMPLE_RATE
+        x = rnd.uniform(-1, 1)
+        hp = x - hp_prev
+        hp_prev = x
+        crackle = 1.0 if rnd.random() < 0.02 else 0.25
+        env = math.sin(math.pi * t / dur) ** 0.7
+        out.append(0.45 * hp * crackle * env)
+    return out
+
+
+def gen_sigh(dur: float = 1.0) -> list[float]:
+    """A tired group sigh: soft breathy noise falling in pitch."""
+    rnd = random.Random(52)
+    out: list[float] = []
+    lp = bp = 0.0
+    for i in range(int(dur * SAMPLE_RATE)):
+        t = i / SAMPLE_RATE
+        u = t / dur
+        f = 900 - 500 * u  # breath colour falls
+        a = min(1.0, 2 * math.pi * f / SAMPLE_RATE)
+        lp += a * (rnd.uniform(-1, 1) - lp)
+        bp += a * (lp - bp)
+        env = math.sin(math.pi * min(1.0, u * 1.6)) if u < 0.3 else math.exp(-(u - 0.3) * 3.2)
+        voice = 0.15 * math.sin(2 * math.pi * (190 - 60 * u) * t)
+        out.append(1.6 * (bp + voice * 0.3) * env)
+    return out
+
+
 def gen_creak(dur: float = 0.75) -> list[float]:
     """Old floorboard under a step: a slow, rough wooden groan that bends in pitch."""
     rnd = random.Random(21)
@@ -533,7 +586,8 @@ def ensure_sfx_pack(cache_dir: Path) -> dict[str, Path]:
     for name, gen in (("plane", gen_plane), ("steps", gen_steps), ("steam", gen_steam),
                       ("crash", gen_crash), ("drip", gen_drip), ("tape", gen_tape),
                       ("creak", gen_creak), ("thud", gen_thud), ("door_burst", gen_door_burst),
-                      ("bulb_buzz", gen_bulb_buzz), ("train", gen_train), ("snap", gen_snap), ("ringback", gen_ringback)):
+                      ("bulb_buzz", gen_bulb_buzz), ("train", gen_train), ("snap", gen_snap), ("ringback", gen_ringback),
+                      ("zip", gen_zip), ("rustle", gen_rustle), ("sigh", gen_sigh)):
         p = cache_dir / f"sfx_{name}.wav"
         if not p.exists():
             _write_wav(p, gen())

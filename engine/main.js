@@ -274,7 +274,24 @@ function wornStack(st, key, local) {
       pop = Math.min(1, (local - t0) / 0.3);
     }
   }
-  return key === 'layers' ? { layers: n, layerPop: pop } : { hats: n, hatPop: pop };
+  // `"layers_on": [[at, dur], ...]` puts one more on step by step over `dur` seconds
+  let dressing = null;
+  for (const [t0, dur] of st[`${key}_on`] || []) {
+    if (local >= t0 + dur) n += 1;
+    else if (local >= t0 && dressing === null) dressing = (local - t0) / dur;
+  }
+  // `"layers_off": [[at, dur], ...]` takes the outer one off: the same motion played backwards
+  for (const [t0, dur] of st[`${key}_off`] || []) {
+    if (local >= t0 + dur) n -= 1;
+    else if (local >= t0 && dressing === null) {
+      n -= 1;
+      dressing = 1 - (local - t0) / dur;
+    }
+  }
+  n = Math.max(0, n);
+  return key === 'layers'
+    ? { layers: n, layerPop: pop, dress: dressing }
+    : { hats: n, hatPop: pop, hatDress: dressing };
 }
 
 // Share of the walk done after `t` of `dur` seconds: speed up, steady stride, slow down
@@ -335,6 +352,22 @@ function keyedAt(v, local, before) {
   return { cur: v[i][1], prev: i > 0 ? v[i - 1][1] : before, since: i > 0 ? local - v[i][0] : local };
 }
 
+// `"smile"`: 1 = the usual smile, above that a widening grin; keyed values ease over 0.35 s
+function smileAt(v, local) {
+  if (!isKeyed(v)) return v ?? 1;
+  let s = v[0][1];
+  for (const [t0, a] of v) if (local >= t0) s += (a - s) * (t0 > 0 ? smooth01((local - t0) / 0.35) : 1);
+  return s;
+}
+
+// A keyed number, `"map_open": [[0, 0], [1.6, 1]]`: eases to each new value over `dur` seconds
+function numberAt(v, local, dur) {
+  if (!isKeyed(v)) return v ?? 0;
+  let n = v[0][1];
+  for (const [t0, a] of v) if (local >= t0) n += (a - n) * (t0 > 0 ? smooth01((local - t0) / dur) : 1);
+  return n;
+}
+
 function nearestOther(self, list) {
   const others = list.filter((o) => o !== self && !o.hidden);
   if (!others.length) return null;
@@ -353,8 +386,16 @@ function targetPoint(spec, self, list) {
   return null;
 }
 
-function standYaw(st, self, list, fallback) {
+// `"face"`: radians, or [[0, 1.57], [0.9, -0.64]] to turn during the beat (about half a second each)
+function keyedYaw(v, local) {
+  let yaw = v[0][1];
+  for (const [t0, a] of v) if (local >= t0) yaw = lerpAngle(yaw, a, t0 > 0 ? smooth01((local - t0) / 0.5) : 1);
+  return yaw;
+}
+
+function standYaw(st, self, list, fallback, local = Infinity) {
   if (typeof st.face === 'number') return st.face;
+  if (isKeyed(st.face)) return keyedYaw(st.face, local);
   let tp = targetPoint(st.face_to, self, list);
   if (!tp) {
     const n = nearestOther(self, list);
@@ -408,12 +449,12 @@ function headAngles(spec, self, yaw, list, speakerId) {
 // `cut`: the shot opens with everyone already turned the right way (no half-second swivel)
 function worldPose(p, list, local, speakerId, cut = false) {
   const { st, prev } = p;
-  const cur = standYaw(st, p, list, p.actor.slot.facing);
+  const cur = standYaw(st, p, list, p.actor.slot.facing, local);
   const from = p.samePrev || cut ? cur : standYaw(prev, p, list, cur);
   let yaw = lerpAngle(from, cur, smooth01(local / 0.5));
   if (p.moving) {
     // walking: turn into the direction of travel, then toward what the beat faces at the end
-    const w = Math.min(1, Math.sin(Math.PI * p.mk) * 2.2);
+    const w = st.walk_on ? 1 : Math.min(1, Math.sin(Math.PI * p.mk) * 2.2);
     yaw = lerpAngle(yaw, Math.atan2(p.dir[0], p.dir[1]), w);
   }
   const { spec, prevSpec, since } = lookKeys(st, local);
@@ -515,7 +556,8 @@ function renderAt(timeSec) {
     // In the same set, `from` walks in a character who was off stage in the previous beat.
     const lastSt = actorState(prevBeat, actor.id);
     const offBefore = lastSt.hidden || !(actor.id in prevBeat) || prevBeat === beat; // first beat too
-    const walksIn = Boolean(st.from) && !st.hidden && (setChanged || offBefore);
+    // `"restart": true` with `from`: after a cut the character starts again from `from` (time skip)
+    const walksIn = Boolean(st.from) && !st.hidden && (setChanged || offBefore || Boolean(st.restart));
     const prev = walksIn ? { ...st, ...st.from, hidden: false } : setChanged ? { ...st } : lastSt;
     const samePrev = (prevBeat === beat && !walksIn) || (setChanged && !st.from);
     const px = prev.x || 0;
@@ -533,7 +575,8 @@ function renderAt(timeSec) {
     const moveDur = st.move_dur || Math.max(0.8, total / 0.95 + 0.35);
     const tw = samePrev ? moveDur : Math.max(0, localAnim - (st.move_delay || 0));
     const mk = samePrev ? 1 : Math.min(1, tw / moveDur);
-    const along = walkProgress(tw, moveDur);
+    // `"walk_on": true`: mid-walk at both cuts (a montage), no speeding up or slowing down
+    const along = st.walk_on ? mk : walkProgress(tw, moveDur);
     const at = samePrev ? { x: ex, z: ez, dx: nx - px, dz: nz - pz } : pointOnPath(path, along * total);
     const moving = !samePrev && total > 0.02 && mk < 1 && tw > 0 && !prev.hidden;
     const turnK = samePrev ? 1 : Math.min(1, localAnim / 0.35);
@@ -554,7 +597,7 @@ function renderAt(timeSec) {
       z: at.z,
       moving,
       mk,
-      stride: moving ? Math.min(1, Math.min(tw, moveDur - tw) / 0.3) : 0,
+      stride: moving ? (st.walk_on ? 1 : Math.min(1, Math.min(tw, moveDur - tw) / 0.3)) : 0,
       walkDist: along * total,
       dir: samePrev ? [at.dx, at.dz] : travelDir(path, along * total, total, at),
       turn: (prev.turn || 0) + ((st.turn || 0) - (prev.turn || 0)) * turnK,
@@ -653,8 +696,14 @@ function renderAt(timeSec) {
       walking: p.stride,
       walkPhase: facingMode || worldMode ? (p.walkDist / 0.17) * Math.PI : null,
       hold: hk.cur || null,
+      holdL: keyedAt(st.hold_l, localAnim, null).cur || null,
+      towel: Boolean(keyedAt(st.towel, localAnim, false).cur),
+      apron: Boolean(st.apron),
+      smile: smileAt(st.smile, localAnim),
+      glint: typeof st.smile_glint_at === 'number' ? localAnim - st.smile_glint_at : -1,
       grab,
       mask: Boolean(st.mask),
+      map: st.map_open == null ? null : { open: numberAt(st.map_open, localAnim, 0.55), flip: numberAt(st.map_flip, localAnim, 0.8) },
       ...wornStack(st, 'layers', localAnim),
       ...wornStack(st, 'hats', localAnim),
     });

@@ -573,6 +573,11 @@ export function createHudController() {
       tipSubEl.textContent = ts.sub || 'Iced Coffee · $4.00';
       const pressedIdx = typeof ts.pressed === 'number' && beatLocalTime >= (ts.press_at ?? 0.5) ? ts.pressed : -1;
       tipBtns.forEach((btn, idx) => btn.classList.toggle('pressed', idx === pressedIdx));
+      // `"amounts": ["$1.00", "$1.25", "$1.50"]`: what each button adds (default: a $4 cup)
+      const amounts = ts.amounts || ['$0.80', '$1.00', '$1.20'];
+      tipBtns.forEach((btn, idx) => {
+        btn.querySelector('small').textContent = amounts[idx] ?? '';
+      });
       tipAntLabelEl.classList.toggle('show', Boolean(ts.highlight_ant));
       if (ts.keep) {
         // Stay rock-steady on screen across consecutive beats (no re-bounce jump)
@@ -643,6 +648,9 @@ export function createHudController() {
       routeDistEl.textContent = arrived ? (rs.arrived_dist || '0 m') : (rs.dist || '');
       routeScreenEl.classList.toggle('arrived', arrived);
       Array.from(routeStepsEl.children).forEach((el, i) => {
+        // `"done_at": 0.6` ticks the step off (0 = already done when the shot opens)
+        const done = steps[i].done_at;
+        el.classList.toggle('done', typeof done === 'number' && beatLocalTime >= done);
         const at = steps[i].at;
         if (typeof at !== 'number') {
           el.style.opacity = '1';

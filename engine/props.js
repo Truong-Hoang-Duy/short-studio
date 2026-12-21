@@ -12,6 +12,10 @@ import {
 import { buildRooftopNight } from './rooftop.js';
 import { buildNycStairs, buildNycStreet } from './nycEntrance.js';
 import { buildNycWalkup } from './nycWalkup.js';
+import { buildUsCafe, buildUsCafeFront } from './usCafe.js';
+import { buildAirportCheckin, buildAirportSecurity } from './airport.js';
+import { buildVnBedroom } from './vnBedroom.js';
+import { buildSeoulCorner } from './seoulCorner.js';
 import { addCafeNight, buildAirport, buildCareHome, buildImmigration, buildSeoulStreet, buildSkyFlight, buildStairwell, buildVnHome } from './sets.js';
 
 const fract = (v) => v - Math.floor(v);
@@ -815,6 +819,12 @@ const SET_BUILDERS = {
   nyc_walkup: buildNycWalkup,
   nyc_street: buildNycStreet,
   nyc_stairs: buildNycStairs,
+  us_cafe: buildUsCafe,
+  us_cafe_front: buildUsCafeFront,
+  airport_checkin: buildAirportCheckin,
+  airport_security: buildAirportSecurity,
+  vn_bedroom: buildVnBedroom,
+  seoul_corner: buildSeoulCorner,
 };
 export const SET_IDS = Object.keys(SET_BUILDERS);
 

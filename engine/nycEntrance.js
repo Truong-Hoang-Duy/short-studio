@@ -61,7 +61,7 @@ function signTexture() {
   });
 }
 
-function pavingTexture(w, d) {
+export function pavingTexture(w, d) {
   return canvasTexture(256, 256, (ctx, cw, ch) => {
     ctx.fillStyle = '#c9c5bb';
     ctx.fillRect(0, 0, cw, ch);
@@ -75,7 +75,7 @@ function pavingTexture(w, d) {
   }, { repeat: [w / 1.4, d / 1.4] });
 }
 
-function tree() {
+export function tree() {
   const g = new THREE.Group();
   g.add(box(1.0, 0.04, 1.0, 0x5b4636, 0, 0.02, 0, { outline: 0.003, shadow: false }));
   const trunk = inked(new THREE.CylinderGeometry(0.09, 0.13, 2.8, 10), 0x6b4a32, { outline: 0.005 });

@@ -1,5 +1,8 @@
 import * as THREE from 'three';
-import { INK, addOutline, clamp01, flatMat, inked, toonMat } from './toon.js';
+import { starShape, INK, addOutline, clamp01, flatMat, inked, toonMat } from './toon.js';
+import { bankCard, dollarBill, handCloth, takeCup } from './cafeItems.js';
+import { boardingPass, jacketPile, noodlePack, securityTray } from './airportItems.js';
+import { cityMap } from './cityMap.js';
 import { oldPhotoTexture } from './oldPhoto.js';
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -195,6 +198,31 @@ const POSE_LIBRARY = {
     lShoulder: [-0.6, 0, -0.05], lElbow: -0.15,
     rShoulder: [0.25, 0, 0.2], rElbow: -0.1,
   },
+  // Sitting on the front edge of an overstuffed suitcase, leaning over to pull its zip (S04)
+  sit_zip: {
+    bodyY: -0.4, torsoLean: 0.42, torsoTwist: 0, headNod: 0.22, headTilt: -0.05, headYaw: 0, side: -0.18,
+    lShoulder: [-0.6, 0, -0.1], lElbow: -0.3,
+    rShoulder: [-0.6, 0, 0.2], rElbow: -0.3,
+    legX: -1.04,
+  },
+  // Bending to lift a heavy bag with both hands (S04)
+  lift: {
+    bodyY: -0.03, torsoLean: 0.32, torsoTwist: 0, headNod: 0.2, headTilt: 0, headYaw: 0,
+    lShoulder: [-0.7, 0, -0.1], lElbow: -0.3,
+    rShoulder: [-0.7, 0, 0.1], rElbow: -0.3,
+  },
+  // Carrying a pile of clothes in both arms, forearms under it (hold `jacket_pile`, S04)
+  carry_pile: {
+    bodyY: 0, torsoLean: -0.06, torsoTwist: 0, headNod: -0.04, headTilt: 0.06, headYaw: 0,
+    lShoulder: [-0.2, 0, -0.33], lElbow: -1.45,
+    rShoulder: [-0.2, 0, 0.33], rElbow: -1.45,
+  },
+  // Pointing at something straight ahead and a little above (a sign behind the other person, S05)
+  point_ahead: {
+    bodyY: 0.02, torsoLean: 0.05, torsoTwist: -0.1, headNod: -0.04, headTilt: 0.04, headYaw: 0,
+    lShoulder: [0.12, 0, -0.2], lElbow: -0.35,
+    rShoulder: [-1.78, 0, 0.22], rElbow: -0.05,
+  },
   // Pulling a rolling suitcase behind
   drag: {
     bodyY: 0, torsoLean: 0.04, torsoTwist: -0.05, headNod: 0, headTilt: 0, headYaw: 0,
@@ -225,6 +253,25 @@ const POSE_LIBRARY = {
     bodyY: -0.03, torsoLean: 0.2, torsoTwist: 0.55, headNod: 0.04, headTilt: -0.12, headYaw: -0.35,
     lShoulder: [-0.55, 0, -0.2], lElbow: -1.35,
     rShoulder: [-0.75, 0, 0.25], rElbow: -0.7,
+  },
+  // Leaning out of a queue to see what is going on (`side`: sideways lean of the whole torso)
+  peek_left: {
+    bodyY: -0.02, torsoLean: 0.04, torsoTwist: 0, headNod: 0, headTilt: -0.12, headYaw: 0, side: 0.42,
+    lShoulder: [0.1, 0, -0.3], lElbow: -0.3, rShoulder: [0.1, 0, 0.1], rElbow: -0.3,
+  },
+  peek_right: {
+    bodyY: -0.02, torsoLean: 0.04, torsoTwist: 0, headNod: 0, headTilt: 0.12, headYaw: 0, side: -0.42,
+    lShoulder: [0.1, 0, -0.1], lElbow: -0.3, rShoulder: [0.1, 0, 0.3], rElbow: -0.3,
+  },
+  // Wiping a worktop with the right hand
+  wipe: {
+    bodyY: -0.03, torsoLean: 0.16, torsoTwist: 0.05, headNod: 0.14, headTilt: 0.04, headYaw: 0,
+    lShoulder: [-0.5, 0, -0.2], lElbow: -0.6, rShoulder: [-0.95, 0, 0.1], rElbow: -0.35,
+  },
+  // Drinking from the cup in the right hand (the hand is placed at the mouth in update())
+  sip: {
+    bodyY: 0.01, torsoLean: -0.04, torsoTwist: 0, headNod: -0.06, headTilt: 0.04, headYaw: 0,
+    lShoulder: [0.1, 0, -0.16], lElbow: -0.3, rShoulder: [-1.5, 0, 0.1], rElbow: -1.5,
   },
   // Seated, reaching out to hold someone's hand
   sit_reach: {
@@ -369,6 +416,51 @@ const LOOKS = {
     phase: 2.9,
     blinkPhase: 0.9,
   },
+  // Grace, the check-in agent (S04): navy airline blazer, red neck scarf, low bun, gold name badge
+  airline_agent: {
+    face: { head: [0.95, 1.02, 0.9], jaw: 0.16, eyeShape: 'almond', eyeSize: 1.05, eyeGap: 0.125, browShape: 'arch', browThick: 0.014, browLen: 0.1, browY: 0.19, nose: 'dot', mouthWidth: 0.86 },
+    skin: 0xf3d2b8,
+    top: 0x1e3a8a,
+    topDark: 0x172554,
+    blouse: 0xf8fafc,
+    pants: 0x1e3a8a,
+    shoes: 0x111111,
+    hands: 0x2a211c,
+    hair: 0x3b2417,
+    outfit: 'blazer',
+    hairStyle: 'bun',
+    scarf: 0xdc2626,
+    chestBadge: 0xfacc15,
+    earrings: 0xfacc15,
+    lashes: true,
+    restLid: 0.14,
+    blush: 0.35,
+    phase: 1.3,
+    blinkPhase: 0.6,
+    height: 0.97,
+  },
+  // Airport security officer (S04): light blue uniform shirt, dark tie and cap, shoulder boards, badge
+  security_officer: {
+    face: { head: [1.04, 0.96, 0.94], jaw: -0.06, eyeSize: 0.94, eyeGap: 0.14, browThick: 0.03, browLen: 0.12, browTilt: 0.05, browY: 0.17, nose: 'line', mouthWidth: 1.05 },
+    mustache: true,
+    skin: 0xd9a47c,
+    top: 0xbfdbfe,
+    topDark: 0x93c5fd,
+    pants: 0x1e293b,
+    shoes: 0x111111,
+    hands: 0x2a211c,
+    hair: 0x1c1917,
+    tie: 0x1e293b,
+    outfit: 'suit',
+    hairStyle: 'buzz',
+    cap: 0x1e293b,
+    epaulettes: 0x1e293b,
+    chestBadge: 0xfacc15,
+    restLid: 0.3,
+    phase: 2.2,
+    blinkPhase: 1.4,
+    height: 1.04,
+  },
   // Bà Lan: Mr. Park's wife, 68, in a care home. Grey bun, round glasses, lavender cardigan.
   lan: {
     skin: 0xf1cfae,
@@ -475,6 +567,72 @@ const LOOKS = {
     blinkPhase: 1.4,
     height: 0.98,
   },
+  // Mia: the till at a self-serve café. Two afro puffs, hairband, mustard tee, the widest smile in town.
+  cafe_mia: {
+    face: { head: [1.0, 0.97, 0.93], jaw: 0.05, eyeSize: 1.14, eyeGap: 0.14, eyeY: 0.045, browShape: 'arch', browThick: 0.016, browLen: 0.11, browTilt: -0.05, nose: 'button', mouthWidth: 1.12 },
+    skin: 0xc68a5c,
+    noseColor: 0xb0744a,
+    top: 0xf4b63f,
+    topDark: 0xd99a22,
+    pants: 0x334155,
+    shoes: 0xf8fafc,
+    hands: 0x2a211c,
+    hair: 0x2a1a14,
+    band: 0xef4444,
+    outfit: 'tee',
+    hairStyle: 'puffs',
+    earrings: 0xfacc15,
+    lashes: true,
+    restLid: 0.06,
+    blush: 0.45,
+    phase: 1.9,
+    blinkPhase: 0.9,
+    height: 0.97,
+  },
+  // Carol: a regular in her sixties. Short silver hair, red glasses, lilac cardigan, pearls.
+  cafe_carol: {
+    face: { head: [1.02, 0.95, 0.93], jaw: -0.02, eyeSize: 0.9, eyeGap: 0.135, eyeY: 0.035, browShape: 'arch', browThick: 0.014, browLen: 0.1, browTilt: -0.12, browY: 0.155, nose: 'dot', mouthWidth: 0.95 },
+    skin: 0xf7d5bf,
+    top: 0xa78bfa,
+    topDark: 0x7c5cd6,
+    pants: 0x475569,
+    shoes: 0x7f1d1d,
+    hands: 0x2a211c,
+    hair: 0xd5dae3,
+    brow: 0x8d847d,
+    glasses: true,
+    glassesColor: 0xdc2626,
+    pearls: true,
+    outfit: 'cardigan',
+    hairStyle: 'perm',
+    restLid: 0.14,
+    blush: 0.5,
+    phase: 4.2,
+    blinkPhase: 2.6,
+    height: 0.94,
+    tempo: 0.7,
+  },
+  // Ben: works in the kitchen. Tall, beard, buzz cut, grey tee under the apron.
+  cafe_ben: {
+    face: { head: [1.03, 1.0, 0.94], jaw: -0.08, eyeSize: 0.96, eyeGap: 0.14, browThick: 0.027, browLen: 0.125, browTilt: 0.02, nose: 'button', mouthWidth: 1.05 },
+    skin: 0xeab98f,
+    noseColor: 0xd79f72,
+    top: 0xcbd5e1,
+    topDark: 0x94a3b8,
+    pants: 0x1f2937,
+    shoes: 0x111111,
+    hands: 0x2a211c,
+    hair: 0x6b3417,
+    brow: 0x5a2b12,
+    beard: true,
+    outfit: 'tee',
+    hairStyle: 'buzz',
+    restLid: 0.12,
+    blush: 0.25,
+    phase: 0.8,
+    blinkPhase: 1.7,
+    height: 1.05,
+  },
   // Two backpackers walking into the café: blond guy in a green hoodie, red cap
   tourist_m: {
     face: { head: [1.02, 1.0, 0.94], jaw: -0.06, eyeSize: 0.95, browThick: 0.02, browLen: 0.12, nose: 'line', freckles: 0xc2703d, mouthWidth: 1.1 },
@@ -492,6 +650,23 @@ const LOOKS = {
     phase: 0.4,
     blinkPhase: 1.1,
     height: 1.06,
+  },
+  // Another lost visitor in Seoul: ginger fringe, orange hoodie (S05)
+  tourist_lost: {
+    face: { head: [1.0, 1.02, 0.94], jaw: 0.02, eyeSize: 1.05, browThick: 0.022, browLen: 0.12, nose: 'line', mouthWidth: 1.05 },
+    skin: 0xf6cfae,
+    top: 0xf97316,
+    topDark: 0xc2570c,
+    pants: 0x334155,
+    shoes: 0xf8fafc,
+    hands: 0x2a211c,
+    hair: 0x9a4a16,
+    outfit: 'hoodie',
+    hairStyle: 'fringe',
+    restLid: 0.08,
+    phase: 0.9,
+    blinkPhase: 1.5,
+    height: 1.0,
   },
   // ...and his friend with an auburn ponytail and a sky-blue cardigan
   tourist_f: {
@@ -622,6 +797,12 @@ export function createStickman({ look: lookId, role } = {}) {
       skirt.position.y = -0.03;
       hips.add(skirt);
     }
+  } else if (look.outfit === 'tee') {
+    // Plain T-shirt: a round collar
+    const collar = inked(new THREE.TorusGeometry(0.118, 0.022, 8, 24), look.topDark, { outline: 0.003, shadow: false });
+    collar.rotation.x = Math.PI / 2 - 0.22;
+    collar.position.set(0, 0.625, 0.02);
+    torsoPivot.add(collar);
   } else if (look.outfit === 'blazer') {
     // Blazer over a blouse: soft V neckline, lapels, one button, no tie
     const blouseGeo = new THREE.ConeGeometry(0.11, 0.3, 3);
@@ -661,6 +842,84 @@ export function createStickman({ look: lookId, role } = {}) {
       b.position.set(0.05, by, 0.17);
       torsoPivot.add(b);
     }
+  }
+
+  // Café apron (beat `"apron": true`): a bib and a wrap-around skirt, strap and pocket
+  const apron = new THREE.Group();
+  {
+    const wrap = (rTop, rBot, h, y, half) => {
+      const geo = new THREE.CylinderGeometry(rTop, rBot, h, 28, 1, true, -half, half * 2).scale(1.14, 1, 0.94);
+      const m = inked(geo, 0x0f766e, { outline: 0.004, shadow: false, matOpts: { side: THREE.DoubleSide } });
+      m.position.y = y;
+      apron.add(m);
+    };
+    wrap(0.205, 0.205, 0.24, 0.4, 0.72);
+    wrap(0.205, 0.235, 0.42, 0.08, 1.75);
+    const pocket = inked(new THREE.BoxGeometry(0.17, 0.11, 0.012), 0x0b5c55, { outline: 0.003, shadow: false });
+    pocket.position.set(0, 0.17, 0.212);
+    const badge = new THREE.Mesh(new THREE.CircleGeometry(0.034, 20), flatMat(0xfde68a));
+    badge.position.set(0, 0.41, 0.2);
+    const tie = inked(new THREE.TorusGeometry(0.212, 0.014, 6, 30).rotateX(Math.PI / 2).scale(1.1, 1, 0.9), 0x0b5c55, { outline: 0.002, shadow: false });
+    tie.position.y = 0.29;
+    apron.add(pocket, badge, tie);
+    apron.visible = false;
+    torsoPivot.add(apron);
+  }
+  // Dish towel over the shoulder (beat `"towel": true`): the sign of the café staff
+  const towel = new THREE.Group();
+  {
+    const path = [[0.205, 0.2], [0.215, 0.36], [0.2, 0.5], [0.14, 0.62], [0.04, 0.685], [-0.06, 0.68], [-0.15, 0.61], [-0.2, 0.49], [-0.21, 0.34]];
+    const strip = (w, x, color, thick, outline) => {
+      // profile in (z, y), extruded along x
+      const s = new THREE.Shape();
+      path.forEach(([z, y], i) => (i ? s.lineTo(z, y) : s.moveTo(z, y)));
+      for (const [z, y] of [...path].reverse()) {
+        const d = Math.hypot(z, y - 0.4) || 1;
+        s.lineTo(z + (z / d) * thick, y + ((y - 0.4) / d) * thick);
+      }
+      s.closePath();
+      const geo = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: false });
+      geo.rotateY(-Math.PI / 2).translate(w / 2, 0, 0); // shape x -> +z, depth -> -x
+      const m = inked(geo, color, { outline });
+      m.position.x = x;
+      return m;
+    };
+    towel.add(strip(0.14, 0.145, 0xf8fafc, 0.026, 0.004), strip(0.018, 0.105, 0x2563eb, 0.031, 0), strip(0.018, 0.185, 0x2563eb, 0.031, 0));
+    towel.visible = false;
+    torsoPivot.add(towel);
+  }
+
+  // Neck scarf (airline staff): a knot at the throat and two short tails
+  if (look.scarf) {
+    const knot = inked(new THREE.SphereGeometry(0.045, 12, 10).scale(1.2, 0.8, 0.7), look.scarf, { outline: 0.003, shadow: false });
+    knot.position.set(0.02, 0.6, 0.15);
+    torsoPivot.add(knot);
+    for (const [side, rz] of [[-1, 0.5], [1, -0.25]]) {
+      const tail = inked(new THREE.ConeGeometry(0.04, 0.13, 3).rotateX(Math.PI).scale(1, 1, 0.35), look.scarf, { outline: 0.003, shadow: false });
+      tail.position.set(0.02 + side * 0.035, 0.53, 0.165);
+      tail.rotation.set(-0.2, 0, rz);
+      torsoPivot.add(tail);
+    }
+  }
+  // Uniform shoulder boards
+  if (look.epaulettes) {
+    for (const side of [-1, 1]) {
+      const ep = inked(new THREE.BoxGeometry(0.13, 0.025, 0.07), look.epaulettes, { outline: 0.003, shadow: false });
+      ep.position.set(side * 0.19, 0.6, 0);
+      ep.rotation.z = side * -0.35;
+      torsoPivot.add(ep);
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.027, 0.072), flatMat(0xfacc15));
+      stripe.position.copy(ep.position).add(new THREE.Vector3(side * 0.04, -0.014, 0));
+      stripe.rotation.z = ep.rotation.z;
+      torsoPivot.add(stripe);
+    }
+  }
+  // Small badge on the left chest (name tag / security shield)
+  if (look.chestBadge) {
+    const badge = inked(new THREE.BoxGeometry(0.06, 0.035, 0.01), look.chestBadge, { outline: 0.002, shadow: false });
+    badge.position.set(-0.1, 0.42, 0.182);
+    badge.rotation.set(-0.1, -0.35, 0);
+    torsoPivot.add(badge);
   }
 
   // Staff lanyard: two straps from the neck down to an ID card on the chest
@@ -794,6 +1053,10 @@ export function createStickman({ look: lookId, role } = {}) {
     const lid = new THREE.Group();
     const lidSkin = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), skinMat);
     lidSkin.scale.set(1.15, 1.3, 0.62);
+    lidSkin.receiveShadow = true;
+    // Shade the lid like the patch of face it lies on, not like a small ball lit from above
+    const lidN = lidSkin.geometry.attributes.normal;
+    for (let i = 0; i < lidN.count; i += 1) lidN.setXYZ(i, 0, 0, 1);
     lid.add(lidSkin);
     const lidLine = new THREE.Mesh(new THREE.CapsuleGeometry(0.011, 0.1, 4, 8).rotateZ(Math.PI / 2), inkMat);
     lidLine.position.z = 0.012;
@@ -866,6 +1129,27 @@ export function createStickman({ look: lookId, role } = {}) {
   const flatMouth = new THREE.Mesh(new THREE.CapsuleGeometry(0.014, 0.1, 4, 8).rotateZ(Math.PI / 2), inkMat);
   flatMouth.visible = false;
   mouth.add(flatMouth);
+
+  // Grin (beat `"smile"` above 1): a wide half-moon of teeth, with an optional glint
+  const grin = new THREE.Group();
+  {
+    const half = (r) => new THREE.CircleGeometry(r, 32, Math.PI, Math.PI).scale(1, 0.78, 1);
+    const line = new THREE.Mesh(half(0.128), inkMat);
+    line.position.y = 0.012;
+    const teeth = new THREE.Mesh(half(0.108), flatMat(0xffffff));
+    teeth.position.set(0, 0.002, 0.003);
+    const seam = new THREE.Mesh(new THREE.PlaneGeometry(0.19, 0.005), flatMat(0xcbd5e1));
+    seam.position.set(0, -0.034, 0.005);
+    grin.add(line, teeth, seam);
+    grin.position.set(0, 0.04, 0.03);
+    grin.visible = false;
+    mouth.add(grin);
+  }
+  const glintStar = new THREE.Mesh(new THREE.ShapeGeometry(starShape(0.12, 0.022, 4)), flatMat(0xffffff, { depthTest: false, transparent: true }));
+  glintStar.renderOrder = 6;
+  glintStar.position.set(0.085, 0.03, 0.06);
+  glintStar.visible = false;
+  mouth.add(glintStar);
 
   // Wavy nervous mouth
   const wavePts = [];
@@ -941,6 +1225,7 @@ export function createStickman({ look: lookId, role } = {}) {
   };
 
   let ponytail = null;
+  const hairTufts = []; // stick-out bits that a beanie pulled over the head hides
   if (look.hairStyle === 'quiff') {
     // Short back and sides, volume on top, side-swept "comma" fringe (K-drama lead)
     hairCap(0.27);
@@ -1000,12 +1285,14 @@ export function createStickman({ look: lookId, role } = {}) {
       tuft.rotation.set(-0.55, 0, rz);
       tuft.scale.setScalar(s);
       headPivot.add(tuft);
+      hairTufts.push(tuft);
     }
     // Cowlick
     const curl = inked(new THREE.TorusGeometry(0.06, 0.018, 6, 14, Math.PI * 1.3), look.hair, { outline: 0.004, shadow: false });
     curl.position.set(0.03, HEAD_Y + HEAD_R * 0.98 + 0.05, -0.02);
     curl.rotation.set(0, Math.PI / 2, 0.4);
     headPivot.add(curl);
+    hairTufts.push(curl);
   } else if (look.hairStyle === 'bald') {
     // Grey side hair, bald top
     for (const side of [-1, 1]) {
@@ -1022,6 +1309,85 @@ export function createStickman({ look: lookId, role } = {}) {
     );
     backHair.position.y = HEAD_Y;
     headPivot.add(backHair);
+  }
+
+  if (look.hairStyle === 'puffs') {
+    // Two round afro puffs high on the head, tied back with a hairband
+    hairCap(0.24, 1.045);
+    hairBack(1.95, 1.055, 1.02);
+    for (const side of [-1, 1]) {
+      const puff = new THREE.Group();
+      puff.position.set(side * 0.33, HEAD_Y + 0.4, -0.06);
+      for (let i = 0; i < 15; i++) {
+        const y = 1 - (i / 14) * 2;
+        const q = Math.sqrt(1 - y * y);
+        const b = inked(new THREE.SphereGeometry(0.085, 10, 8), look.hair, { outline: 0.004, shadow: false });
+        b.position.set(Math.cos(i * 2.4) * q * 0.1, y * 0.1, Math.sin(i * 2.4) * q * 0.1);
+        puff.add(b);
+      }
+      headPivot.add(puff);
+    }
+    const band = inked(new THREE.TorusGeometry(HEAD_R * 1.06, 0.024, 8, 40, Math.PI), look.band || 0xef4444, { outline: 0.003, shadow: false });
+    band.scale.set(HEAD_SCALE.x, HEAD_SCALE.y, 1);
+    band.position.set(0, HEAD_Y, 0.07);
+    band.rotation.x = 0.18;
+    headPivot.add(band);
+  }
+  if (look.hairStyle === 'perm') {
+    // Short set perm: soft round curls over the crown, ending at the ears
+    hairCap(0.24, 1.04);
+    hairBack(1.7, 1.055, 1.02);
+    const h01 = (n) => {
+      const v = Math.sin(n * 12.9898) * 43758.5453;
+      return v - Math.floor(v);
+    };
+    for (let i = 0; i < 74; i++) {
+      const y = 1 - (i / 73) * 1.15;
+      const q = Math.sqrt(Math.max(0, 1 - y * y));
+      const x = Math.sin(i * 2.39996) * q;
+      const z = Math.cos(i * 2.39996) * q;
+      if (z > 0.05 && y < 0.6 - 0.28 * Math.abs(x)) continue; // keep the face clear
+      const curl = inked(new THREE.SphereGeometry(0.088 + h01(i) * 0.025, 12, 9), look.hair, { outline: 0.0035, shadow: false });
+      const out = HEAD_R * (1.0 + h01(i + 40) * 0.05);
+      curl.position.set(x * out * HEAD_SCALE.x, HEAD_Y + y * out * HEAD_SCALE.y, z * out * HEAD_SCALE.z);
+      headPivot.add(curl);
+    }
+  }
+  if (look.hairStyle === 'buzz') {
+    hairCap(0.25, 1.022);
+    hairBack(1.6, 1.028);
+  }
+  if (look.beard) {
+    // Full beard: a shell round the jaw up to the ears, with the mouth left clear
+    const r = HEAD_R * 1.014;
+    const geo = new THREE.SphereGeometry(r, 80, 40, -0.6, Math.PI + 1.2, Math.PI * 0.4, Math.PI * 0.56);
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      // pull the top edge down in front, so the cheeks and the mouth stay free
+      const x = pos.getX(i);
+      const z = pos.getZ(i);
+      const q = Math.hypot(x, z) || 1;
+      // behind the ears the edge stays up, so the beard runs into the back hair
+      const edge = -0.222 + 0.36 * (z < 0 ? 1 : Math.pow(Math.min(1, Math.abs(x / q)), 7));
+      if (pos.getY(i) > edge) {
+        const nq = Math.sqrt(r * r - edge * edge);
+        pos.setXYZ(i, (x / q) * nq, edge, (z / q) * nq);
+      }
+    }
+    geo.scale(HEAD_SCALE.x, HEAD_SCALE.y, HEAD_SCALE.z);
+    taperJaw(geo);
+    geo.computeVertexNormals();
+    const beard = inked(geo, look.hair, { outline: 0, shadow: false, matOpts: { side: THREE.DoubleSide } });
+    beard.position.y = HEAD_Y;
+    headPivot.add(beard);
+  }
+  if (look.pearls) {
+    for (let i = 0; i < 11; i++) {
+      const a = -1.2 + (i / 10) * 2.4;
+      const p = inked(new THREE.SphereGeometry(0.019, 10, 8), 0xfffbf2, { outline: 0.002, shadow: false });
+      p.position.set(Math.sin(a) * 0.13, 0.585 - Math.cos(a) * 0.035, Math.cos(a) * 0.14 + 0.04);
+      torsoPivot.add(p);
+    }
   }
 
   if (look.hairStyle === 'bob') {
@@ -1123,19 +1489,19 @@ export function createStickman({ look: lookId, role } = {}) {
   if (look.glasses) {
     const frameGeo = new THREE.TorusGeometry(0.082, 0.012, 8, 26);
     for (const x of [-F.eyeGap, F.eyeGap]) {
-      const f = new THREE.Mesh(frameGeo, inkMat);
+      const f = new THREE.Mesh(frameGeo, look.glassesColor ? flatMat(look.glassesColor) : inkMat);
       f.position.set(...onFace(x, F.eyeY, 0.03));
       f.rotation.y = faceYaw(x);
       headPivot.add(f);
     }
-    const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.014, 0.014), inkMat);
+    const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.014, 0.014), look.glassesColor ? flatMat(look.glassesColor) : inkMat);
     bridge.position.set(...onFace(0, F.eyeY + 0.01, 0.045));
     headPivot.add(bridge);
   }
 
   const skinShade = (k) => new THREE.Color(look.skin).multiplyScalar(k).getHex();
   if (F.nose === 'button') {
-    const nose = inked(new THREE.SphereGeometry(0.045, 14, 12), 0xeab48e, { outline: 0.004, shadow: false });
+    const nose = inked(new THREE.SphereGeometry(0.045, 14, 12), look.noseColor ?? 0xeab48e, { outline: 0.004, shadow: false });
     nose.position.set(...onFace(0, -0.04, 0.02));
     headPivot.add(nose);
   } else if (F.nose === 'dot') {
@@ -1307,15 +1673,56 @@ export function createStickman({ look: lookId, role } = {}) {
     set.forEach((m) => (m.visible = false));
     sleeves.push(set);
   });
+  // Putting a jacket on step by step (`dress` in update): the jacket is two front panels hinged at the
+  // back, plus one straight sleeve per arm that covers it from the shoulder down as the arm pushes through.
+  const capsuleProfile = [];
+  for (let k = 0; k <= 18; k++) {
+    const y = -0.35 + (0.7 * k) / 18;
+    const a = Math.abs(y) - 0.15;
+    capsuleProfile.push(new THREE.Vector2(Math.max(0.002, a > 0 ? Math.sqrt(Math.max(0, 0.04 - a * a)) : 0.2), y));
+  }
+  const donParts = JACKET_COLORS.map((color, i) => {
+    const s = 1.12 + i * 0.11;
+    const back = 0.2 * 0.82 * s;
+    const panel = (phiStart) => {
+      // LatheGeometry: phi 0 = front (+z), left side = phi in (pi, 2pi)
+      const geo = new THREE.LatheGeometry(capsuleProfile, 22, phiStart, Math.PI - 0.05);
+      geo.scale(1.05 * s, 1 + i * 0.04, 0.82 * s);
+      const mesh = inked(geo, color, { outline: 0.006, matOpts: { side: THREE.DoubleSide } });
+      mesh.position.z = back;
+      const hinge = new THREE.Group();
+      hinge.position.set(0, 0.33, -back);
+      hinge.add(mesh);
+      hinge.visible = false;
+      torsoPivot.add(hinge);
+      return hinge;
+    };
+    const left = panel(Math.PI);
+    const right = panel(0.05);
+    const slide = [armL, armR].map((arm) => {
+      const tube = limb(0.052 + 0.018 * (i + 1), 0.56, color);
+      tube.visible = false;
+      arm.shoulder.add(tube);
+      return tube;
+    });
+    // the jacket rolled up in the hand, before it is shaken out
+    const bundleGeo = new THREE.SphereGeometry(0.13, 14, 10);
+    bundleGeo.scale(1.25, 0.7, 0.9);
+    const bundle = inked(bundleGeo, color, { outline: 0.005 });
+    bundle.position.set(0, -0.36, 0.05);
+    bundle.visible = false;
+    armR.elbow.add(bundle);
+    return { left, right, slide, bundle };
+  });
   const hatMeshes = [];
   {
     // Hat 1: knitted beanie with a pompom
     const beanie = new THREE.Group();
-    const capGeo = new THREE.SphereGeometry(HEAD_R * 1.07, 30, 16, 0, Math.PI * 2, 0, Math.PI * 0.36);
+    const capGeo = new THREE.SphereGeometry(HEAD_R * 1.14, 30, 16, 0, Math.PI * 2, 0, Math.PI * 0.31); // clear of the hair tufts
     capGeo.scale(HEAD_SCALE.x, HEAD_SCALE.y, HEAD_SCALE.z);
     beanie.add(inked(capGeo, 0x2563eb, { outline: 0.005, matOpts: { side: THREE.DoubleSide } }));
     const pom = inked(new THREE.SphereGeometry(0.08, 14, 10), 0xffffff, { outline: 0.004 });
-    pom.position.y = HEAD_R * 1.04;
+    pom.position.y = HEAD_R * 1.11;
     beanie.add(pom);
     beanie.position.y = HEAD_Y;
     // Hat 2: orange bucket hat balanced on top of the beanie
@@ -1337,6 +1744,7 @@ export function createStickman({ look: lookId, role } = {}) {
 
   // Things a character can hold in the right hand (`"hold"` in the beat)
   const held = {};
+  const heldL = {}; // left hand (beat `"hold_l"`)
   {
     // Rolling suitcase: handle in the hand, case trailing on the floor
     const sc = new THREE.Group();
@@ -1455,6 +1863,16 @@ export function createStickman({ look: lookId, role } = {}) {
     pp.position.set(0, -0.09, 0.07);
     pp.rotation.set(-0.3, 0, 0);
     held.passport = pp;
+    // Airport (S04): boarding pass, noodle pack, a security tray hanging from one hand
+    held.boarding_pass = boardingPass();
+    held.boarding_pass.position.set(0, -0.08, 0.06);
+    held.boarding_pass.rotation.set(-0.3, 0, 0);
+    held.noodles = noodlePack();
+    held.noodles.position.set(0, -0.09, 0.07);
+    held.noodles.rotation.set(-0.3, 0, 0);
+    held.tray = securityTray();
+    held.tray.rotation.set(Math.PI / 2, 0, 0);
+    held.tray.position.set(0, -0.2, 0.05);
     // Bunch of keys on a ring with a red tag (the agent opening an apartment)
     const ky = new THREE.Group();
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.006, 6, 16), toonMat(0xd4d4d8));
@@ -1485,6 +1903,34 @@ export function createStickman({ look: lookId, role } = {}) {
     sh.position.set(0, -0.06, 0.06);
     sh.rotation.set(0.2, 0, 0.35);
     held.sash_handle = sh;
+    // Café: bank card, dollar bill, cleaning cloth, clear cup (empty / iced coffee)
+    const place = (item, pos, rot = [0, 0, 0]) => {
+      item.position.set(...pos);
+      item.rotation.set(...rot);
+      return item;
+    };
+    held.card = place(bankCard(), [0, -0.1, 0.05], [-0.4, 0, 0]);
+    held.dollar = place(dollarBill(), [0, -0.1, 0.06], [-0.35, 0, Math.PI]);
+    held.towel = place(handCloth(), [0, -0.075, 0.03]);
+    held.cup_empty = takeCup();
+    held.iced_cup = takeCup({ full: true });
+    heldL.cup_empty = takeCup();
+    heldL.iced_cup = takeCup({ full: true });
+    for (const item of Object.values(heldL)) {
+      item.visible = false;
+      armL.hand.add(item);
+    }
+    // Everything Minh wore, carried in both arms (pose `carry_pile`): sits on the forearms, not in a hand
+    var pile = jacketPile();
+    pile.scale.setScalar(0.9);
+    pile.position.set(0, 0.28, 0.33);
+    pile.visible = false;
+    torsoPivot.add(pile);
+    // Paper map held open in front of the chest (beat `map_open` / `map_flip`), top edge tilted away
+    var paperMap = cityMap();
+    paperMap.position.set(0, 0.25, 0.42);
+    paperMap.rotation.x = 0.4;
+    torsoPivot.add(paperMap);
     var fallingCup = makeMug(); // dropped cup, animated in the character's own space
     for (const item of Object.values(held)) {
       item.visible = false;
@@ -1509,6 +1955,65 @@ export function createStickman({ look: lookId, role } = {}) {
     root.add(cupShards);
   }
   const _handW = new THREE.Vector3();
+  const _dressOff = new THREE.Vector3();
+  // Keyframed value: keys [[u, v], ...] (v a number or [x, y, z]), smooth between keys
+  const _keyed = (keys, u) => {
+    if (u <= keys[0][0]) return keys[0][1];
+    for (let i = 1; i < keys.length; i++) {
+      const [u1, v1] = keys[i];
+      if (u <= u1) {
+        const [u0, v0] = keys[i - 1];
+        const k = u1 > u0 ? (u - u0) / (u1 - u0) : 1;
+        const e = k * k * (3 - 2 * k);
+        return Array.isArray(v0) ? v0.map((a, j) => a + (v1[j] - a) * e) : v0 + (v1 - v0) * e;
+      }
+    }
+    return keys[keys.length - 1][1];
+  };
+  // One jacket going on, u = 0..1 (torso-local hand targets; shoulders at x +-0.2, y 0.53):
+  // pick it up, collar to the left shoulder, left arm in, right arm in behind the back, shrug, zip
+  const DON = {
+    pR: [[0, [0.24, 0.12, 0.3]], [0.13, [0.22, -0.02, 0.38]], [0.2, [0.22, 0.04, 0.37]], [0.3, [-0.12, 0.6, 0.18]],
+      [0.46, [-0.05, 0.66, 0.06]], [0.51, [0.42, 0.5, 0.1]], [0.55, [0.42, 0.28, -0.16]], [0.58, [0.34, 0.08, -0.3]],
+      [0.7, [0.36, 0.0, -0.28]], [0.78, [0.32, 0.12, 0.1]], [0.86, [0.03, 0.1, 0.27]], [0.9, [0.03, 0.1, 0.27]],
+      [0.97, [0.03, 0.45, 0.25]], [1, [0.03, 0.45, 0.25]]],
+    wR: [[0, 0], [0.06, 1], [0.74, 1], [0.8, 0.3], [0.85, 1], [0.97, 1], [1, 0]],
+    pL: [[0.26, [-0.3, 0.25, 0.25]], [0.32, [-0.4, 0.05, 0.25]], [0.48, [-0.44, 0.0, 0.15]], [0.5, [-0.44, 0.0, 0.15]],
+      [0.6, [-0.3, 0.1, 0.12]], [0.86, [-0.03, 0.1, 0.27]], [1, [-0.03, 0.1, 0.27]]],
+    wL: [[0.24, 0], [0.32, 1], [0.5, 1], [0.6, 0], [0.82, 0], [0.87, 1], [0.97, 1], [1, 0]],
+    thL: [[0.22, -1.25], [0.33, -1.2], [0.48, -0.35], [0.74, -0.3], [0.8, -0.16], [0.88, -0.16], [0.98, 0]],
+    thR: [[0.22, 2.5], [0.57, 2.45], [0.7, 0.4], [0.8, 0.16], [0.88, 0.16], [0.98, 0]],
+    lean: [[0, 0], [0.13, 0.32], [0.24, 0.02], [0.8, 0], [0.88, 0.08], [1, 0]],
+    twist: [[0.5, 0], [0.62, -0.28], [0.72, 0]],
+    nod: [[0, 0], [0.1, 0.32], [0.24, 0.05], [0.36, 0.22], [0.5, 0.1], [0.56, 0], [0.84, 0.05], [0.9, 0.38], [1, 0.12]],
+    yaw: [[0.3, 0], [0.4, -0.35], [0.5, -0.2], [0.58, 0.35], [0.7, 0.2], [0.78, 0]],
+    lift: [[0.72, 0], [0.75, 0.05], [0.78, -0.01], [0.81, 0]],
+  };
+  // One hat going on, u = 0..1 (head-local offsets from where the hat sits when worn):
+  // the right hand lifts it beside the head and flicks it up (arms can't reach over this big head),
+  // it spins once in the air and lands, then both hands tug it down at the ears
+  const HAT = {
+    pos: [[0, [0.3, -1.1, 0.35]], [0.3, [0.5, -0.4, 0.14]], [0.4, [0.52, -0.22, 0.1]], [0.44, [0.48, -0.05, 0.08]],
+      [0.52, [0.22, 0.5, 0.04]], [0.6, [0, 0.12, 0]], [0.62, [0, 0, 0]], [1, [0, 0, 0]]],
+    flick: [[0.4, [0.5, -0.15, 0.12]], [0.47, [0.52, 0.05, 0.1]], [0.56, [0.5, 0.0, 0.1]]],
+    spin: [[0.44, 0], [0.62, Math.PI * 2]],
+    wR: [[0, 0], [0.1, 1], [0.5, 1], [0.6, 0], [0.62, 0], [0.68, 1], [0.84, 1], [0.95, 0]],
+    wL: [[0.58, 0], [0.66, 1], [0.84, 1], [0.95, 0]],
+    squash: [[0.6, 1], [0.64, 0.82], [0.72, 1.04], [0.8, 1]],
+    nod: [[0, 0], [0.3, 0.1], [0.5, -0.15], [0.66, 0.08], [0.85, 0.08], [1, 0]],
+  };
+  const _qHand = new THREE.Quaternion();
+  const _qRoot = new THREE.Quaternion();
+  const _qTip = new THREE.Quaternion();
+  const _xAxis = new THREE.Vector3(1, 0, 0);
+  const _off = new THREE.Vector3();
+  // Cups stay upright whatever the arm does; `tip` leans the cup toward the face (drinking)
+  const keepUpright = (arm, item, tip = 0) => {
+    arm.hand.getWorldQuaternion(_qHand).invert();
+    _qHand.multiply(root.getWorldQuaternion(_qRoot));
+    item.position.copy(_off.set(0, 0.035, 0.115).applyQuaternion(_qHand));
+    item.quaternion.copy(_qHand).multiply(_qTip.setFromAxisAngle(_xAxis, tip));
+  };
 
   if (look.clipboard) {
     const board = inked(new THREE.BoxGeometry(0.3, 0.4, 0.025), 0x9a6b3f, { outline: 0.004 });
@@ -1528,7 +2033,7 @@ export function createStickman({ look: lookId, role } = {}) {
     armL.hand.add(board);
   }
 
-  function applyEmotion(emotion, t, speaking, talkLevel = null, blinkExtra = 0) {
+  function applyEmotion(emotion, t, speaking, talkLevel = null, blinkExtra = 0, smileK = 1, glint = -1) {
     const blinkAmt = Math.max(blinkExtra, blinkAmount(t, look.blinkPhase || 0));
 
     let eyeSX = 1;
@@ -1564,6 +2069,12 @@ export function createStickman({ look: lookId, role } = {}) {
         break;
       case 'shocked':
         lidAmt = 0; eyeSX = 1.35; eyeSY = 1.45; browLZ = -0.25; browRZ = 0.25; browLY = browRY = 0.07;
+        mouthKind = 'open';
+        shock.visible = true;
+        break;
+      case 'surprised':
+        // Taken aback, not cross: wide eyes, brows up with the inner ends raised
+        lidAmt = 0; eyeSX = 1.25; eyeSY = 1.35; browLZ = 0.2; browRZ = -0.2; browLY = browRY = 0.06;
         mouthKind = 'open';
         shock.visible = true;
         break;
@@ -1656,6 +2167,14 @@ export function createStickman({ look: lookId, role } = {}) {
     }
     if (talkOpen > 0 && mouthKind !== 'open') mouthKind = 'talk';
 
+    const grinning = mouthKind === 'smile' && smileK > 1.04;
+    if (grinning) mouthKind = 'grin';
+    grin.visible = grinning;
+    grin.scale.setScalar(0.62 + (smileK - 1) * 1.5);
+    const gk = glint / 0.55;
+    glintStar.visible = grinning && gk > 0 && gk < 1;
+    glintStar.scale.setScalar(Math.max(0.001, Math.sin(clamp01(gk) * Math.PI) * 1.25));
+    glintStar.rotation.z = gk * 1.2;
     smile.visible = mouthKind === 'smile';
     smile.rotation.z = smileFlip ? 0 : Math.PI;
     smile.position.y = smileFlip ? -0.02 : 0.035;
@@ -1697,13 +2216,26 @@ export function createStickman({ look: lookId, role } = {}) {
     layerPop = 1, // 0..1 how far the newest jacket has popped on
     hats = 0, // hats stacked on the head (0..2)
     hatPop = 1,
+    holdL = null, // left hand: 'iced_cup' | 'cup_empty'
+    towel: towelOn = false, // dish towel over the shoulder
+    apron: apronOn = false,
+    smile: smileK = 1, // above 1: a widening grin
+    glint = -1, // seconds since the teeth started to glint (< 0 = off)
     grab = null, // { r: {at:[x,y,z], w}, l: {...} }: put that hand on a world point (w 0..1)
+    dress = null, // 0..1 progress of the next jacket going on (step by step), null = none
+    hatDress = null, // 0..1 progress of the next hat going on
+    map = null, // { open: 0..1, flip: 0..1 }: paper map in both hands (0 = put away; flip 1 = right way up)
   }) {
     // 'cup_drop': the cup slips from the hand 0.3s into the beat and smashes on the floor
     const DROP_AT = 0.3;
     const dropping = hold === 'cup_drop' && poseAge >= DROP_AT;
     const shown = hold === 'cup_drop' ? (dropping ? null : 'cup') : hold;
     for (const [k, item] of Object.entries(held)) item.visible = k === shown;
+    pile.visible = hold === 'jacket_pile';
+    paperMap.userData.set(map ? map.open : 0, map ? map.flip : 0);
+    for (const [k, item] of Object.entries(heldL)) item.visible = k === holdL;
+    towel.visible = towelOn;
+    apron.visible = apronOn;
     fallingCup.visible = false;
     cupShards.visible = false;
     faceMask.visible = Boolean(mask);
@@ -1713,11 +2245,47 @@ export function createStickman({ look: lookId, role } = {}) {
       j.scale.setScalar(i === nL - 1 ? popScale(layerPop) : 1);
     });
     sleeves.forEach((set, i) => set.forEach((m) => (m.visible = i === nL - 1)));
+    const donning = dress !== null && nL < jackets.length ? nL : -1;
+    const du = donning >= 0 ? clamp01(dress) : 0;
+    const coverL = donning >= 0 ? clamp01((du - 0.33) / 0.15) : 0;
+    const coverR = donning >= 0 ? clamp01((du - 0.57) / 0.13) : 0;
+    donParts.forEach((d, i) => {
+      const on = i === donning;
+      d.bundle.visible = on && du < 0.24;
+      d.left.visible = d.right.visible = on && du >= 0.22;
+      d.slide[0].visible = d.slide[1].visible = false;
+      if (!on) return;
+      d.left.rotation.y = _keyed(DON.thL, du);
+      d.right.rotation.y = _keyed(DON.thR, du);
+      // the arm is straight while it pushes through its sleeve; once through, the normal bending sleeve takes over
+      [coverL, coverR].forEach((c, a) => {
+        d.slide[a].visible = c > 0.02 && c < 1;
+        d.slide[a].scale.set(1, Math.max(0.02, c), 1);
+        sleeves[i][a * 2].visible = sleeves[i][a * 2 + 1].visible = c >= 1;
+      });
+    });
     const nH = Math.max(0, Math.min(hatMeshes.length, Math.floor(hats)));
     hatMeshes.forEach((h, i) => {
       h.visible = i < nH;
       h.scale.setScalar(i === nH - 1 ? popScale(hatPop) : 1);
     });
+    const hatting = hatDress !== null && nH < hatMeshes.length ? nH : -1;
+    const hu = hatting >= 0 ? clamp01(hatDress) : 0;
+    hatMeshes.forEach((h) => {
+      if (h.userData.rest === undefined) h.userData.rest = h.position.clone();
+      h.position.copy(h.userData.rest);
+      h.rotation.y = 0;
+    });
+    if (hatting >= 0) {
+      const h = hatMeshes[hatting];
+      h.visible = true;
+      h.position.add(_dressOff.set(..._keyed(HAT.pos, hu)));
+      const sq = _keyed(HAT.squash, hu);
+      h.scale.set(1 + (1 - sq) * 0.5, sq, 1 + (1 - sq) * 0.5);
+      h.rotation.y = _keyed(HAT.spin, hu);
+    }
+    const beanieOn = nH >= 1 || (hatting === 0 && hu >= 0.6);
+    hairTufts.forEach((m) => (m.visible = !beanieOn));
     const p0 = POSE_LIBRARY[prevPose] || POSE_LIBRARY.idle;
     const p1 = POSE_LIBRARY[pose] || POSE_LIBRARY.idle;
     const same = prevPose === pose;
@@ -1773,7 +2341,7 @@ export function createStickman({ look: lookId, role } = {}) {
 
     torsoPivot.rotation.x = lerp(p0.torsoLean, p1.torsoLean, eTorso);
     torsoPivot.rotation.y = lerp(p0.torsoTwist, p1.torsoTwist, eTorso) + lookYaw * 0.25;
-    torsoPivot.rotation.z = -shift * 0.026 * (1 - walking);
+    torsoPivot.rotation.z = -shift * 0.026 * (1 - walking) + lerp(p0.side || 0, p1.side || 0, eTorso);
 
     // Head: pose + look-at + slow idle drift; nods follow the voice instead of a metronome
     const talkNod = speaking ? Math.sin(timeSec * 4.6 + phase) * 0.03 + (level - 0.4) * 0.05 : 0;
@@ -1809,12 +2377,67 @@ export function createStickman({ look: lookId, role } = {}) {
       gR * 0.6 +
       (pose === 'celebrate' ? Math.sin(timeSec * 9) * 0.25 : 0) +
       (pose === 'wave' ? Math.sin(timeSec * 10) * 0.45 : 0);
+    if (pose === 'wipe') {
+      armR.shoulder.rotation.y += Math.sin(timeSec * 11) * 0.45;
+      armR.shoulder.rotation.x += Math.cos(timeSec * 11) * 0.1;
+    }
     if (walking > 0) {
       // Arms swing opposite to the legs
       armL.shoulder.rotation.x -= stride * 0.35;
       armR.shoulder.rotation.x += stride * 0.35;
     }
 
+    if (pose === 'sip') {
+      // the cup's rim comes to the mouth
+      headPivot.updateWorldMatrix(true, false);
+      _handW.set(0.03, HEAD_Y - 0.27, HEAD_R * 0.9 + 0.03).applyMatrix4(headPivot.matrixWorld);
+      grab = { ...(grab || {}), r: { at: _handW.toArray(), w: clamp01(eSh) } };
+    }
+    if (map && map.open > 0.001) {
+      // both hands stay on the edges of the map while it unfolds and turns (a little further out
+      // while it turns, so its long side clears the clothes)
+      paperMap.position.set(0, 0.25, 0.42 + 0.09 * Math.sin(Math.PI * map.flip));
+      paperMap.updateWorldMatrix(true, false);
+      const w = clamp01(map.open / 0.3);
+      grab = {
+        r: { at: paperMap.userData.grip(1, _handW).toArray(), w },
+        l: { at: paperMap.userData.grip(-1, _handW).toArray(), w },
+      };
+    }
+    if (nL >= 1) {
+      // Several jackets on: the arms can't hang straight any more
+      const bulk = Math.min(3, nL) * 0.11;
+      armL.shoulder.rotation.z -= bulk;
+      armR.shoulder.rotation.z += bulk;
+    }
+    if (donning >= 0) {
+      torsoPivot.rotation.x += _keyed(DON.lean, du);
+      torsoPivot.rotation.y += _keyed(DON.twist, du);
+      headPivot.rotation.x += _keyed(DON.nod, du);
+      headPivot.rotation.y += _keyed(DON.yaw, du);
+      hips.position.y += _keyed(DON.lift, du);
+      torsoPivot.updateWorldMatrix(true, false);
+      const toW = (p) => torsoPivot.localToWorld(_handW.set(...p)).toArray();
+      grab = {
+        r: { at: toW(_keyed(DON.pR, du)), w: _keyed(DON.wR, du) },
+        l: du >= 0.24 ? { at: toW(_keyed(DON.pL, du)), w: _keyed(DON.wL, du) } : null,
+      };
+    }
+    if (hatting >= 0) {
+      headPivot.rotation.x += _keyed(HAT.nod, hu);
+      headPivot.updateWorldMatrix(true, false);
+      const h = hatMeshes[hatting];
+      // grip: the hat's rim while carrying it, then the sides of the head (ear level) to tug it down
+      const rimY = hatting === 0 ? HEAD_R * 0.4 : -0.08;
+      let pR = [0.47, HEAD_Y + 0.06, 0.05];
+      if (hu < 0.44) pR = [h.position.x + 0.22, h.position.y + rimY, h.position.z + 0.05];
+      else if (hu < 0.62) pR = _keyed(HAT.flick, hu).map((v, j) => v + (j === 1 ? HEAD_Y : 0)); // follow-through of the throw
+      const toW = (p) => headPivot.localToWorld(_handW.set(...p)).toArray();
+      grab = {
+        r: { at: toW(pR), w: _keyed(HAT.wR, hu) },
+        l: { at: toW([-0.47, HEAD_Y + 0.06, 0.05]), w: _keyed(HAT.wL, hu) },
+      };
+    }
     if (grab) {
       // The hand really goes to the thing it holds: two-bone IK over the pose, elbow kept low
       torsoPivot.updateWorldMatrix(true, false);
@@ -1830,9 +2453,23 @@ export function createStickman({ look: lookId, role } = {}) {
       }
     }
 
+    if (map && map.open > 0.001 && map.open < 0.3) {
+      // folded small, it stays in the right hand on its way from or to the pocket
+      armR.hand.getWorldPosition(_handW);
+      const hand = torsoPivot.worldToLocal(_handW).clone();
+      const grip = torsoPivot.worldToLocal(paperMap.userData.grip(1, _handW));
+      paperMap.position.add(hand.sub(grip));
+    }
+
+    root.updateWorldMatrix(true, true);
+    for (const k of ['cup_empty', 'iced_cup']) {
+      if (held[k].visible) keepUpright(armR, held[k], pose === 'sip' ? -0.5 * clamp01(eSh) : 0);
+      if (heldL[k].visible) keepUpright(armL, heldL[k]);
+    }
+
     // A blink right as a new pose starts reads as a thought changing
     const poseBlink = !same && poseAge > 0.02 && poseAge < 0.17 ? 1 - Math.abs(poseAge - 0.095) / 0.075 : 0;
-    applyEmotion(emotion, timeSec, speaking, talkLevel, Math.max(0, poseBlink));
+    applyEmotion(emotion, timeSec, speaking, talkLevel, Math.max(0, poseBlink), smileK, glint);
 
     if (clownNoseTime >= 0) {
       clownNose.visible = true;

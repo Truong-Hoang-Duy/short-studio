@@ -555,7 +555,7 @@ function facadeWindowsTexture() {
 // Floor plan in stage_layout.json ("seoul_street", obstacle "subway entrance").
 const SUBWAY_EXIT = { x: -2.0, z: -0.75 };
 
-function subwaySignTexture() {
+export function subwaySignTexture() {
   return canvasTexture(1024, 400, (ctx, w, h) => {
     ctx.fillStyle = '#f8fafc';
     ctx.fillRect(0, 0, w, h);

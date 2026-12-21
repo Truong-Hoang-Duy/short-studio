@@ -1,37 +1,44 @@
-# [S04] Vali quá cân 2 ký ở sân bay và màn mặc 3 áo khoác
+# [S04] Mặc 3 áo khoác để né phí quá cân và cái kết ở cửa an ninh
 
-- **Nguồn video (`9:16` · `1080×1920`):** `output/s04-qua-can-2-ky/final.mp4`
-- **Tuyến nội dung:** Câu chuyện đời thường 1 tập (khoảng 40 giây, nói tiếng Anh tự nhiên kèm phụ đề tiếng Việt, bối cảnh quầy làm thủ tục sân bay)
+- **Trạng thái:** Sẵn sàng đăng. Kịch bản, bối cảnh và nhân vật duyệt ngày 2026-12-21; cảnh mở đầu ở phòng ngủ của Minh tối hôm trước, chuyển sang sân bay bằng màn tối dần; video xuất ngày 2026-12-21 (68,8 giây, `output/s04-qua-can-2-ky/final.mp4`).
+- **Nguồn video (`9:16` · `1080×1920`):** `output/s04-qua-can-2-ky/final.mp4` (sau khi dựng lại)
+- **Tuyến nội dung:** Câu chuyện đời thường 1 tập (hơn 1 phút, nói tiếng Anh tự nhiên kèm phụ đề tiếng Việt, mở đầu ở phòng ngủ của Minh tối hôm trước chuyến bay, rồi tới sân bay: quầy làm thủ tục có cân hành lý, sang cửa kiểm tra an ninh với băng chuyền khay và cổng soi chiếu)
 - **Danh sách phát (YouTube):** `Học tiếng Anh qua chuyện ngắn`
-- **Video liên quan trên YouTube (Related Video):** Video thi thử hỏi đáp OPIc IM đầu tiên hoặc danh sách phát `Thi thử hỏi đáp OPIc theo từng chủ đề`
+- **Video liên quan trên YouTube (Related Video):** Video bài mẫu OPIc chủ đề Du lịch nước ngoài khi có, hoặc danh sách phát `Thi thử hỏi đáp OPIc theo từng chủ đề`
 
 ---
 
 ## 1. YouTube Shorts
 
-**Tiêu đề** *(49 ký tự, câu móc tự nhiên, không dùng dấu gạch ngang)*:
+**Tiêu đề** *(57 ký tự, câu móc tự nhiên, không dùng dấu gạch ngang)*:
 ```text
-Vali quá cân 2 ký ở sân bay và màn mặc 3 áo khoác
+Mặc 3 áo khoác để né phí quá cân và cái kết ở cửa an ninh
 ```
 
 **Mô tả:**
 ```text
-Vali nặng 25 ký, giới hạn chỉ 23 ký và phí cân dư là 50 đô. Minh xin một phút, mặc liền 3 áo khoác, đội thêm 2 cái mũ, và vali về đúng 23 ký. Nếu là bạn, bạn trả phí hay mặc hết lên người?
+Tối trước chuyến bay, vali đầy quà cho cả nhà, Minh phải ngồi đè lên mới kéo được khóa. Ra sân bay, lên cân: 25 ký, giới hạn 23 ký, phí quá cân 50 đô. Minh xin đúng một phút, mặc liền 3 áo khoác, đội thêm 2 cái mũ, nhét gói mì vào túi áo, và vali về đúng 23 ký. Tiết kiệm được 50 đô! Rồi Minh tới cửa kiểm tra an ninh... Nếu là bạn, bạn trả 50 đô hay mặc hết lên người?
 
-Mẫu câu tiếng Anh dùng được ngay ở quầy làm thủ tục:
-• Please put your bag on the scale. = Anh đặt vali lên cân giúp tôi nhé.
-• The limit is twenty-three kilos. = Giới hạn là 23 ký.
-• Could you give me one minute, please? = Chị cho em xin một phút được không ạ?
+Tiếng Anh ở sân bay:
+• Bag on the scale, please. = Anh đặt vali lên cân giúp tôi.
+• The limit is twenty-three. = Giới hạn là 23 ký.
+• overweight fee = phí quá cân
+• Or you can take some things out. = Hoặc anh lấy bớt đồ ra.
+• Give me one minute! = Cho em một phút!
 • You're all set! = Xong rồi anh nhé!
+• boarding pass = thẻ lên máy bay
+• Security is on your left. = Khu kiểm tra an ninh ở bên trái.
+• Jackets in the tray, please. = Áo khoác bỏ vào khay nhé.
+• Need another tray? = Cần thêm khay không?
 
 Tự học 80 chủ đề tiếng Anh và thi thử OPIc 15 câu miễn phí tại opicpractice.com (xem liên kết ở trang hồ sơ kênh).
 
-#Shorts #DuLich #HocTiengAnh #TiengAnhDuLich #OPIcPractice
+#Shorts #HocTiengAnh #TiengAnhDuLich #SanBay #OPIcPractice
 ```
 
 **Bình luận ghim:**
 ```text
-Vali quá cân 2 ký, phí 50 đô: bạn sẽ trả phí hay mặc hết 3 áo khoác như Minh? Bình luận "trả phí" hoặc "mặc hết" bên dưới nhé 👇
+Trả 50 đô hay mặc hết lên người? Bình luận "trả phí" hoặc "mặc hết" bên dưới nhé 👇 Mẹo nhỏ: ở hầu hết các sân bay, áo khoác và mũ đều phải cởi ra bỏ vào khay ở cửa an ninh, còn mức phí quá cân thì mỗi hãng bay một khác.
 ```
 
 ---
@@ -40,13 +47,13 @@ Vali quá cân 2 ký, phí 50 đô: bạn sẽ trả phí hay mặc hết 3 áo 
 
 **Caption** *(ngắn 2 dòng và 5 hashtag)*:
 ```text
-Vali quá cân 2 ký, phí 50 đô, và màn mặc 3 áo khoác ngay tại quầy làm thủ tục ✈️ Nếu là bạn, bạn trả phí hay mặc hết lên người?
-#dulich #hoctienganh #tienganhdulich #sanbay #opicpractice
+Mặc 3 áo khoác, đội 2 cái mũ để né phí quá cân 50 đô... cho tới khi gặp cửa an ninh ✈️ Bạn trả phí hay mặc hết lên người?
+#hoctienganh #tienganhdulich #sanbay #dulich #opicpractice
 ```
 
 **Bình luận ghim:**
 ```text
-Bạn chọn trả phí hay mặc hết? Luyện nghe nói tiếng Anh du lịch miễn phí tại opicpractice.com nhé 👇
+overweight fee = phí quá cân, boarding pass = thẻ lên máy bay, tray = khay ở cửa an ninh. Ở hầu hết các sân bay, áo khoác phải bỏ vào khay khi soi chiếu nhé. Luyện nghe nói tiếng Anh miễn phí tại opicpractice.com 👇
 ```
 
 ---
@@ -55,17 +62,19 @@ Bạn chọn trả phí hay mặc hết? Luyện nghe nói tiếng Anh du lịch
 
 **Caption** *(tuyệt đối không dán link ngoài trực tiếp vào caption)*:
 ```text
-Vali đầy quà cho cả nhà, lên cân nặng 25 ký trong khi giới hạn chỉ 23 ký, phí cân dư là 50 đô. Minh xin một phút, mặc liền 3 áo khoác, đội thêm 2 cái mũ, và vali về đúng 23 ký ✈️
+Vali nặng 25 ký, giới hạn 23 ký, phí quá cân 50 đô. Minh xin một phút, mặc liền 3 áo khoác, đội thêm 2 cái mũ, và vali về đúng 23 ký. Chỉ là Minh quên mất một chuyện: ngay sau quầy làm thủ tục là cửa kiểm tra an ninh ✈️
 
-Mẫu câu tiếng Anh dùng được ngay ở quầy làm thủ tục:
-• The limit is twenty-three kilos. = Giới hạn là 23 ký.
-• Could you give me one minute, please? = Chị cho em xin một phút được không ạ?
-• You're all set! = Xong rồi anh nhé!
+Tiếng Anh ở sân bay:
+• overweight fee = phí quá cân
+• Give me one minute! = Cho em một phút!
+• boarding pass = thẻ lên máy bay
+• Jackets in the tray, please. = Áo khoác bỏ vào khay nhé.
+• Need another tray? = Cần thêm khay không?
 
-Nếu là bạn, bạn trả phí hay mặc hết lên người như Minh? Chia sẻ bên dưới nhé!
+Nếu là bạn, bạn trả 50 đô hay mặc hết lên người như Minh? Chia sẻ bên dưới nhé!
 
 Đường dẫn tự học 80 chủ đề tiếng Anh và OPIc miễn phí mình để ở bình luận đầu tiên 👇
-#DuLich #HocTiengAnh #TiengAnhDuLich #OPIcPractice
+#HocTiengAnh #TiengAnhDuLich #SanBay #OPIcPractice
 ```
 
 **Bình luận đầu tiên (ghim lên đầu):**

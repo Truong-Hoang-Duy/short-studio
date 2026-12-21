@@ -1,17 +1,20 @@
 {
   "id": "s02-tip-ca-phe-my",
-  "title": "Chuyện thú vị khi mua cà phê ở Mỹ và màn hình chọn tiền tip",
+  "title": "Tôi tip 20% ở quán cà phê và nhận được ly rỗng",
   "hud_mode": "story",
-  "facing": true,
+  "staging": "world",
   "name_tags": false,
-  "set": "cafe",
+  "set": "us_cafe",
   "music": "upbeat",
+  "_production": {
+    "status": "Kịch bản duyệt 2026-12-19. Bối cảnh và nhân vật đã dựng, chờ duyệt ảnh xem thử trước khi xuất video."
+  },
   "cast": {
-    "customer": {
+    "minh": {
       "name": "Minh",
       "gender": "male",
       "look": "learner",
-      "slot": "left",
+      "slot": "origin",
       "voice": {
         "en": {
           "voice": "en-US-AndrewNeural",
@@ -20,133 +23,3445 @@
         "kokoro": "am_fenrir"
       }
     },
-    "barista": {
-      "name": "Thu ngân",
+    "mia": {
+      "name": "Mia",
       "gender": "female",
-      "look": "sooah",
-      "slot": "right",
+      "look": "cafe_mia",
+      "slot": "origin",
       "voice": {
         "en": {
           "voice": "en-US-AvaNeural",
-          "rate": "+0%"
+          "rate": "+4%"
         },
         "kokoro": "af_heart"
       }
+    },
+    "carol": {
+      "name": "Carol",
+      "gender": "female",
+      "look": "cafe_carol",
+      "slot": "origin",
+      "voice": {
+        "en": {
+          "voice": "en-US-JennyNeural",
+          "rate": "-3%",
+          "pitch": "-12Hz"
+        },
+        "kokoro": "af_bella"
+      }
+    },
+    "ben": {
+      "name": "Ben",
+      "gender": "male",
+      "look": "cafe_ben",
+      "slot": "origin",
+      "voice": {
+        "en": {
+          "voice": "en-US-EricNeural",
+          "rate": "+0%"
+        },
+        "kokoro": "am_michael"
+      }
+    },
+    "guest_a": {
+      "name": "Khách 1",
+      "gender": "male",
+      "look": "tourist_m",
+      "slot": "origin"
+    },
+    "guest_b": {
+      "name": "Khách 2",
+      "gender": "female",
+      "look": "tourist_f",
+      "slot": "origin"
+    },
+    "guest_c": {
+      "name": "Khách 3",
+      "gender": "female",
+      "look": "seoul_tourist",
+      "slot": "origin"
+    },
+    "new_customer": {
+      "name": "Khách mới",
+      "gender": "male",
+      "look": "jiho",
+      "slot": "origin"
     }
   },
   "beats": [
     {
-      "id": "hook",
-      "camera": "two_shot",
+      "id": "sign",
       "cut": true,
-      "lead_pad": 0.12,
-      "tail_pad": 0.26,
-      "min_duration": 2.8,
-      "props": [
-        "no_table",
-        "order_counter"
-      ],
-      "hook_banner": "Chuyện thú vị khi mua cà phê ở Mỹ",
-      "sfx": [
-        {
-          "name": "shop_bell",
-          "offset": 0.02,
-          "volume": 0.4
-        }
-      ],
-      "customer": {
-        "pose": "wave",
-        "emotion": "happy"
-      },
-      "barista": {
-        "pose": "wave",
-        "emotion": "happy"
-      },
       "voice_lines": [
         {
-          "speaker": "customer",
+          "speaker": "minh",
           "lang": "en",
-          "text": "Buying coffee in America comes with one unexpected moment.",
-          "translation": "Mua cà phê ở Mỹ có một khoảnh khắc bất ngờ."
+          "text": "Iced coffee, five dollars. Not bad!",
+          "translation": "Cà phê đá 5 đô. Cũng được đó!"
         }
-      ]
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              2.7,
+              2.3,
+              8.4
+            ],
+            "target": [
+              1.0,
+              2.0,
+              0.5
+            ],
+            "fov": 46
+          },
+          {
+            "at": 1.35,
+            "ease": "smooth",
+            "pos": [
+              2.2,
+              1.5,
+              4.6
+            ],
+            "target": [
+              1.75,
+              0.42,
+              1.35
+            ],
+            "fov": 42
+          },
+          {
+            "at": 2.2,
+            "pos": [
+              2.15,
+              1.45,
+              4.45
+            ],
+            "target": [
+              1.75,
+              0.42,
+              1.35
+            ],
+            "fov": 40
+          },
+          {
+            "at": 2.25,
+            "move": 0.01,
+            "pos": [
+              3.0,
+              1.85,
+              0.35
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 44
+          },
+          {
+            "p": 1,
+            "pos": [
+              2.95,
+              1.85,
+              0.42
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 41
+          }
+        ]
+      },
+      "set": "us_cafe_front",
+      "lead_pad": 0.5,
+      "tail_pad": 0.35,
+      "hook_banner": "Mua cà phê ở Mỹ",
+      "minh": {
+        "x": 1.0,
+        "z": 2.7,
+        "face": 2.25,
+        "look": [
+          [
+            0,
+            "board"
+          ],
+          [
+            2.3,
+            [
+              2.4,
+              1.5,
+              1.9
+            ]
+          ]
+        ],
+        "emotion": "happy",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            1.9,
+            "confident_talk"
+          ]
+        ]
+      },
+      "mia": {
+        "hidden": true
+      },
+      "carol": {
+        "hidden": true
+      },
+      "ben": {
+        "hidden": true
+      },
+      "guest_a": {
+        "hidden": true
+      },
+      "guest_b": {
+        "hidden": true
+      },
+      "guest_c": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
     },
     {
       "id": "order",
-      "camera": "left_close",
-      "lead_pad": 0.12,
-      "tail_pad": 0.24,
-      "min_duration": 2.4,
-      "props": [
-        "no_table",
-        "order_counter"
-      ],
-      "customer": {
-        "pose": "confident_talk",
-        "emotion": "happy"
-      },
-      "barista": {
-        "pose": "examiner_listen",
-        "emotion": "happy"
-      },
+      "cut": true,
       "voice_lines": [
         {
-          "speaker": "customer",
+          "speaker": "minh",
           "lang": "en",
-          "text": "Hi! Could I get one iced coffee, please?",
-          "translation": "Chào bạn! Cho mình một ly cà phê đá nhé."
+          "text": "Hi! One iced coffee, please.",
+          "translation": "Chào bạn! Cho mình một cà phê đá."
         }
-      ]
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              1.3,
+              2.35,
+              4.4
+            ],
+            "target": [
+              0,
+              1.5,
+              -1.4
+            ],
+            "fov": 48
+          },
+          {
+            "at": 1.4,
+            "ease": "smooth",
+            "pos": [
+              2.1,
+              2.1,
+              2.3
+            ],
+            "target": [
+              0.1,
+              1.5,
+              -1.7
+            ],
+            "fov": 44
+          },
+          {
+            "p": 1,
+            "pos": [
+              2.1,
+              2.08,
+              2.15
+            ],
+            "target": [
+              0.1,
+              1.5,
+              -1.8
+            ],
+            "fov": 42
+          }
+        ]
+      },
+      "lead_pad": 1.4,
+      "tail_pad": 0.25,
+      "sfx": [
+        {
+          "name": "shop_bell",
+          "offset": 0.05,
+          "volume": 0.45
+        },
+        {
+          "name": "steps",
+          "offset": 0.2,
+          "volume": 0.2
+        }
+      ],
+      "minh": {
+        "x": 0,
+        "z": -0.85,
+        "from": {
+          "x": 0,
+          "z": 1.3
+        },
+        "speed": 1.8,
+        "face": 3.1416,
+        "look": "mia",
+        "emotion": "happy",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            1.4,
+            "confident_talk"
+          ]
+        ]
+      },
+      "mia": {
+        "x": 0,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0,
+        "look": "minh",
+        "emotion": "happy",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            0.4,
+            "wave"
+          ],
+          [
+            1.5,
+            "idle"
+          ]
+        ]
+      },
+      "carol": {
+        "hidden": true
+      },
+      "ben": {
+        "hidden": true
+      },
+      "guest_a": {
+        "hidden": true
+      },
+      "guest_b": {
+        "hidden": true
+      },
+      "guest_c": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
     },
     {
       "id": "price",
-      "camera": "right_close",
-      "lead_pad": 0.12,
-      "tail_pad": 0.24,
-      "min_duration": 2.3,
-      "props": [
-        "no_table",
-        "order_counter"
-      ],
-      "sfx": [
-        {
-          "name": "pop",
-          "offset": 0.08,
-          "volume": 0.45
-        }
-      ],
-      "customer": {
-        "pose": "idle",
-        "emotion": "happy"
-      },
-      "barista": {
-        "pose": "give",
-        "hold": "cup",
-        "emotion": "happy"
-      },
+      "cut": true,
       "voice_lines": [
         {
-          "speaker": "barista",
+          "speaker": "mia",
           "lang": "en",
-          "text": "Of course! That will be four dollars.",
-          "translation": "Được ngay! Của bạn là bốn đô ạ."
+          "text": "Sure! That's five dollars.",
+          "translation": "Có ngay! Của bạn 5 đô nhé."
         }
-      ]
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              2.15,
+              2.1,
+              -3.45
+            ],
+            "target": [
+              0.05,
+              1.55,
+              -0.7
+            ],
+            "fov": 50
+          },
+          {
+            "p": 1,
+            "pos": [
+              2.05,
+              2.08,
+              -3.35
+            ],
+            "target": [
+              0.05,
+              1.55,
+              -0.6
+            ],
+            "fov": 47
+          }
+        ]
+      },
+      "lead_pad": 0.25,
+      "tail_pad": 0.35,
+      "sfx": [
+        {
+          "name": "steps",
+          "offset": 0,
+          "volume": 0.12
+        }
+      ],
+      "mia": {
+        "x": 0,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0,
+        "look": "minh",
+        "emotion": "happy",
+        "pose": "confident_talk"
+      },
+      "minh": {
+        "x": 0,
+        "z": -0.85,
+        "face": 3.1416,
+        "look": "mia",
+        "emotion": "happy",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            1.2,
+            "give"
+          ]
+        ],
+        "hold": [
+          [
+            0.9,
+            "card"
+          ]
+        ]
+      },
+      "guest_a": {
+        "x": 0.1,
+        "z": 0.55,
+        "from": {
+          "z": 2.15
+        },
+        "speed": 1.2,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -0.05,
+        "z": 1.6,
+        "from": {
+          "z": 3.2
+        },
+        "speed": 1.2,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": 0.1,
+        "z": 2.65,
+        "from": {
+          "z": 4.25
+        },
+        "speed": 1.2,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "carol": {
+        "hidden": true
+      },
+      "ben": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
     },
     {
       "id": "turn_screen",
-      "camera": "right_close",
-      "lead_pad": 0.14,
-      "tail_pad": 0.26,
-      "min_duration": 2.9,
-      "props": [
-        "no_table",
-        "order_counter"
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "mia",
+          "lang": "en",
+          "text": "It's just going to ask you a quick question.",
+          "translation": "Màn hình chỉ hỏi bạn một câu nhỏ thôi."
+        }
       ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              2.0,
+              1.95,
+              -3.4
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                0.06,
+                0
+              ]
+            },
+            "fov": 49
+          },
+          {
+            "p": 1,
+            "pos": [
+              1.92,
+              1.93,
+              -3.25
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                0.1,
+                0
+              ]
+            },
+            "fov": 45
+          }
+        ]
+      },
+      "lead_pad": 0.45,
+      "tail_pad": 0.35,
       "tip_screen": {
         "title": "Add a tip?",
-        "sub": "Iced Coffee · $4.00",
+        "sub": "Iced Coffee · $5.00",
+        "amounts": [
+          "$1.00",
+          "$1.25",
+          "$1.50"
+        ],
         "spin": true
+      },
+      "pos_screen": {
+        "turn_at": 0.05,
+        "facing": "customer"
+      },
+      "sfx": [
+        {
+          "name": "whoosh",
+          "offset": 0.04,
+          "volume": 0.55
+        },
+        {
+          "name": "boing",
+          "offset": 0.4,
+          "volume": 0.25
+        }
+      ],
+      "mia": {
+        "x": 0,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0,
+        "look": "minh",
+        "emotion": "happy",
+        "pose": "present"
+      },
+      "minh": {
+        "x": 0,
+        "z": -0.85,
+        "face": 3.1416,
+        "look": "pos",
+        "hold": "card",
+        "pose": "idle",
+        "emotion": [
+          [
+            0,
+            "happy"
+          ],
+          [
+            0.7,
+            "surprised"
+          ]
+        ]
+      },
+      "guest_a": {
+        "x": 0.1,
+        "z": 0.55,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -0.05,
+        "z": 1.6,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": 0.1,
+        "z": 2.65,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "carol": {
+        "hidden": true
+      },
+      "ben": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "stare",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "mia",
+          "lang": "en",
+          "text": "Take your time!",
+          "translation": "Bạn cứ từ từ nhé!"
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              2.0,
+              1.95,
+              -3.4
+            ],
+            "target": [
+              -0.1,
+              1.45,
+              -0.98
+            ],
+            "fov": 47
+          },
+          {
+            "at": 1.15,
+            "pos": [
+              1.92,
+              1.93,
+              -3.25
+            ],
+            "target": [
+              -0.1,
+              1.45,
+              -0.98
+            ],
+            "fov": 43
+          },
+          {
+            "at": 1.2,
+            "move": 0.01,
+            "pos": [
+              1.95,
+              1.92,
+              0.55
+            ],
+            "target": {
+              "actor": "mia",
+              "offset": [
+                0,
+                -0.22,
+                0
+              ]
+            },
+            "fov": 38
+          },
+          {
+            "at": 2.2,
+            "pos": [
+              1.85,
+              1.9,
+              0.4
+            ],
+            "target": {
+              "actor": "mia",
+              "offset": [
+                0,
+                -0.18,
+                0
+              ]
+            },
+            "fov": 32
+          },
+          {
+            "at": 2.25,
+            "move": 0.01,
+            "pos": [
+              1.45,
+              2.1,
+              -2.7
+            ],
+            "target": [
+              0.0,
+              1.5,
+              1.2
+            ],
+            "fov": 47
+          },
+          {
+            "at": 3.2,
+            "pos": [
+              1.4,
+              2.1,
+              -2.6
+            ],
+            "target": [
+              0.0,
+              1.5,
+              1.2
+            ],
+            "fov": 45
+          },
+          {
+            "at": 3.25,
+            "move": 0.01,
+            "pos": [
+              1.92,
+              1.93,
+              -3.25
+            ],
+            "target": [
+              -0.12,
+              1.5,
+              -1.0
+            ],
+            "fov": 40
+          },
+          {
+            "p": 1,
+            "pos": [
+              1.85,
+              1.92,
+              -3.15
+            ],
+            "target": [
+              -0.12,
+              1.5,
+              -1.0
+            ],
+            "fov": 37
+          }
+        ]
+      },
+      "music": "none",
+      "min_duration": 4.3,
+      "lead_pad": 1.3,
+      "tail_pad": 0.3,
+      "pos_screen": {
+        "facing": "customer"
+      },
+      "sfx": [
+        {
+          "name": "record_scratch",
+          "offset": 0.02,
+          "volume": 0.45
+        },
+        {
+          "name": "zoom_hit",
+          "offset": 1.2,
+          "volume": 0.3
+        },
+        {
+          "name": "zoom_hit",
+          "offset": 2.25,
+          "volume": 0.45
+        },
+        {
+          "name": "crickets",
+          "offset": 2.4,
+          "volume": 0.3
+        }
+      ],
+      "mia": {
+        "x": 0,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0,
+        "look": "minh",
+        "emotion": "happy",
+        "pose": "idle",
+        "smile": [
+          [
+            1.2,
+            1.0
+          ],
+          [
+            1.9,
+            1.35
+          ]
+        ]
+      },
+      "minh": {
+        "x": 0,
+        "z": -0.85,
+        "face": 3.1416,
+        "settled": true,
+        "look": [
+          [
+            0,
+            "pos"
+          ],
+          [
+            1.1,
+            "mia"
+          ],
+          [
+            3.4,
+            "pos"
+          ]
+        ],
+        "emotion": "awkward",
+        "pose": "reach",
+        "grab": {
+          "from": 0.2,
+          "to": 4.3,
+          "l": "pos_no_tip"
+        }
+      },
+      "guest_a": {
+        "x": 0.1,
+        "z": 0.55,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "blank",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            2.35,
+            "peek_left"
+          ]
+        ]
+      },
+      "guest_b": {
+        "x": -0.05,
+        "z": 1.6,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "blank",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            2.5,
+            "peek_right"
+          ]
+        ]
+      },
+      "guest_c": {
+        "x": 0.1,
+        "z": 2.65,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "blank",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            2.65,
+            "peek_left"
+          ]
+        ]
+      },
+      "carol": {
+        "hidden": true
+      },
+      "ben": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "tap",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "Twenty percent. Of course!",
+          "translation": "20%. Tất nhiên rồi!"
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              1.92,
+              1.93,
+              -3.25
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                0.08,
+                0
+              ]
+            },
+            "fov": 45
+          },
+          {
+            "p": 1,
+            "pos": [
+              2.0,
+              1.95,
+              -3.4
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                0.02,
+                0
+              ]
+            },
+            "fov": 49
+          }
+        ]
+      },
+      "music": "upbeat",
+      "lead_pad": 0.7,
+      "tail_pad": 0.35,
+      "tip_screen": {
+        "title": "Add a tip?",
+        "sub": "Iced Coffee · $5.00",
+        "amounts": [
+          "$1.00",
+          "$1.25",
+          "$1.50"
+        ],
+        "pressed": 0,
+        "press_at": 0.55
+      },
+      "pos_screen": {
+        "facing": "customer"
+      },
+      "sfx": [
+        {
+          "name": "keypad_ok",
+          "offset": 0.55,
+          "volume": 0.55
+        }
+      ],
+      "mia": {
+        "x": 0,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0,
+        "look": "minh",
+        "emotion": "happy",
+        "pose": "idle"
+      },
+      "minh": {
+        "x": 0,
+        "z": -0.85,
+        "face": 3.1416,
+        "look": [
+          [
+            0,
+            "pos"
+          ],
+          [
+            0.8,
+            "mia"
+          ]
+        ],
+        "emotion": [
+          [
+            0,
+            "awkward"
+          ],
+          [
+            0.8,
+            "happy"
+          ]
+        ],
+        "pose": [
+          [
+            0,
+            "reach"
+          ],
+          [
+            0.8,
+            "shy"
+          ]
+        ]
+      },
+      "guest_a": {
+        "x": 0.1,
+        "z": 0.55,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": [
+          [
+            0.9,
+            "idle"
+          ]
+        ]
+      },
+      "guest_b": {
+        "x": -0.05,
+        "z": 1.6,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": [
+          [
+            0.9,
+            "idle"
+          ]
+        ]
+      },
+      "guest_c": {
+        "x": 0.1,
+        "z": 2.65,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": [
+          [
+            0.9,
+            "idle"
+          ]
+        ]
+      },
+      "carol": {
+        "hidden": true
+      },
+      "ben": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "cup",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "mia",
+          "lang": "en",
+          "text": "Aw, thank you! Here you go!",
+          "translation": "Ôi, cảm ơn bạn! Của bạn đây!"
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              1.95,
+              1.92,
+              0.55
+            ],
+            "target": {
+              "actor": "mia",
+              "offset": [
+                0,
+                -0.36,
+                0
+              ]
+            },
+            "fov": 44
+          },
+          {
+            "p": 1,
+            "pos": [
+              1.85,
+              1.9,
+              0.4
+            ],
+            "target": {
+              "actor": "mia",
+              "offset": [
+                0,
+                -0.36,
+                0
+              ]
+            },
+            "fov": 41
+          }
+        ]
+      },
+      "lead_pad": 0.25,
+      "tail_pad": 0.25,
+      "mia": {
+        "x": 0,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0,
+        "look": "minh",
+        "emotion": "happy",
+        "pose": [
+          [
+            0,
+            "hand_on_heart"
+          ],
+          [
+            1.2,
+            "give"
+          ]
+        ],
+        "hold": [
+          [
+            1.0,
+            "cup_empty"
+          ]
+        ]
+      },
+      "minh": {
+        "x": 0,
+        "z": -0.85,
+        "face": 3.1416,
+        "look": "mia",
+        "emotion": "happy",
+        "pose": "idle"
+      },
+      "guest_a": {
+        "x": 0.1,
+        "z": 0.55,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -0.05,
+        "z": 1.6,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": 0.1,
+        "z": 2.65,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "carol": {
+        "hidden": true
+      },
+      "ben": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "empty",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "Um... it's empty.",
+          "translation": "Ơ... ly rỗng mà."
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              -0.35,
+              2.75,
+              -1.8
+            ],
+            "target": [
+              -0.315,
+              1.4,
+              -1.415
+            ],
+            "fov": 24
+          },
+          {
+            "at": 0.7,
+            "pos": [
+              -0.35,
+              2.62,
+              -1.72
+            ],
+            "target": [
+              -0.315,
+              1.4,
+              -1.415
+            ],
+            "fov": 20
+          },
+          {
+            "at": 0.75,
+            "move": 0.01,
+            "pos": [
+              2.0,
+              1.95,
+              -3.4
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.26,
+                0
+              ]
+            },
+            "fov": 42
+          },
+          {
+            "p": 1,
+            "pos": [
+              1.92,
+              1.93,
+              -3.25
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.24,
+                0
+              ]
+            },
+            "fov": 38
+          }
+        ]
+      },
+      "lead_pad": 0.82,
+      "tail_pad": 0.3,
+      "sfx": [
+        {
+          "name": "boing",
+          "offset": 0.25,
+          "volume": 0.4
+        }
+      ],
+      "mia": {
+        "x": 0,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0,
+        "look": "minh",
+        "emotion": "happy",
+        "pose": "idle"
+      },
+      "minh": {
+        "x": 0,
+        "z": -0.85,
+        "face": 3.1416,
+        "settled": true,
+        "look": [
+          [
+            0,
+            "down"
+          ],
+          [
+            1.6,
+            "mia"
+          ]
+        ],
+        "emotion": "confused",
+        "pose": "show_item",
+        "hold": "cup_empty"
+      },
+      "guest_a": {
+        "x": 0.1,
+        "z": 0.55,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -0.05,
+        "z": 1.6,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": 0.1,
+        "z": 2.65,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "carol": {
+        "hidden": true
+      },
+      "ben": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "self_serve",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "mia",
+          "lang": "en",
+          "text": "It's self-serve. Right over there!",
+          "translation": "Quán tự phục vụ. Ngay đằng kia nhé!"
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              1.95,
+              1.92,
+              0.55
+            ],
+            "target": {
+              "actor": "mia",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 43
+          },
+          {
+            "at": 1.2,
+            "pos": [
+              1.85,
+              1.9,
+              0.4
+            ],
+            "target": {
+              "actor": "mia",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 42
+          },
+          {
+            "at": 1.25,
+            "move": 0.01,
+            "pos": [
+              0.95,
+              2.05,
+              -1.05
+            ],
+            "target": [
+              3.5,
+              1.7,
+              0.9
+            ],
+            "fov": 56
+          },
+          {
+            "p": 1,
+            "pos": [
+              1.1,
+              2.02,
+              -0.92
+            ],
+            "target": [
+              3.5,
+              1.65,
+              0.9
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "lead_pad": 0.15,
+      "tail_pad": 0.35,
+      "sfx": [
+        {
+          "name": "whoosh",
+          "offset": 1.25,
+          "volume": 0.4
+        }
+      ],
+      "mia": {
+        "x": 0,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0,
+        "look": [
+          [
+            0,
+            "minh"
+          ],
+          [
+            1.2,
+            "dispenser"
+          ]
+        ],
+        "emotion": "happy",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            1.1,
+            "present"
+          ]
+        ]
+      },
+      "minh": {
+        "x": 0,
+        "z": -0.85,
+        "face": 3.1416,
+        "look": [
+          [
+            0,
+            "mia"
+          ],
+          [
+            1.5,
+            "dispenser"
+          ]
+        ],
+        "emotion": "confused",
+        "pose": "idle",
+        "hold": "cup_empty"
+      },
+      "guest_a": {
+        "x": 0.1,
+        "z": 0.55,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -0.05,
+        "z": 1.6,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": 0.1,
+        "z": 2.65,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "carol": {
+        "hidden": true
+      },
+      "ben": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "what_for",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "So... what was the tip for?",
+          "translation": "Vậy... mình tip cho cái gì?"
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              2.0,
+              1.95,
+              -3.4
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 43
+          },
+          {
+            "p": 1,
+            "pos": [
+              1.92,
+              1.93,
+              -3.25
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.28,
+                0
+              ]
+            },
+            "fov": 40
+          }
+        ]
+      },
+      "lead_pad": 0.25,
+      "tail_pad": 0.3,
+      "mia": {
+        "x": 0,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0,
+        "look": "minh",
+        "emotion": "happy",
+        "pose": "idle"
+      },
+      "minh": {
+        "x": 0,
+        "z": -0.85,
+        "face": 3.1416,
+        "look": "mia",
+        "emotion": "confused",
+        "pose": "shrug",
+        "hold": "cup_empty"
+      },
+      "guest_a": {
+        "x": 0.1,
+        "z": 0.55,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -0.05,
+        "z": 1.6,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": 0.1,
+        "z": 2.65,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "carol": {
+        "hidden": true
+      },
+      "ben": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "smile",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "mia",
+          "lang": "en",
+          "text": "The smile!",
+          "translation": "Cho nụ cười!"
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              -1.8,
+              1.9,
+              0.5
+            ],
+            "target": {
+              "actor": "mia",
+              "offset": [
+                0,
+                -0.2,
+                0
+              ]
+            },
+            "fov": 38
+          },
+          {
+            "p": 1,
+            "pos": [
+              -1.65,
+              1.9,
+              0.3
+            ],
+            "target": {
+              "actor": "mia",
+              "offset": [
+                0,
+                -0.17,
+                0
+              ]
+            },
+            "fov": 32
+          }
+        ]
+      },
+      "lead_pad": 0.3,
+      "tail_pad": 0.4,
+      "sfx": [
+        {
+          "name": "ding",
+          "offset": 0.35,
+          "volume": 0.45
+        }
+      ],
+      "mia": {
+        "x": 0,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0,
+        "look": "forward",
+        "emotion": "happy",
+        "pose": "idle",
+        "smile": [
+          [
+            0.2,
+            1.35
+          ]
+        ],
+        "smile_glint_at": 1.0
+      },
+      "minh": {
+        "x": 2.38,
+        "z": 0.9,
+        "speed": 2.3,
+        "face": 1.5708,
+        "look": "forward",
+        "hold": "cup_empty",
+        "emotion": "confused",
+        "pose": "idle"
+      },
+      "guest_a": {
+        "x": 0.1,
+        "z": 0.55,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_b": {
+        "x": -0.05,
+        "z": 1.6,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "guest_c": {
+        "x": 0.1,
+        "z": 2.65,
+        "face": 3.1416,
+        "look": "forward",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "carol": {
+        "hidden": true
+      },
+      "ben": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "dispense",
+      "cut": true,
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              4.5,
+              2.2,
+              -2.5
+            ],
+            "target": [
+              2.9,
+              1.5,
+              0.95
+            ],
+            "fov": 42
+          },
+          {
+            "at": 1.55,
+            "pos": [
+              4.45,
+              2.18,
+              -2.4
+            ],
+            "target": [
+              2.9,
+              1.5,
+              0.95
+            ],
+            "fov": 38
+          },
+          {
+            "at": 1.75,
+            "move": 0.12,
+            "pos": [
+              4.55,
+              2.2,
+              -2.55
+            ],
+            "target": [
+              2.85,
+              1.5,
+              0.95
+            ],
+            "fov": 43
+          },
+          {
+            "p": 1,
+            "pos": [
+              4.5,
+              2.2,
+              -2.45
+            ],
+            "target": [
+              2.8,
+              1.55,
+              0.95
+            ],
+            "fov": 40
+          }
+        ]
+      },
+      "min_duration": 3.2,
+      "lead_pad": 0.1,
+      "tail_pad": 0.1,
+      "dispenser": {
+        "pull_at": [
+          0.5,
+          1.45
+        ],
+        "spurt_at": 1.7,
+        "spurt_dur": 0.7,
+        "spill_at": 1.85
+      },
+      "sfx": [
+        {
+          "name": "creak",
+          "offset": 0.5,
+          "volume": 0.35
+        },
+        {
+          "name": "creak",
+          "offset": 1.45,
+          "volume": 0.45
+        },
+        {
+          "name": "steam",
+          "offset": 1.7,
+          "volume": 0.5
+        },
+        {
+          "name": "drip",
+          "offset": 2.4,
+          "volume": 0.3
+        }
+      ],
+      "mia": {
+        "x": -0.95,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0.6,
+        "look": "forward",
+        "emotion": "happy",
+        "pose": "idle"
+      },
+      "minh": {
+        "x": 2.38,
+        "z": 0.9,
+        "face": 1.5708,
+        "settled": true,
+        "look": [
+          [
+            0,
+            "dispenser"
+          ],
+          [
+            0.9,
+            "down"
+          ],
+          [
+            1.3,
+            "dispenser"
+          ]
+        ],
+        "hold": "cup_empty",
+        "grab": {
+          "from": 0.3,
+          "to": 1.85,
+          "l": "dispenser_lever",
+          "r": "dispenser_cup"
+        },
+        "emotion": [
+          [
+            0,
+            "neutral"
+          ],
+          [
+            0.9,
+            "confused"
+          ],
+          [
+            1.75,
+            "surprised"
+          ]
+        ],
+        "pose": [
+          [
+            0,
+            "reach"
+          ],
+          [
+            1.75,
+            "shocked"
+          ]
+        ]
+      },
+      "guest_a": {
+        "hidden": true
+      },
+      "guest_b": {
+        "hidden": true
+      },
+      "guest_c": {
+        "hidden": true
+      },
+      "carol": {
+        "hidden": true
+      },
+      "ben": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "wipe",
+      "cut": true,
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              4.5,
+              2.2,
+              -2.5
+            ],
+            "target": [
+              2.85,
+              1.45,
+              0.92
+            ],
+            "fov": 41
+          },
+          {
+            "p": 1,
+            "pos": [
+              4.45,
+              2.15,
+              -2.35
+            ],
+            "target": [
+              2.75,
+              1.5,
+              0.92
+            ],
+            "fov": 38
+          }
+        ]
+      },
+      "min_duration": 2.2,
+      "lead_pad": 0.1,
+      "tail_pad": 0.1,
+      "dispenser": {
+        "spill_wiped": [
+          0.1,
+          1.0
+        ]
+      },
+      "station_cup": "full",
+      "sfx": [
+        {
+          "name": "whoosh",
+          "offset": 1.2,
+          "volume": 0.3
+        },
+        {
+          "name": "pop",
+          "offset": 1.4,
+          "volume": 0.3
+        }
+      ],
+      "mia": {
+        "x": -0.95,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0.6,
+        "look": "forward",
+        "emotion": "happy",
+        "pose": "idle"
+      },
+      "minh": {
+        "x": 2.38,
+        "z": 0.9,
+        "face": 1.5708,
+        "settled": true,
+        "look": [
+          [
+            0,
+            "down"
+          ],
+          [
+            1.3,
+            "forward"
+          ]
+        ],
+        "emotion": [
+          [
+            0,
+            "awkward"
+          ],
+          [
+            1.3,
+            "proud"
+          ]
+        ],
+        "pose": [
+          [
+            0,
+            "wipe"
+          ],
+          [
+            1.1,
+            "hand_on_heart"
+          ],
+          [
+            1.7,
+            "idle"
+          ]
+        ],
+        "hold": [
+          [
+            0,
+            "towel"
+          ],
+          [
+            1.4,
+            null
+          ]
+        ],
+        "towel": [
+          [
+            0,
+            false
+          ],
+          [
+            1.4,
+            true
+          ]
+        ]
+      },
+      "carol": {
+        "hidden": true
+      },
+      "ben": {
+        "hidden": true
+      },
+      "guest_a": {
+        "hidden": true
+      },
+      "guest_b": {
+        "hidden": true
+      },
+      "guest_c": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "carol_ask",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "carol",
+          "lang": "en",
+          "text": "Excuse me, could you fill this for me?",
+          "translation": "Cháu ơi, rót giúp cô ly này được không?"
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              0.55,
+              1.95,
+              -1.5
+            ],
+            "target": [
+              1.95,
+              1.5,
+              1.5
+            ],
+            "fov": 46
+          },
+          {
+            "p": 1,
+            "pos": [
+              0.6,
+              1.93,
+              -1.38
+            ],
+            "target": [
+              1.9,
+              1.52,
+              1.6
+            ],
+            "fov": 42
+          }
+        ]
+      },
+      "lead_pad": 0.7,
+      "tail_pad": 0.25,
+      "station_cup": "full",
+      "sfx": [
+        {
+          "name": "steps",
+          "offset": 0,
+          "volume": 0.2
+        }
+      ],
+      "mia": {
+        "x": -0.95,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0.6,
+        "look": "forward",
+        "emotion": "happy",
+        "pose": "idle"
+      },
+      "carol": {
+        "x": 1.77,
+        "z": 1.9,
+        "from": {
+          "x": 1.12,
+          "z": 2.55
+        },
+        "speed": 1.4,
+        "face_to": "minh",
+        "look": "minh",
+        "emotion": "happy",
+        "hold": "cup_empty",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            1.2,
+            "give"
+          ]
+        ]
+      },
+      "minh": {
+        "x": 2.38,
+        "z": 0.9,
+        "towel": true,
+        "face": [
+          [
+            0,
+            1.5708
+          ],
+          [
+            0.7,
+            -0.64
+          ]
+        ],
+        "look": [
+          [
+            0,
+            "forward"
+          ],
+          [
+            0.7,
+            "carol"
+          ]
+        ],
+        "emotion": [
+          [
+            0,
+            "happy"
+          ],
+          [
+            1.5,
+            "confused"
+          ]
+        ],
+        "pose": "idle"
+      },
+      "ben": {
+        "hidden": true
+      },
+      "guest_a": {
+        "hidden": true
+      },
+      "guest_b": {
+        "hidden": true
+      },
+      "guest_c": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "pour",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "at": 1.0,
+          "text": "Uh... sure!",
+          "translation": "Dạ... được ạ!"
+        },
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "at": 3.55,
+          "text": "Here you go.",
+          "translation": "Của cô đây."
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              -0.85,
+              1.95,
+              1.0
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 43
+          },
+          {
+            "at": 1.9,
+            "pos": [
+              -0.78,
+              1.93,
+              1.0
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 41
+          },
+          {
+            "at": 1.95,
+            "move": 0.01,
+            "pos": [
+              4.5,
+              2.2,
+              -2.5
+            ],
+            "target": [
+              2.85,
+              1.5,
+              0.95
+            ],
+            "fov": 42
+          },
+          {
+            "at": 3.2,
+            "pos": [
+              4.4,
+              2.15,
+              -2.35
+            ],
+            "target": [
+              2.9,
+              1.45,
+              0.97
+            ],
+            "fov": 37
+          },
+          {
+            "at": 3.25,
+            "move": 0.01,
+            "pos": [
+              0.55,
+              1.95,
+              -1.5
+            ],
+            "target": [
+              2.25,
+              1.45,
+              1.5
+            ],
+            "fov": 48
+          },
+          {
+            "p": 1,
+            "pos": [
+              0.58,
+              1.95,
+              -1.42
+            ],
+            "target": [
+              2.2,
+              1.45,
+              1.5
+            ],
+            "fov": 46
+          }
+        ]
+      },
+      "tail_pad": 0.35,
+      "station_cup": "full",
+      "dispenser": {
+        "pull_at": [
+          2.3
+        ],
+        "pour": [
+          2.4,
+          3.15
+        ]
+      },
+      "sfx": [
+        {
+          "name": "drip",
+          "offset": 2.4,
+          "volume": 0.45
+        },
+        {
+          "name": "ding",
+          "offset": 3.2,
+          "volume": 0.35
+        }
+      ],
+      "mia": {
+        "x": -0.95,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0.6,
+        "look": "forward",
+        "emotion": "happy",
+        "pose": "idle"
+      },
+      "carol": {
+        "x": 1.77,
+        "z": 1.9,
+        "face_to": "minh",
+        "look": "minh",
+        "emotion": "happy",
+        "pose": [
+          [
+            0,
+            "give"
+          ],
+          [
+            1.6,
+            "idle"
+          ],
+          [
+            3.9,
+            "give"
+          ],
+          [
+            4.4,
+            "idle"
+          ]
+        ],
+        "hold": [
+          [
+            0,
+            "cup_empty"
+          ],
+          [
+            1.5,
+            null
+          ],
+          [
+            4.2,
+            "iced_cup"
+          ]
+        ]
+      },
+      "minh": {
+        "x": 2.38,
+        "z": 0.9,
+        "towel": true,
+        "face": [
+          [
+            0,
+            -0.64
+          ],
+          [
+            1.9,
+            1.5708
+          ],
+          [
+            3.2,
+            -0.64
+          ]
+        ],
+        "look": [
+          [
+            0,
+            [
+              1.2,
+              1.7,
+              -0.6
+            ]
+          ],
+          [
+            0.4,
+            "down"
+          ],
+          [
+            0.9,
+            "carol"
+          ],
+          [
+            1.9,
+            "dispenser"
+          ],
+          [
+            3.2,
+            "carol"
+          ]
+        ],
+        "emotion": [
+          [
+            0,
+            "confused"
+          ],
+          [
+            0.9,
+            "awkward"
+          ],
+          [
+            2.0,
+            "cool"
+          ],
+          [
+            3.2,
+            "proud"
+          ]
+        ],
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            1.4,
+            "reach"
+          ],
+          [
+            3.4,
+            "give"
+          ],
+          [
+            4.4,
+            "idle"
+          ]
+        ],
+        "hold": [
+          [
+            1.5,
+            "cup_empty"
+          ],
+          [
+            2.9,
+            "iced_cup"
+          ],
+          [
+            4.2,
+            null
+          ]
+        ],
+        "grab": {
+          "from": 1.9,
+          "to": 3.2,
+          "l": "dispenser_lever",
+          "r": "dispenser_cup"
+        }
+      },
+      "ben": {
+        "hidden": true
+      },
+      "guest_a": {
+        "hidden": true
+      },
+      "guest_b": {
+        "hidden": true
+      },
+      "guest_c": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "dollar",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "carol",
+          "lang": "en",
+          "text": "Thank you, dear. This is for you.",
+          "translation": "Cảm ơn cháu. Cái này cho cháu nhé."
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              0.55,
+              1.95,
+              -1.5
+            ],
+            "target": [
+              1.95,
+              1.5,
+              1.5
+            ],
+            "fov": 45
+          },
+          {
+            "p": 1,
+            "pos": [
+              0.6,
+              1.93,
+              -1.35
+            ],
+            "target": [
+              1.9,
+              1.48,
+              1.6
+            ],
+            "fov": 41
+          }
+        ]
+      },
+      "lead_pad": 0.25,
+      "tail_pad": 0.4,
+      "station_cup": "full",
+      "sfx": [
+        {
+          "name": "pop",
+          "offset": 1.5,
+          "volume": 0.3
+        }
+      ],
+      "mia": {
+        "x": -0.95,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0.6,
+        "look": "forward",
+        "emotion": "happy",
+        "pose": "idle"
+      },
+      "carol": {
+        "x": 1.77,
+        "z": 1.9,
+        "face_to": "minh",
+        "look": "minh",
+        "emotion": "happy",
+        "hold_l": "iced_cup",
+        "hold": [
+          [
+            0,
+            null
+          ],
+          [
+            1.3,
+            "dollar"
+          ]
+        ],
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            1.4,
+            "give"
+          ]
+        ]
+      },
+      "minh": {
+        "x": 2.38,
+        "z": 0.9,
+        "towel": true,
+        "face": -0.64,
+        "look": "carol",
+        "emotion": "happy",
+        "pose": "idle"
+      },
+      "ben": {
+        "hidden": true
+      },
+      "guest_a": {
+        "hidden": true
+      },
+      "guest_b": {
+        "hidden": true
+      },
+      "guest_c": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "first_tip",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "My first tip in America!",
+          "translation": "Tiền tip đầu tiên của mình ở Mỹ!"
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              -0.82,
+              1.35,
+              1.45
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                0.0,
+                0
+              ]
+            },
+            "fov": 52
+          },
+          {
+            "p": 1,
+            "ease": "smooth",
+            "pos": [
+              -0.67,
+              1.2,
+              1.15
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                0.1,
+                0
+              ]
+            },
+            "fov": 50
+          }
+        ]
+      },
+      "lead_pad": 0.35,
+      "tail_pad": 0.5,
+      "station_cup": "full",
+      "mood": "upgrade",
+      "sfx": [
+        {
+          "name": "levelup",
+          "offset": 0.1,
+          "volume": 0.45
+        }
+      ],
+      "mia": {
+        "x": -0.95,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0.6,
+        "look": "forward",
+        "emotion": "happy",
+        "pose": "idle"
+      },
+      "carol": {
+        "x": 1.77,
+        "z": 1.9,
+        "face_to": "minh",
+        "look": "minh",
+        "emotion": "happy",
+        "hold_l": "iced_cup",
+        "pose": "idle"
+      },
+      "minh": {
+        "x": 2.38,
+        "z": 0.9,
+        "towel": true,
+        "face": -1.25,
+        "look": "up",
+        "emotion": "proud",
+        "hold": "dollar",
+        "pose": [
+          [
+            0,
+            "show_item"
+          ],
+          [
+            0.3,
+            "celebrate"
+          ]
+        ]
+      },
+      "ben": {
+        "hidden": true
+      },
+      "guest_a": {
+        "hidden": true
+      },
+      "guest_b": {
+        "hidden": true
+      },
+      "guest_c": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "new_guy",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "ben",
+          "lang": "en",
+          "at": 1.25,
+          "text": "Oh, are you the new guy?",
+          "translation": "Ồ, bạn là nhân viên mới hả?"
+        },
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "at": 2.95,
+          "text": "No, I'm a customer!",
+          "translation": "Không, mình là khách mà!"
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              5.5,
+              2.0,
+              0.4
+            ],
+            "target": [
+              1.95,
+              1.5,
+              -1.5
+            ],
+            "fov": 50
+          },
+          {
+            "at": 1.15,
+            "ease": "smooth",
+            "pos": [
+              5.45,
+              1.98,
+              0.4
+            ],
+            "target": [
+              2.0,
+              1.5,
+              0.1
+            ],
+            "fov": 49
+          },
+          {
+            "at": 2.75,
+            "pos": [
+              5.4,
+              1.97,
+              0.4
+            ],
+            "target": [
+              2.0,
+              1.5,
+              0.2
+            ],
+            "fov": 46
+          },
+          {
+            "at": 2.8,
+            "move": 0.01,
+            "pos": [
+              -1.05,
+              1.95,
+              0.9
+            ],
+            "target": [
+              2.35,
+              1.5,
+              0.9
+            ],
+            "fov": 48
+          },
+          {
+            "p": 1,
+            "pos": [
+              -0.9,
+              1.93,
+              0.9
+            ],
+            "target": [
+              2.4,
+              1.5,
+              0.9
+            ],
+            "fov": 44
+          }
+        ]
+      },
+      "tail_pad": 0.35,
+      "station_cup": "full",
+      "kitchen_door": {
+        "open_at": -0.25
+      },
+      "sfx": [
+        {
+          "name": "door",
+          "offset": 0.0,
+          "volume": 0.35
+        },
+        {
+          "name": "steps",
+          "offset": 0.1,
+          "volume": 0.22
+        }
+      ],
+      "mia": {
+        "x": -0.95,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0.6,
+        "look": "forward",
+        "emotion": "happy",
+        "pose": "idle"
+      },
+      "ben": {
+        "x": 1.77,
+        "z": -0.1,
+        "from": {
+          "x": 2.25,
+          "z": -2.2
+        },
+        "speed": 1.8,
+        "towel": true,
+        "apron": true,
+        "face_to": "minh",
+        "look": [
+          [
+            0,
+            "forward"
+          ],
+          [
+            0.6,
+            [
+              2.42,
+              1.35,
+              0.8
+            ]
+          ],
+          [
+            1.2,
+            "minh"
+          ]
+        ],
+        "emotion": "happy",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            1.2,
+            "confident_talk"
+          ],
+          [
+            2.7,
+            "idle"
+          ]
+        ]
+      },
+      "carol": {
+        "x": 1.77,
+        "z": 1.9,
+        "face_to": "minh",
+        "look": "ben",
+        "emotion": "happy",
+        "hold_l": "iced_cup",
+        "pose": "idle"
+      },
+      "minh": {
+        "x": 2.38,
+        "z": 0.9,
+        "towel": true,
+        "face": [
+          [
+            0,
+            -1.25
+          ],
+          [
+            1.0,
+            -2.1
+          ]
+        ],
+        "look": [
+          [
+            0,
+            "forward"
+          ],
+          [
+            0.9,
+            "ben"
+          ]
+        ],
+        "emotion": [
+          [
+            0,
+            "happy"
+          ],
+          [
+            2.4,
+            "surprised"
+          ]
+        ],
+        "hold": [
+          [
+            0,
+            "dollar"
+          ],
+          [
+            2.7,
+            null
+          ]
+        ],
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            2.9,
+            "shrug"
+          ]
+        ]
+      },
+      "guest_a": {
+        "hidden": true
+      },
+      "guest_b": {
+        "hidden": true
+      },
+      "guest_c": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "praise",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "carol",
+          "lang": "en",
+          "text": "Well, he's very good!",
+          "translation": "Vậy mà cậu ấy làm tốt lắm đó!"
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              -0.28,
+              1.95,
+              -0.8
+            ],
+            "target": {
+              "actor": "carol",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 44
+          },
+          {
+            "p": 1,
+            "pos": [
+              -0.18,
+              1.93,
+              -0.7
+            ],
+            "target": {
+              "actor": "carol",
+              "offset": [
+                0,
+                -0.28,
+                0
+              ]
+            },
+            "fov": 40
+          }
+        ]
+      },
+      "lead_pad": 0.6,
+      "tail_pad": 0.25,
+      "station_cup": "full",
+      "mia": {
+        "x": -0.95,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0.6,
+        "look": "forward",
+        "emotion": "happy",
+        "pose": "idle"
+      },
+      "carol": {
+        "x": 1.77,
+        "z": 1.9,
+        "face_to": "ben",
+        "look": [
+          [
+            0,
+            "forward"
+          ],
+          [
+            0.5,
+            "ben"
+          ]
+        ],
+        "emotion": "happy",
+        "hold": "iced_cup",
+        "pose": [
+          [
+            0,
+            "sip"
+          ],
+          [
+            0.55,
+            "show_item"
+          ]
+        ]
+      },
+      "ben": {
+        "x": 1.77,
+        "z": -0.1,
+        "towel": true,
+        "apron": true,
+        "face_to": "carol",
+        "look": "carol",
+        "emotion": "neutral",
+        "pose": "idle"
+      },
+      "minh": {
+        "x": 2.38,
+        "z": 0.9,
+        "towel": true,
+        "face": -0.9,
+        "look": "carol",
+        "emotion": "shy",
+        "pose": "shy"
+      },
+      "guest_a": {
+        "hidden": true
+      },
+      "guest_b": {
+        "hidden": true
+      },
+      "guest_c": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "job",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "ben",
+          "lang": "en",
+          "text": "Do you want a job?",
+          "translation": "Vậy bạn có muốn vào làm không?"
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              3.47,
+              1.9,
+              2.6
+            ],
+            "target": {
+              "actor": "ben",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 50
+          },
+          {
+            "p": 1,
+            "pos": [
+              3.32,
+              1.88,
+              2.4
+            ],
+            "target": {
+              "actor": "ben",
+              "offset": [
+                0,
+                -0.24,
+                0
+              ]
+            },
+            "fov": 43
+          }
+        ]
+      },
+      "music": "none",
+      "lead_pad": 0.95,
+      "tail_pad": 0.45,
+      "station_cup": "full",
+      "sfx": [
+        {
+          "name": "ding",
+          "offset": 0.75,
+          "volume": 0.3
+        }
+      ],
+      "mia": {
+        "hidden": true
+      },
+      "carol": {
+        "hidden": true
+      },
+      "minh": {
+        "hidden": true
+      },
+      "ben": {
+        "x": 1.77,
+        "z": -0.1,
+        "towel": true,
+        "apron": true,
+        "face": 0.64,
+        "look": [
+          [
+            0,
+            [
+              1.77,
+              1.7,
+              1.9
+            ]
+          ],
+          [
+            0.45,
+            [
+              2.42,
+              1.7,
+              0.9
+            ]
+          ]
+        ],
+        "emotion": [
+          [
+            0,
+            "neutral"
+          ],
+          [
+            0.7,
+            "happy"
+          ]
+        ],
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            0.9,
+            "confident_talk"
+          ]
+        ]
+      },
+      "guest_a": {
+        "hidden": true
+      },
+      "guest_b": {
+        "hidden": true
+      },
+      "guest_c": {
+        "hidden": true
+      },
+      "new_customer": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "staff",
+      "cut": true,
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              2.15,
+              1.35,
+              0.65
+            ],
+            "target": [
+              0.1,
+              1.1,
+              -2.3
+            ],
+            "fov": 42
+          },
+          {
+            "at": 1.0,
+            "ease": "smooth",
+            "pos": [
+              2.1,
+              1.92,
+              0.6
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 46
+          },
+          {
+            "p": 1,
+            "pos": [
+              2.05,
+              1.92,
+              0.55
+            ],
+            "target": {
+              "actor": "minh",
+              "offset": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "fov": 45
+          }
+        ]
+      },
+      "music": "upbeat",
+      "min_duration": 1.9,
+      "lead_pad": 0.1,
+      "tail_pad": 0.1,
+      "sfx": [
+        {
+          "name": "whoosh",
+          "offset": 0.0,
+          "volume": 0.45
+        },
+        {
+          "name": "shop_bell",
+          "offset": 0.2,
+          "volume": 0.3
+        }
+      ],
+      "mia": {
+        "x": -0.95,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "from": {
+          "x": -1.05
+        },
+        "face": 0,
+        "look": "new_customer",
+        "emotion": "happy",
+        "pose": "idle"
+      },
+      "ben": {
+        "hidden": true
+      },
+      "carol": {
+        "hidden": true
+      },
+      "minh": {
+        "x": 0.15,
+        "z": -2.47,
+        "from": {
+          "x": 0.25
+        },
+        "towel": true,
+        "apron": true,
+        "face": 0,
+        "look": "new_customer",
+        "emotion": "proud",
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            1.2,
+            "confident_talk"
+          ]
+        ]
+      },
+      "new_customer": {
+        "x": 0,
+        "z": -0.85,
+        "from": {
+          "x": 0,
+          "z": 0.6
+        },
+        "speed": 1.5,
+        "face": 3.1416,
+        "look": "minh",
+        "emotion": "happy",
+        "hold": [
+          [
+            0.9,
+            "card"
+          ]
+        ],
+        "pose": [
+          [
+            0,
+            "idle"
+          ],
+          [
+            1.2,
+            "give"
+          ]
+        ]
+      },
+      "guest_a": {
+        "hidden": true
+      },
+      "guest_b": {
+        "hidden": true
+      },
+      "guest_c": {
+        "hidden": true
+      }
+    },
+    {
+      "id": "ask_again",
+      "cut": true,
+      "voice_lines": [
+        {
+          "speaker": "minh",
+          "lang": "en",
+          "text": "It's just going to ask you a quick question.",
+          "translation": "Màn hình chỉ hỏi bạn một câu nhỏ thôi."
+        }
+      ],
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "p": 0,
+            "pos": [
+              -2.3,
+              1.95,
+              0.65
+            ],
+            "target": [
+              -0.15,
+              1.78,
+              -2.0
+            ],
+            "fov": 50
+          },
+          {
+            "p": 1,
+            "pos": [
+              -2.2,
+              1.95,
+              0.55
+            ],
+            "target": [
+              -0.15,
+              1.78,
+              -2.0
+            ],
+            "fov": 47
+          }
+        ]
+      },
+      "lead_pad": 0.4,
+      "tail_pad": 0.3,
+      "tip_screen": {
+        "title": "Add a tip?",
+        "sub": "Iced Coffee · $5.00",
+        "amounts": [
+          "$1.00",
+          "$1.25",
+          "$1.50"
+        ],
+        "spin": true
+      },
+      "pos_screen": {
+        "turn_at": 0.05,
+        "facing": "customer"
       },
       "sfx": [
         {
@@ -155,181 +3470,278 @@
           "volume": 0.55
         }
       ],
-      "customer": {
+      "mia": {
+        "x": -0.95,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0,
+        "look": "new_customer",
+        "emotion": "happy",
         "pose": "idle",
-        "emotion": "neutral"
+        "smile": 1.35
       },
-      "barista": {
-        "pose": "point_up",
-        "emotion": "happy"
+      "minh": {
+        "x": 0.15,
+        "z": -2.47,
+        "towel": true,
+        "apron": true,
+        "face": 0,
+        "look": "new_customer",
+        "emotion": "happy",
+        "pose": "present",
+        "smile": 1.35
       },
-      "voice_lines": [
-        {
-          "speaker": "barista",
-          "lang": "en",
-          "text": "The screen is going to ask you one quick question.",
-          "translation": "Màn hình sẽ hỏi bạn thêm một câu hỏi nhỏ nhé."
-        }
-      ]
-    },
-    {
-      "id": "surprise",
-      "camera": "left_close",
-      "music": "none",
-      "lead_pad": 0.14,
-      "tail_pad": 0.26,
-      "min_duration": 4.6,
-      "props": [
-        "no_table",
-        "order_counter"
-      ],
-      "tip_screen": {
-        "title": "Add a tip?",
-        "sub": "Iced Coffee · $4.00",
-        "keep": true
+      "new_customer": {
+        "x": 0,
+        "z": -0.85,
+        "face": 3.1416,
+        "look": "pos",
+        "hold": "card",
+        "emotion": "surprised",
+        "pose": "give"
       },
-      "sfx": [
-        {
-          "name": "pop",
-          "offset": 0.06,
-          "volume": 0.5
-        }
-      ],
-      "customer": {
-        "pose": "shocked",
-        "emotion": "shocked"
+      "carol": {
+        "hidden": true
       },
-      "barista": {
-        "pose": "idle",
-        "emotion": "happy"
+      "ben": {
+        "hidden": true
       },
-      "voice_lines": [
-        {
-          "speaker": "customer",
-          "lang": "en",
-          "text": "She only handed me a cup, yet the screen asks for a twenty, twenty-five, or thirty percent tip.",
-          "translation": "Cô ấy chỉ vừa đưa ly nước, nhưng màn hình gợi ý tiền tip 20%, 25% hoặc 30%."
-        }
-      ]
-    },
-    {
-      "id": "tiny_no_tip",
-      "camera": "over_shoulder_right",
-      "music": "none",
-      "lead_pad": 0.14,
-      "tail_pad": 0.26,
-      "min_duration": 4.2,
-      "props": [
-        "no_table",
-        "order_counter"
-      ],
-      "tip_screen": {
-        "title": "Add a tip?",
-        "sub": "Iced Coffee · $4.00",
-        "keep": true,
-        "highlight_ant": true
+      "guest_a": {
+        "hidden": true
       },
-      "sfx": [
-        {
-          "name": "ding",
-          "offset": 0.12,
-          "volume": 0.3
-        }
-      ],
-      "customer": {
-        "pose": "awkward_sweat",
-        "emotion": "neutral"
+      "guest_b": {
+        "hidden": true
       },
-      "barista": {
-        "pose": "examiner_listen",
-        "emotion": "happy"
-      },
-      "voice_lines": [
-        {
-          "speaker": "customer",
-          "lang": "en",
-          "text": "The No Tip option is tiny in the corner, while she is smiling right in front of me.",
-          "translation": "Nút Không tip rất nhỏ ở góc màn hình, còn cô ấy đang mỉm cười ngay trước mặt mình."
-        }
-      ]
-    },
-    {
-      "id": "tap_20",
-      "camera": "left_close",
-      "music": "none",
-      "lead_pad": 0.14,
-      "tail_pad": 0.26,
-      "min_duration": 3.8,
-      "props": [
-        "no_table",
-        "order_counter"
-      ],
-      "tip_screen": {
-        "title": "Add a tip?",
-        "sub": "Iced Coffee · $4.00",
-        "keep": true,
-        "pressed": 0,
-        "press_at": 1.6
-      },
-      "sfx": [
-        {
-          "name": "keypad_ok",
-          "offset": 1.6,
-          "volume": 0.58
-        }
-      ],
-      "customer": {
-        "pose": "shy",
-        "emotion": "neutral"
-      },
-      "barista": {
-        "pose": "idle",
-        "emotion": "happy"
-      },
-      "voice_lines": [
-        {
-          "speaker": "customer",
-          "lang": "en",
-          "text": "I feel too shy to skip it, so I tap twenty percent. Thank you!",
-          "translation": "Mình thấy hơi ngại nên chọn luôn 20%. Cảm ơn bạn nhé!"
-        }
-      ]
+      "guest_c": {
+        "hidden": true
+      }
     },
     {
       "id": "ending",
-      "camera": "two_shot",
-      "music": "upbeat",
-      "lead_pad": 0.12,
-      "tail_pad": 0.45,
-      "min_duration": 4.2,
-      "props": [
-        "no_table",
-        "order_counter"
-      ],
+      "cut": true,
+      "camera": {
+        "handheld": 0.35,
+        "keys": [
+          {
+            "at": 0,
+            "pos": [
+              2.0,
+              1.95,
+              -3.4
+            ],
+            "target": [
+              -0.12,
+              1.5,
+              -1.0
+            ],
+            "fov": 50
+          },
+          {
+            "at": 0.95,
+            "pos": [
+              1.92,
+              1.93,
+              -3.25
+            ],
+            "target": [
+              -0.12,
+              1.52,
+              -1.0
+            ],
+            "fov": 43
+          },
+          {
+            "at": 1.0,
+            "move": 0.01,
+            "pos": [
+              -2.3,
+              1.95,
+              0.65
+            ],
+            "target": [
+              -0.35,
+              1.55,
+              -2.3
+            ],
+            "fov": 48
+          },
+          {
+            "at": 2.0,
+            "pos": [
+              -2.2,
+              1.95,
+              0.55
+            ],
+            "target": [
+              -0.35,
+              1.55,
+              -2.3
+            ],
+            "fov": 45
+          },
+          {
+            "at": 2.75,
+            "move": 0.75,
+            "ease": "smooth",
+            "pos": [
+              -3.0,
+              2.2,
+              1.6
+            ],
+            "target": [
+              -0.35,
+              3.12,
+              -2.0
+            ],
+            "fov": 64
+          },
+          {
+            "p": 1,
+            "pos": [
+              -3.05,
+              2.2,
+              1.65
+            ],
+            "target": [
+              -0.35,
+              3.15,
+              -2.0
+            ],
+            "fov": 64.5
+          }
+        ]
+      },
+      "min_duration": 6.0,
+      "lead_pad": 0.1,
+      "tail_pad": 0.5,
+      "pos_screen": {
+        "facing": "customer"
+      },
       "sfx": [
         {
+          "name": "zoom_hit",
+          "offset": 0.05,
+          "volume": 0.35
+        },
+        {
+          "name": "ding",
+          "offset": 0.9,
+          "volume": 0.3
+        },
+        {
+          "name": "pop",
+          "offset": 2.7,
+          "volume": 0.3
+        },
+        {
           "name": "levelup",
-          "offset": 0.06,
-          "volume": 0.45
+          "offset": 3.6,
+          "volume": 0.4
         }
       ],
-      "customer": {
-        "pose": "shrug",
-        "hold": "cup",
-        "emotion": "happy"
+      "mia": {
+        "x": -0.95,
+        "z": -2.35,
+        "towel": true,
+        "apron": true,
+        "face": 0,
+        "look": "new_customer",
+        "emotion": "happy",
+        "pose": "idle",
+        "smile": 1.35,
+        "smile_glint_at": 0.9
       },
-      "barista": {
-        "pose": "wave",
-        "emotion": "happy"
+      "minh": {
+        "x": 0.15,
+        "z": -2.47,
+        "towel": true,
+        "apron": true,
+        "face": 0,
+        "look": "new_customer",
+        "emotion": "happy",
+        "pose": "idle",
+        "smile": 1.35,
+        "smile_glint_at": 1.1
       },
-      "voice_lines": [
-        {
-          "speaker": "customer",
-          "lang": "en",
-          "text": "So my four-dollar coffee became four dollars and eighty cents. Would you leave a tip?",
-          "translation": "Thế là ly cà phê 4 đô thành 4 đô 80 xu. Nếu là bạn, bạn có chọn tip không?"
-        }
-      ]
+      "new_customer": {
+        "x": 0,
+        "z": -0.85,
+        "face": 3.1416,
+        "settled": true,
+        "look": [
+          [
+            0,
+            "pos"
+          ],
+          [
+            0.8,
+            "minh"
+          ]
+        ],
+        "hold": "card",
+        "emotion": "surprised",
+        "pose": [
+          [
+            0,
+            "give"
+          ],
+          [
+            0.9,
+            "frozen"
+          ]
+        ]
+      },
+      "card": {
+        "type": "compare",
+        "kicker": "Ở quán cà phê",
+        "delay": 2.7,
+        "rows": [
+          {
+            "tone": "info",
+            "text": "a quick question → hỏi tiền tip",
+            "highlights": [
+              "a quick question"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "self-serve → tự phục vụ",
+            "highlights": [
+              "self-serve"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "the new guy → nhân viên mới",
+            "highlights": [
+              "the new guy"
+            ]
+          }
+        ]
+      },
+      "end_question": {
+        "title": "Bạn chọn bên nào?",
+        "a": "Tip 20%",
+        "b": "Bấm No tip",
+        "or": "hay",
+        "at": 3.6
+      },
+      "carol": {
+        "hidden": true
+      },
+      "ben": {
+        "hidden": true
+      },
+      "guest_a": {
+        "hidden": true
+      },
+      "guest_b": {
+        "hidden": true
+      },
+      "guest_c": {
+        "hidden": true
+      }
     }
   ]
 }

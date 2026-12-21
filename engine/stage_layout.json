@@ -118,6 +118,76 @@
         { "name": "stairwell", "rect": [0.65, 7.15, 1.3, 0.9, 0] },
         { "name": "banister", "rect": [-0.02, 7.15, 0.1, 0.9, 0] }
       ]
+    },
+    "us_cafe": {
+      "_doc": "360° self-serve café in world coordinates (slot 'origin'): street door at z 4.3, counter across the room at z -1.6, staff behind it, kitchen door at the back right, iced coffee dispenser against the right wall.",
+      "bounds": { "x": [-3.6, 3.9], "z": [-3.5, 4.2] },
+      "obstacles": [
+        { "name": "order counter", "rect": [0, -1.6, 3.2, 0.7, 0] },
+        { "name": "back bar", "rect": [0, -3.2, 3.0, 0.5, 0] },
+        { "name": "self-serve station", "rect": [3.385, 0.9, 0.97, 2.0, 0] },
+        { "name": "table", "circle": [-2.6, 1.6, 0.48] },
+        { "name": "table", "circle": [-2.6, -0.2, 0.48] }
+      ]
+    },
+    "us_cafe_front": {
+      "_doc": "Street front of us_cafe, world coordinates: shop front at z 0 with the door at x 0, chalk board at (1.75, 1.35), sidewalk to z 4.5.",
+      "bounds": { "x": [-6.0, 6.0], "z": [0.2, 4.4] },
+      "obstacles": [
+        { "name": "chalk board", "rect": [1.75, 1.35, 0.95, 0.5, 0] },
+        { "name": "plant", "circle": [-1.15, 0.62, 0.25] },
+        { "name": "plant", "circle": [4.0, 0.62, 0.25] }
+      ]
+    },
+    "airport_checkin": {
+      "_doc": "360° airport check-in hall in world coordinates (slot 'origin'): check-in desk across the hall at z -1.6 with the agent behind it at z -2.2, a closed desk to its right (x 2.75), baggage scale on the guest's right of the desk (x -1.6), queue lane toward the camera, security to the guest's left (+x).",
+      "bounds": { "x": [-4.2, 4.2], "z": [-3.4, 4.2] },
+      "obstacles": [
+        { "name": "check-in desk", "rect": [0, -1.6, 2.4, 0.7, 0] },
+        { "name": "baggage scale", "rect": [-1.6, -1.5, 0.75, 0.85, 0] },
+        { "name": "closed desk", "rect": [2.75, -1.6, 1.8, 0.7, 0] },
+        { "name": "bench", "rect": [-3.75, 2.2, 0.5, 1.7, 0] },
+        { "name": "queue post", "circle": [0.75, 0.3, 0.12] },
+        { "name": "queue post", "circle": [0.75, 2.2, 0.12] },
+        { "name": "queue post", "circle": [-1.55, 0.3, 0.12] },
+        { "name": "queue post", "circle": [-1.55, 2.2, 0.12] }
+      ]
+    },
+    "airport_security": {
+      "_doc": "360° security checkpoint in world coordinates (slot 'origin'): tray belt along x at z -0.65 (x -2.7 to 0.3) with the officer behind it, walk-through scanner arch at x 1.3 (opening z -0.8 to 0.4, walk through its middle with 'via'), passengers queue along -x.",
+      "bounds": { "x": [-4.4, 4.2], "z": [-2.6, 3.2] },
+      "obstacles": [
+        { "name": "tray belt", "rect": [-1.2, -0.65, 3.0, 0.55, 0] },
+        { "name": "tray stack", "rect": [-3.0, -0.65, 0.5, 0.5, 0] },
+        { "name": "scanner post", "rect": [1.3, -0.92, 0.25, 0.2, 0] },
+        { "name": "scanner post", "rect": [1.3, 0.52, 0.25, 0.2, 0] },
+        { "name": "x-ray tunnel", "rect": [-0.3, -0.65, 0.9, 0.75, 0] },
+        { "name": "queue post", "circle": [-2.4, 0.85, 0.16] },
+        { "name": "queue post", "circle": [-2.4, 1.8, 0.16] },
+        { "name": "queue post", "circle": [-3.8, 0.85, 0.16] },
+        { "name": "queue post", "circle": [-3.8, 1.8, 0.16] }
+      ]
+    },
+    "vn_bedroom": {
+      "_doc": "360° bedroom in Vietnam in world coordinates (slot 'origin'): window and desk on the back wall (z -2.2), open wardrobe on the left wall, bed on the right, Minh's suitcase lying on the floor at (-0.55, 0.17) where he sits to zip it.",
+      "bounds": { "x": [-3.0, 2.8], "z": [-2.2, 4.6] },
+      "obstacles": [
+        { "name": "wardrobe", "rect": [-2.72, -1.1, 0.55, 1.15, 0] },
+        { "name": "bed", "rect": [1.9, 0.25, 1.8, 1.5, 0] },
+        { "name": "desk", "rect": [1.0, -1.9, 1.1, 0.5, 0] }
+      ]
+    },
+    "seoul_corner": {
+      "_doc": "360° city block near Anguk Station at night in world coordinates (slot 'origin'): buildings |x|,|z| < 4.5, sidewalks out to 7.7, Exit 3 on the south sidewalk with its sign facing east at (-0.1, 6.75), 24 MART on the south-east corner, crosswalk on the east side at z 0, canal x -8.2..-5.4 with footbridges at z +-6. The 'tourist' may walk down the stairs of Exit 3.",
+      "bounds": { "x": [-11.0, 7.7], "z": [-7.7, 7.7] },
+      "obstacles": [
+        { "name": "block", "rect": [0, 0, 9.0, 9.0, 0] },
+        { "name": "Exit 3", "rect": [-1.14, 6.75, 1.89, 1.38, 0], "owner": "tourist" },
+        { "name": "canal", "rect": [-6.8, 0, 2.8, 9.9, 0] },
+        { "name": "store table", "circle": [5.25, 2.55, 0.62] },
+        { "name": "walk signal", "circle": [7.4, 1.62, 0.1] },
+        { "name": "walk signal", "circle": [7.4, -1.62, 0.1] }
+      ]
     }
   }
 }
