@@ -1,9 +1,10 @@
 import * as THREE from 'three';
-import { starShape, INK, addOutline, clamp01, flatMat, inked, toonMat } from './toon.js';
+import { starShape, INK, addOutline, canvasTexture, clamp01, flatMat, inked, toonMat } from './toon.js';
 import { bankCard, dollarBill, handCloth, takeCup } from './cafeItems.js';
 import { boardingPass, jacketPile, noodlePack, securityTray } from './airportItems.js';
 import { cityMap } from './cityMap.js';
 import { oldPhotoTexture } from './oldPhoto.js';
+import { bike, BIKE, blobBeard, lootSack, manualSheet, milkGlass, pearlNecklace, priceTag, santaHat, screwdriver, teddy } from './christmasItems.js';
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const fract = (v) => v - Math.floor(v);
@@ -272,6 +273,90 @@ const POSE_LIBRARY = {
   sip: {
     bodyY: 0.01, torsoLean: -0.04, torsoTwist: 0, headNod: -0.06, headTilt: 0.04, headYaw: 0,
     lShoulder: [0.1, 0, -0.16], lElbow: -0.3, rShoulder: [-1.5, 0, 0.1], rElbow: -1.5,
+  },
+  // S07. `hipAt`: hips at this height in metres whatever the build; `legLX` / `legRX`: one leg on its
+  // own; `legZ`: knees apart. Sneaking on tiptoe, hands dangling in front like a cartoon burglar
+  sneak: {
+    bodyY: 0.03, torsoLean: 0.2, torsoTwist: 0.1, headNod: -0.12, headTilt: 0.06, headYaw: 0,
+    lShoulder: [-1.0, 0, -0.18], lElbow: -1.25, rShoulder: [-0.8, 0, 0.18], rElbow: -1.45,
+    legLX: -0.32, legRX: 0.24,
+  },
+  // Same, with the right hand free for the sack over the shoulder
+  sneak_sack: {
+    bodyY: 0.03, torsoLean: 0.16, torsoTwist: 0.08, headNod: -0.1, headTilt: 0.06, headYaw: 0,
+    lShoulder: [-1.0, 0, -0.2], lElbow: -1.25, rShoulder: [-0.4, 0, 0.2], rElbow: -1.6,
+    legLX: -0.32, legRX: 0.24,
+  },
+  // One long leg over the window sill
+  climb: {
+    bodyY: 0.0, torsoLean: 0.3, torsoTwist: 0.15, headNod: -0.22, headTilt: 0.05, headYaw: 0,
+    lShoulder: [-0.9, 0, -0.55], lElbow: -0.5, rShoulder: [-0.9, 0, 0.55], rElbow: -0.5,
+    legLX: 0.12, legRX: -1.42, hipAt: 0.98,
+  },
+  // Dropping to the floor: arms out low for balance (legs from the beat's `rig`)
+  land: {
+    bodyY: 0, torsoLean: 0.3, torsoTwist: 0, headNod: -0.1, headTilt: 0, headYaw: 0,
+    lShoulder: [-0.35, 0, -0.85], lElbow: -0.45, rShoulder: [-0.35, 0, 0.85], rElbow: -0.45,
+  },
+  // Pointing up and out to the side, clear of a big head of hair
+  point_upstairs: {
+    bodyY: 0.03, torsoLean: -0.04, torsoTwist: 0.05, headNod: -0.04, headTilt: -0.06, headYaw: 0.04,
+    lShoulder: [0.1, 0, -0.2], lElbow: -0.3, rShoulder: [-0.75, 0, 1.75], rElbow: 0,
+  },
+  // Both hands up at the face, setting a false beard straight
+  fix_beard: {
+    bodyY: 0.01, torsoLean: -0.02, torsoTwist: 0, headNod: 0.04, headTilt: 0.1, headYaw: 0,
+    lShoulder: [-1.35, 0.3, -0.1], lElbow: -1.5, rShoulder: [-1.35, -0.3, 0.1], rElbow: -1.5,
+  },
+  // Palms out, waving "no, no"
+  no_no: {
+    bodyY: -0.02, torsoLean: -0.08, torsoTwist: 0, headNod: -0.04, headTilt: 0.1, headYaw: 0,
+    lShoulder: [-1.05, 0, -0.35], lElbow: -1.0, rShoulder: [-1.05, 0, 0.35], rElbow: -1.0,
+  },
+  // Sitting on the floor with the legs out in front, both hands on the job
+  floor_work: {
+    bodyY: 0, torsoLean: 0.2, torsoTwist: 0.05, headNod: 0.12, headTilt: 0.05, headYaw: 0,
+    lShoulder: [-0.85, 0, -0.2], lElbow: -0.7, rShoulder: [-0.95, 0, 0.2], rElbow: -0.8,
+    legX: -1.5, legZ: 0.42, hipAt: 0.155, sit: 1,
+  },
+  floor_fed_up: {
+    bodyY: 0, torsoLean: -0.02, torsoTwist: 0, headNod: -0.1, headTilt: 0.1, headYaw: 0,
+    lShoulder: [-0.5, 0, -1.0], lElbow: -1.2, rShoulder: [-0.5, 0, 1.0], rElbow: -1.2,
+    legX: -1.5, legZ: 0.42, hipAt: 0.155, sit: 1,
+  },
+  // Caught: slumped on the floor, hands in the lap
+  floor_slump: {
+    bodyY: 0, torsoLean: 0.12, torsoTwist: 0, headNod: 0.1, headTilt: 0.12, headYaw: 0,
+    lShoulder: [-0.35, 0, -0.12], lElbow: -0.75, rShoulder: [-0.35, 0, 0.12], rElbow: -0.75,
+    legX: -1.5, legZ: 0.3, hipAt: 0.155, sit: 1,
+  },
+  // Nora on the pouf, feet off the floor, a glass in the left hand
+  perch: {
+    bodyY: 0, torsoLean: -0.02, torsoTwist: 0, headNod: 0.02, headTilt: 0.04, headYaw: 0,
+    lShoulder: [-0.7, 0, -0.1], lElbow: -1.2, rShoulder: [-0.75, 0, 0.12], rElbow: -1.05,
+    legX: -1.2, legZ: 0.1, hipAt: 0.5,
+  },
+  // Riding the bike (`ride`): the hands go to the grips in update()
+  ride: {
+    bodyY: 0, torsoLean: 0.2, torsoTwist: 0, headNod: -0.1, headTilt: 0, headYaw: 0,
+    lShoulder: [-1.1, 0, -0.1], lElbow: -0.4, rShoulder: [-1.1, 0, 0.1], rElbow: -0.4,
+    legZ: 0.1, hipAt: 0.6,
+  },
+  // Fists on the hips
+  hands_on_hips: {
+    bodyY: 0.02, torsoLean: -0.06, torsoTwist: 0, headNod: 0, headTilt: 0.05, headYaw: 0,
+    lShoulder: [0.35, 0, -0.75], lElbow: -1.5, rShoulder: [0.35, 0, 0.75], rElbow: -1.5,
+  },
+  // One timid hand half raised
+  meek_hand: {
+    bodyY: -0.05, torsoLean: 0.08, torsoTwist: 0, headNod: 0.12, headTilt: 0.14, headYaw: 0,
+    lShoulder: [-0.4, 0, -0.05], lElbow: -1.3, rShoulder: [-0.5, 0, 0.75], rElbow: -2.1,
+  },
+  // Seated in the sleigh, reins in both hands
+  reins: {
+    bodyY: 0, torsoLean: -0.04, torsoTwist: 0, headNod: 0, headTilt: 0.04, headYaw: 0,
+    lShoulder: [-0.75, 0, -0.1], lElbow: -0.8, rShoulder: [-0.75, 0, 0.1], rElbow: -0.8,
+    legX: -1.4, hipAt: 0.86,
   },
   // Seated, reaching out to hold someone's hand
   sit_reach: {
@@ -688,6 +773,90 @@ const LOOKS = {
     blinkPhase: 2.0,
     height: 0.98,
   },
+  // Felix (S07): a lanky thief in a Santa suit two sizes wrong. Sleeves and trousers stop short over
+  // a striped burglar shirt, the beard is on elastic, the price tag still hangs from the hat.
+  santa_thief: {
+    build: { leg: 0.15, arm: 0.335, torso: [0.86, 1.06, 0.88], head: 0.92, limb: 0.84 },
+    face: { head: [0.88, 1.06, 0.9], jaw: 0.2, eyeSize: 1.0, eyeGap: 0.12, eyeY: 0.045, browThick: 0.026, browLen: 0.12, browTilt: 0.06, browY: 0.17, nose: 'long', mouthWidth: 1.0 },
+    skin: 0xf0c8a0,
+    noseColor: 0xe3a57c,
+    top: 0xd32030,
+    topDark: 0xa81522,
+    pants: 0xd32030,
+    shoes: 0x18181b,
+    hands: 0x27272a,
+    hair: 0x1c1310,
+    brow: 0x1c1310,
+    outfit: 'santa',
+    hairStyle: 'under_hat',
+    stripes: true,
+    pencilMustache: 0x1c1310,
+    falseBeard: true,
+    santaHat: { side: 1, h: 0.62, flop: 0.4 },
+    priceTag: true,
+    xmas: true,
+    restLid: 0.2,
+    blush: 0.2,
+    phase: 0.6,
+    blinkPhase: 1.2,
+    height: 1.0,
+    tempo: 0.95,
+  },
+  // Nora (S07), seven: a big head under a cloud of ginger frizz, star pyjamas, bunny slippers.
+  nora: {
+    build: { leg: -0.15, torso: [0.95, 0.85, 1.0], head: 1.15, limb: 0.95 },
+    face: { head: [1.04, 0.95, 0.94], jaw: -0.02, eyeSize: 1.22, eyeGap: 0.15, eyeY: 0.02, browThick: 0.016, browLen: 0.085, browY: 0.165, nose: 'button', mouthWidth: 0.85, freckles: 0xc86a3a },
+    skin: 0xfbdcc4,
+    noseColor: 0xf3bd9b,
+    top: 0x5eead4,
+    topDark: 0x14b8a6,
+    pants: 0x5eead4,
+    shoes: 0xfbcfe8,
+    hands: 0xfbdcc4,
+    hair: 0xe0672a,
+    brow: 0xa8481a,
+    outfit: 'pajama',
+    hairStyle: 'frizzy',
+    slippers: true,
+    rider: true,
+    xmas: true,
+    restLid: 0.3,
+    blush: 0.6,
+    phase: 2.0,
+    blinkPhase: 0.4,
+    height: 0.66,
+  },
+  // Santa himself (S07): as wide as the fireplace. Real beard, half-moon glasses, soot on the coat.
+  santa: {
+    build: { leg: -0.12, torso: [1.72, 1.1, 1.62], head: 1.0, limb: 1.55, armOut: 0.3 },
+    face: { head: [1.06, 0.96, 0.95], jaw: -0.06, eyeSize: 0.92, eyeGap: 0.135, eyeY: 0.05, browThick: 0.036, browLen: 0.1, browTilt: 0.02, browY: 0.165, nose: 'button', mouthWidth: 0.9 },
+    skin: 0xf7cfb2,
+    noseColor: 0xee9a86,
+    top: 0xc3161f,
+    topDark: 0x8f0f17,
+    pants: 0xc3161f,
+    shoes: 0x18181b,
+    hands: 0x27272a,
+    hair: 0xffffff,
+    brow: 0xffffff,
+    outfit: 'santa',
+    belly: true,
+    boots: true,
+    hairStyle: 'santa',
+    bigBeard: true,
+    santaHat: { side: -1, h: 0.74, flop: 0.46, color: 0xc3161f },
+    glasses: true,
+    glassesColor: 0xd4a72c,
+    soot: true,
+    xmas: true,
+    mouthY: -0.17,
+    restLid: 0.2,
+    blush: 0.85,
+    phase: 1.4,
+    blinkPhase: 2.1,
+    height: 1.06,
+    tempo: 0.7,
+  },
 };
 
 export const LOOK_IDS = Object.keys(LOOKS);
@@ -704,32 +873,116 @@ export function createStickman({ look: lookId, role } = {}) {
   const body = new THREE.Group(); // squash & stretch container
   body.scale.setScalar(look.height || 1);
   root.add(body);
+  // Body shape (`build` in the look): leg = extra leg length, arm = length of each arm half,
+  // torso = [x, y, z] scale of the clothes, head = head size, limb = thickness, armOut = arms held off a belly
+  const B = { leg: 0, arm: 0.3, torso: [1, 1, 1], head: 1, limb: 1, armOut: 0, ...(look.build || {}) };
+  const HIP = 0.8 + B.leg;
+  const ARM = B.arm;
+  const starMat =
+    look.outfit === 'pajama'
+      ? toonMat(0xffffff, { map: canvasTexture(128, 128, (ctx, w, h) => {
+          ctx.fillStyle = `#${new THREE.Color(look.top).getHexString()}`;
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#fffbeb';
+          for (const [cx, cy] of [[32, 34], [96, 98]]) {
+            ctx.beginPath();
+            for (let i = 0; i < 10; i++) {
+              const r = i % 2 ? 8 : 19;
+              const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
+              ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+            }
+            ctx.fill();
+          }
+        }, { repeat: [5, 4] }) })
+      : null;
+  const cloth = (m) => {
+    if (starMat) m.material = starMat;
+    return m;
+  };
+  // Black and white bands along a limb from y0 down to y1 (the burglar shirt and socks)
+  const bands = (parent, r, y0, y1, n) => {
+    const h = (y0 - y1) / n;
+    for (let i = 0; i < n; i++) {
+      const b = inked(new THREE.CylinderGeometry(r, r, h, 14), i % 2 ? 0xf8fafc : 0x18181b, { outline: 0.004 });
+      b.position.y = y0 - h * (i + 0.5);
+      parent.add(b);
+    }
+  };
 
   const hips = new THREE.Group();
-  hips.position.y = 0.8;
+  hips.position.y = HIP;
   body.add(hips);
 
   // Legs + shoes (each leg on a hip pivot so it can swing while walking)
   const legs = [];
+  const knees = []; // { shin, foot } where the leg bends (`rig`), else null
+  const THIGH = 0.29 + B.leg;
+  const SHIN = 0.42;
   for (const side of [-1, 1]) {
+    let knee = null;
     const legPivot = new THREE.Group();
-    legPivot.position.set(side * 0.11, 0, 0);
+    legPivot.position.set(side * 0.11 * Math.max(1, B.torso[0] * 0.85), 0, 0);
     hips.add(legPivot);
-    legPivot.add(limb(0.062, 0.62, look.pants));
+    if (look.stripes) {
+      // trousers that end at mid shin, fur cuff, striped socks; the knee bends when a beat has a `rig`
+      const shin = new THREE.Group();
+      shin.position.y = -THIGH;
+      const foot = new THREE.Group();
+      foot.position.y = -SHIN;
+      shin.add(foot);
+      knee = { shin, foot };
+      const L = 0.62 + B.leg;
+      legPivot.add(limb(0.072, THIGH, look.pants), shin);
+      shin.add(limb(0.071, L * 0.6 - THIGH, look.pants));
+      const cuff = inked(new THREE.TorusGeometry(0.068, 0.028, 8, 18).rotateX(Math.PI / 2), 0xffffff, { outline: 0.004 });
+      cuff.position.y = THIGH - L * 0.6 - 0.05;
+      shin.add(cuff);
+      bands(shin, 0.045, THIGH - L * 0.6 - 0.06, THIGH - 0.7 - B.leg, 5);
+    } else {
+      legPivot.add(cloth(limb(0.062 * B.limb, 0.62 + B.leg, look.pants)));
+    }
     const shoeGeo = new THREE.SphereGeometry(0.1, 18, 12);
     shoeGeo.scale(1.0, 0.62, 1.5);
     const shoe = inked(shoeGeo, look.shoes, { outline: 0.005 });
-    shoe.position.set(0, -0.73, 0.05);
-    legPivot.add(shoe);
+    shoe.position.set(0, -0.73 - B.leg, 0.05);
+    if (knee) {
+      shoe.position.y += THIGH + SHIN;
+      knee.foot.add(shoe);
+    } else legPivot.add(shoe);
+    if (look.boots) {
+      shoe.scale.set(1.35, 1.25, 1.2);
+      const shaft = inked(new THREE.CylinderGeometry(0.115, 0.105, 0.2, 18), look.shoes, { outline: 0.005 });
+      shaft.position.y = -0.6 - B.leg;
+      const fur = inked(new THREE.TorusGeometry(0.11, 0.035, 8, 20).rotateX(Math.PI / 2), 0xffffff, { outline: 0.004 });
+      fur.position.y = -0.5 - B.leg;
+      legPivot.add(shaft, fur);
+    }
+    if (look.slippers) {
+      // bunny slippers: ears, eyes and a pink nose
+      shoe.scale.set(1.15, 1.15, 1.1);
+      for (const e of [-1, 1]) {
+        const ear = inked(new THREE.CapsuleGeometry(0.022, 0.09, 4, 10), look.shoes, { outline: 0.003, shadow: false });
+        ear.position.set(e * 0.04, -0.62 - B.leg, 0.07);
+        ear.rotation.set(-0.5, 0, e * -0.3);
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.012, 8, 8), flatMat(INK));
+        eye.position.set(e * 0.04, -0.69 - B.leg, 0.185);
+        legPivot.add(ear, eye);
+      }
+      const n = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 8), flatMat(0xf472b6));
+      n.position.set(0, -0.715 - B.leg, 0.215);
+      legPivot.add(n);
+    }
     legs.push(legPivot);
+    knees.push(knee);
   }
 
   // Torso (bean shaped clothing)
+  let coatTail = null;
   const torsoPivot = new THREE.Group();
   hips.add(torsoPivot);
   const torsoGeo = new THREE.CapsuleGeometry(0.2, 0.3, 10, 20);
   torsoGeo.scale(1.05, 1, 0.82);
-  const torso = inked(torsoGeo, look.top);
+  const torso = cloth(inked(torsoGeo, look.top));
   torso.position.y = 0.33;
   torsoPivot.add(torso);
 
@@ -796,6 +1049,64 @@ export function createStickman({ look: lookId, role } = {}) {
       skirt.scale.z = 0.85;
       skirt.position.y = -0.03;
       hips.add(skirt);
+    }
+  } else if (look.outfit === 'santa') {
+    // Santa coat: flared skirt with a fur hem, fur down the front and round the neck, belt and buckle
+    const r = look.belly ? 0.252 : 0.216;
+    if (look.belly) {
+      const belly = inked(new THREE.SphereGeometry(0.25, 26, 20).scale(1.0, 0.92, 0.98), look.top, { outline: 0.005 });
+      belly.position.set(0, 0.2, 0);
+      torsoPivot.add(belly);
+    }
+    const skirt = inked(new THREE.CylinderGeometry(r * 0.96, r * 1.28, 0.24, 26, 1, true), look.top, { outline: 0.005, matOpts: { side: THREE.DoubleSide } });
+    skirt.scale.z = 0.9;
+    skirt.position.y = 0.03;
+    const hem = inked(new THREE.TorusGeometry(r * 1.28, 0.036, 10, 32).rotateX(Math.PI / 2).scale(1, 1, 0.9), 0xffffff, { outline: 0.004 });
+    hem.position.y = -0.095;
+    const strip = inked(new THREE.CapsuleGeometry(0.03, 0.34, 6, 12).scale(1, 1, 0.6), 0xffffff, { outline: 0.003, shadow: false });
+    strip.position.set(0, 0.42, look.belly ? 0.185 : 0.165);
+    if (look.belly) strip.rotation.x = -0.22;
+    const collar = inked(new THREE.TorusGeometry(0.13, 0.045, 10, 26).rotateX(Math.PI / 2), 0xffffff, { outline: 0.004, shadow: false });
+    collar.position.y = 0.62;
+    const belt = inked(new THREE.CylinderGeometry(r * 1.02, r * 1.02, 0.07, 30, 1, true).scale(1, 1, 0.92), 0x18181b, { outline: 0.004, shadow: false, matOpts: { side: THREE.DoubleSide } });
+    belt.position.y = 0.16;
+    const buckle = inked(new THREE.BoxGeometry(0.1, 0.095, 0.02), 0xfacc15, { outline: 0.003, shadow: false });
+    buckle.position.set(0, 0.16, r * 0.95 + 0.005);
+    const hole = new THREE.Mesh(new THREE.PlaneGeometry(0.055, 0.05), flatMat(0x18181b));
+    hole.position.set(0, 0.16, r * 0.95 + 0.0165);
+    // the skirt hangs from the belt line, so it can bunch up when he sits on something (`rig.sit`)
+    coatTail = new THREE.Group();
+    coatTail.position.y = 0.15;
+    skirt.position.y -= 0.15;
+    hem.position.y -= 0.15;
+    coatTail.add(skirt, hem);
+    torsoPivot.add(coatTail, strip, collar, belt, buckle, hole);
+    if (look.soot) {
+      // smudges from the chimney
+      const sm = flatMat(0x3f3a37, { transparent: true, opacity: 0.6, depthWrite: false });
+      for (const [a, y, s2] of [[0.75, 0.33, 0.045], [-0.8, 0.24, 0.05], [-0.5, 0.4, 0.03]]) {
+        const d = new THREE.Mesh(new THREE.CircleGeometry(s2, 14).scale(1.4, 0.8, 1), sm);
+        const rr = 0.256 * Math.cos(Math.max(0, y - 0.2) * 2.1);
+        d.position.set(Math.sin(a) * rr, y, Math.cos(a) * rr);
+        d.rotation.y = a;
+        torsoPivot.add(d);
+      }
+    }
+  } else if (look.outfit === 'pajama') {
+    // Pyjama top: soft collar, piping down the front, three buttons
+    for (const side of [-1, 1]) {
+      const c = inked(new THREE.CapsuleGeometry(0.035, 0.09, 4, 10).scale(1, 1, 0.5), 0xffffff, { outline: 0.003, shadow: false });
+      c.position.set(side * 0.062, 0.575, 0.142);
+      c.rotation.set(-0.45, 0, side * 0.85);
+      torsoPivot.add(c);
+    }
+    const pipe = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.42, 0.012), flatMat(look.topDark));
+    pipe.position.set(0, 0.32, 0.163);
+    torsoPivot.add(pipe);
+    for (const by of [0.45, 0.31, 0.17]) {
+      const b = inked(new THREE.SphereGeometry(0.022, 10, 8).scale(1, 1, 0.5), 0xfacc15, { outline: 0.002, shadow: false });
+      b.position.set(0.032, by, 0.166);
+      torsoPivot.add(b);
     }
   } else if (look.outfit === 'tee') {
     // Plain T-shirt: a round collar
@@ -971,9 +1282,17 @@ export function createStickman({ look: lookId, role } = {}) {
     torsoPivot.add(flash);
   }
 
+  if (look.build) {
+    const clothes = new THREE.Group();
+    clothes.scale.set(...B.torso);
+    for (const c of [...torsoPivot.children]) clothes.add(c);
+    torsoPivot.add(clothes);
+  }
+
   // Head
   const headPivot = new THREE.Group();
-  headPivot.position.y = 0.64;
+  headPivot.position.y = 0.64 * B.torso[1];
+  headPivot.scale.setScalar(B.head);
   torsoPivot.add(headPivot);
 
   // Face structure per character (`face` in the look). Defaults = the original shared face.
@@ -1353,6 +1672,101 @@ export function createStickman({ look: lookId, role } = {}) {
       headPivot.add(curl);
     }
   }
+  if (look.hairStyle === 'under_hat') {
+    // only what shows below a hat: the back of the head and short sideburns
+    hairBack(1.98, 1.03, 1.01);
+    for (const side of [-1, 1]) {
+      const burn = inked(new THREE.CapsuleGeometry(0.03, 0.13, 4, 10), look.hair, { outline: 0.004, shadow: false });
+      burn.position.set(side * HEAD_R * HEAD_SCALE.x * 0.985, HEAD_Y + 0.05, 0.05);
+      headPivot.add(burn);
+    }
+  }
+  if (look.hairStyle === 'santa') {
+    hairCap(0.2, 1.03);
+    hairBack(2.15, 1.07, 1.05);
+  }
+  if (look.hairStyle === 'frizzy') {
+    // Slept-on ginger frizz: a cap, a cloud of puffs of every size, loose tufts sticking out, a small bow
+    hairCap(0.25, 1.05);
+    hairBack(2.1, 1.09, 1.08);
+    const h01 = (n) => {
+      const v = Math.sin(n * 12.9898) * 43758.5453;
+      return v - Math.floor(v);
+    };
+    for (let i = 0; i < 96; i++) {
+      const y = 1 - (i / 95) * 1.6;
+      const q = Math.sqrt(Math.max(0, 1 - y * y));
+      const x = Math.sin(i * 2.39996) * q;
+      const z = Math.cos(i * 2.39996) * q;
+      if (z > 0.02 && y < 0.66 - 0.22 * Math.abs(x)) continue; // keep the face clear
+      const out = HEAD_R * (1.1 + h01(i + 9) * 0.16);
+      const puff = inked(new THREE.SphereGeometry(0.095 + h01(i) * 0.05, 12, 9), look.hair, { outline: 0.004, shadow: false });
+      puff.position.set(x * out * HEAD_SCALE.x * 1.05, HEAD_Y + y * out * HEAD_SCALE.y, z * out * HEAD_SCALE.z);
+      headPivot.add(puff);
+      if (i % 7 === 3) {
+        const tuft = inked(new THREE.ConeGeometry(0.045, 0.2, 8), look.hair, { outline: 0.004, shadow: false });
+        tuft.position.set(x * out * 1.24 * HEAD_SCALE.x, HEAD_Y + y * out * 1.24 * HEAD_SCALE.y, z * out * 1.24 * HEAD_SCALE.z);
+        tuft.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(x, y + 0.15 * (h01(i + 3) - 0.5), z).normalize());
+        headPivot.add(tuft);
+      }
+    }
+    for (const side of [-1, 1]) {
+      const loop = inked(new THREE.ConeGeometry(0.07, 0.13, 12).rotateZ((side * Math.PI) / 2).scale(1, 1, 0.6), 0xef4444, { outline: 0.003, shadow: false });
+      loop.position.set(0.27 + side * 0.065, HEAD_Y + 0.44, 0.2);
+      headPivot.add(loop);
+    }
+    const knot = inked(new THREE.SphereGeometry(0.032, 10, 8), 0xb91c1c, { outline: 0.002, shadow: false });
+    knot.position.set(0.27, HEAD_Y + 0.44, 0.22);
+    headPivot.add(knot);
+  }
+  if (look.bigBeard) {
+    const beard = blobBeard({ rows: 4, r: 0.105, width: 0.42, drop: 0.13 });
+    beard.position.y = HEAD_Y - 0.015;
+    beard.scale.set(1.04, 1, 1.05);
+    headPivot.add(beard);
+    for (const side of [-1, 1]) {
+      const m = inked(new THREE.SphereGeometry(0.075, 16, 12).scale(1.45, 0.6, 0.6), 0xffffff, { outline: 0.004, shadow: false });
+      m.position.set(...onFace(side * 0.085, -0.1, 0.02));
+      m.rotation.z = side * -0.25;
+      headPivot.add(m);
+    }
+  }
+  if (look.pencilMustache) {
+    for (const side of [-1, 1]) {
+      const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.0095, 0.075, 4, 8).rotateZ(Math.PI / 2), flatMat(look.pencilMustache));
+      m.position.set(...onFace(side * 0.056, -0.088, 0.008));
+      m.rotation.set(0, faceYaw(side * 0.056), side * -0.2);
+      headPivot.add(m);
+    }
+  }
+  // False beard on elastic: it hangs from the ear at -x, so `beard` 1 lets the other side drop
+  let falseBeard = null;
+  if (look.falseBeard) {
+    falseBeard = new THREE.Group();
+    const px = -0.36;
+    falseBeard.position.set(px, HEAD_Y - 0.02, 0.1);
+    const b = blobBeard({ rows: 3, r: 0.078, width: 0.35 });
+    b.position.set(-px, 0.02, -0.1);
+    falseBeard.add(b);
+    headPivot.add(falseBeard);
+    for (const side of [-1, 1]) {
+      const str = new THREE.Mesh(new THREE.CapsuleGeometry(0.006, 0.2, 3, 6), flatMat(0xffffff));
+      str.position.set(side * 0.375, HEAD_Y + 0.07, 0.09);
+      headPivot.add(str);
+    }
+  }
+  let hatTag = null;
+  if (look.santaHat) {
+    const hat = santaHat({ headScale: F.head, ...look.santaHat });
+    hat.position.y = HEAD_Y;
+    headPivot.add(hat);
+    if (look.priceTag) {
+      hatTag = priceTag(1.15);
+      hatTag.position.set(-0.1, HEAD_Y + 0.2, -HEAD_R * F.head[2] - 0.075);
+      hatTag.rotation.set(0.1, 0, 0.08);
+      headPivot.add(hatTag);
+    }
+  }
   if (look.hairStyle === 'buzz') {
     hairCap(0.25, 1.022);
     hairBack(1.6, 1.028);
@@ -1500,7 +1914,12 @@ export function createStickman({ look: lookId, role } = {}) {
   }
 
   const skinShade = (k) => new THREE.Color(look.skin).multiplyScalar(k).getHex();
-  if (F.nose === 'button') {
+  if (F.nose === 'long') {
+    const nose = inked(new THREE.SphereGeometry(0.05, 16, 12).scale(0.85, 0.95, 1.9), look.noseColor ?? 0xeab48e, { outline: 0.004, shadow: false });
+    nose.position.set(...onFace(0, -0.025, 0.045));
+    nose.rotation.x = 0.12;
+    headPivot.add(nose);
+  } else if (F.nose === 'button') {
     const nose = inked(new THREE.SphereGeometry(0.045, 14, 12), look.noseColor ?? 0xeab48e, { outline: 0.004, shadow: false });
     nose.position.set(...onFace(0, -0.04, 0.02));
     headPivot.add(nose);
@@ -1627,15 +2046,23 @@ export function createStickman({ look: lookId, role } = {}) {
   // Arms
   const makeArm = (side) => {
     const shoulder = new THREE.Group();
-    shoulder.position.set(side * 0.2, 0.53, 0);
+    shoulder.position.set(side * 0.2 * B.torso[0], 0.53 * B.torso[1], 0);
     torsoPivot.add(shoulder);
-    shoulder.add(limb(0.052, 0.3, look.top));
+    shoulder.add(cloth(limb(0.052 * (look.stripes ? 1.2 : B.limb), ARM, look.top)));
     const elbow = new THREE.Group();
-    elbow.position.y = -0.3;
+    elbow.position.y = -ARM;
     shoulder.add(elbow);
-    elbow.add(limb(0.048, 0.26, look.top));
-    const hand = inked(new THREE.SphereGeometry(0.072, 16, 12), look.hands, { outline: 0.004 });
-    hand.position.y = -0.3;
+    const fore = look.stripes ? ARM * 0.36 : ARM - 0.04;
+    elbow.add(cloth(limb(0.048 * (look.stripes ? 1.25 : B.limb), fore, look.top)));
+    if (look.outfit === 'santa') {
+      const cr = look.stripes ? 0.062 : 0.05 * B.limb;
+      const cuff = inked(new THREE.TorusGeometry(cr, 0.03, 8, 20).rotateX(Math.PI / 2), 0xffffff, { outline: 0.004, shadow: false });
+      cuff.position.y = look.stripes ? -fore - 0.04 : -ARM + 0.075;
+      elbow.add(cuff);
+      if (look.stripes) bands(elbow, 0.04, -fore - 0.05, -ARM + 0.03, 4);
+    }
+    const hand = inked(new THREE.SphereGeometry(0.072 * (B.limb > 1.2 ? 1.25 : 1), 16, 12), look.hands, { outline: 0.004 });
+    hand.position.y = -ARM;
     elbow.add(hand);
     return { shoulder, elbow, hand };
   };
@@ -1914,6 +2341,21 @@ export function createStickman({ look: lookId, role } = {}) {
     held.towel = place(handCloth(), [0, -0.075, 0.03]);
     held.cup_empty = takeCup();
     held.iced_cup = takeCup({ full: true });
+    if (look.xmas) {
+      held.necklace = pearlNecklace(1.05);
+      held.screwdriver = place(screwdriver(), [0, 0.02, 0.05], look.belly ? [2.3, 0, -0.2] : [0.5, 0, 0.2]);
+      if (look.belly) held.screwdriver.scale.setScalar(2.4);
+      held.price_tag = place(priceTag(1.9), [0, -0.05, 0.07]);
+      held.manual = place(manualSheet(), [-0.05, -0.02, 0.1], [-0.5, 0, 0]);
+      held.teddy = place(teddy(), [0, -0.12, 0.06]);
+      heldL.teddy = place(teddy(), [0, -0.12, 0.06]);
+      heldL.milk = milkGlass();
+      held.milk = milkGlass();
+      for (const k of ['teddy']) {
+        held[k].scale.setScalar(1.35);
+        heldL[k].scale.setScalar(1.35);
+      }
+    }
     heldL.cup_empty = takeCup();
     heldL.iced_cup = takeCup({ full: true });
     for (const item of Object.values(heldL)) {
@@ -1953,6 +2395,35 @@ export function createStickman({ look: lookId, role } = {}) {
     }
     cupShards.visible = false;
     root.add(cupShards);
+  }
+  // S07: the loot sack over the right shoulder (`sack`), and Nora's bike under her (`ride`)
+  let sackOnBack = null;
+  // `stash`, u = 0..1: the left hand holds the sack open in front, the right hand goes up over the
+  // mouth, down into it and out again (torso-local targets)
+  let sackOpen = null;
+  const STASH = {
+    mouth: [-0.08, 0.17, 0.5],
+    pR: [[0, [0.2, 0.62, 0.5]], [0.35, [-0.02, 0.6, 0.47]], [0.45, [-0.05, 0.58, 0.44]], [0.68, [-0.07, 0.2, 0.42]], [0.8, [-0.07, 0.2, 0.42]], [1, [0.1, 0.5, 0.42]]],
+    wR: [[0, 0], [0.3, 1], [0.86, 1], [1, 0]],
+  };
+  let rideBike = null;
+  if (look.santaHat) {
+    sackOnBack = lootSack({ pearls: true });
+    sackOnBack.position.set(0.27 * Math.max(1, B.torso[0]), 0.57 * B.torso[1], -0.14);
+    sackOnBack.rotation.set(0.62, 0, 0.12);
+    sackOnBack.visible = false;
+    torsoPivot.add(sackOnBack);
+    sackOpen = lootSack({ open: true });
+    sackOpen.position.set(...STASH.mouth);
+    sackOpen.visible = false;
+    torsoPivot.add(sackOpen);
+  }
+  if (look.rider) {
+    rideBike = bike({ ribbon: true });
+    rideBike.rotation.y = -Math.PI / 2;
+    rideBike.position.z = 0.15;
+    rideBike.visible = false;
+    root.add(rideBike);
   }
   const _handW = new THREE.Vector3();
   const _dressOff = new THREE.Vector3();
@@ -2224,6 +2695,14 @@ export function createStickman({ look: lookId, role } = {}) {
     grab = null, // { r: {at:[x,y,z], w}, l: {...} }: put that hand on a world point (w 0..1)
     dress = null, // 0..1 progress of the next jacket going on (step by step), null = none
     hatDress = null, // 0..1 progress of the next hat going on
+    sack = false, // loot sack over the right shoulder
+    holdAge = 99, // seconds since the right hand took what it holds
+    stash = null, // 0..1: putting what the right hand holds into an open sack
+    beard = 0, // false beard: 0 on straight, 1 slipped off one ear, 2 gone
+    tag = true, // price tag on the back of the hat
+    ride = false, // on the bike
+    rideDist = 0,
+    rig = null, // { x, y, lean, sit, l: [x, y, toe], r: [...] }: hips and ankles placed by hand (climbing), knees by IK
     map = null, // { open: 0..1, flip: 0..1 }: paper map in both hands (0 = put away; flip 1 = right way up)
   }) {
     // 'cup_drop': the cup slips from the hand 0.3s into the beat and smashes on the floor
@@ -2288,6 +2767,25 @@ export function createStickman({ look: lookId, role } = {}) {
     hairTufts.forEach((m) => (m.visible = !beanieOn));
     const p0 = POSE_LIBRARY[prevPose] || POSE_LIBRARY.idle;
     const p1 = POSE_LIBRARY[pose] || POSE_LIBRARY.idle;
+    const hipY = (q) => (q.hipAt === undefined ? q.bodyY : q.hipAt / (look.height || 1) - HIP);
+    if (falseBeard) {
+      falseBeard.visible = beard < 1.5;
+      falseBeard.rotation.z = -0.62 * clamp01(beard);
+      falseBeard.position.z = 0.1 + 0.06 * clamp01(beard);
+    }
+    if (hatTag) {
+      hatTag.visible = tag;
+      hatTag.rotation.z = 0.08 + Math.sin(timeSec * 2.1) * 0.07;
+    }
+    if (sackOnBack) {
+      sackOnBack.visible = sack;
+      if (sack) grab = { ...(grab || {}), r: (grab && grab.r) || 'sack' };
+    }
+    if (sackOpen) sackOpen.visible = stash !== null;
+    if (rideBike) {
+      rideBike.visible = ride;
+      rideBike.userData.spin(rideDist);
+    }
     const same = prevPose === pose;
     // Overlapping action: the head leads, the torso follows, arms swing in last and overshoot
     const age = same ? 99 : poseAge;
@@ -2311,14 +2809,41 @@ export function createStickman({ look: lookId, role } = {}) {
     const shift = Math.sin(timeSec * 0.83 + phase * 1.7);
 
     root.rotation.y = facingY;
-    hips.position.y = 0.8 + lerp(p0.bodyY, p1.bodyY, eBody) + breath * 0.004 + talkBounce + hop + walkBob;
+    hips.position.y = HIP + lerp(hipY(p0), hipY(p1), eBody) + breath * 0.004 + talkBounce + hop + walkBob;
     hips.rotation.z = shift * 0.022 * (1 - walking);
     const legX = lerp(p0.legX || 0, p1.legX || 0, eBody);
-    legs[0].rotation.x = stride * 0.55 + legX;
-    legs[1].rotation.x = -stride * 0.55 + legX;
+    legs[0].rotation.x = stride * 0.55 + legX + lerp(p0.legLX || 0, p1.legLX || 0, eBody) * (1 - walking);
+    legs[1].rotation.x = -stride * 0.55 + legX + lerp(p0.legRX || 0, p1.legRX || 0, eBody) * (1 - walking);
     // feet stay planted while the hips sway
     legs[0].rotation.z = legs[1].rotation.z = -hips.rotation.z;
+    const legZ = lerp(p0.legZ || 0, p1.legZ || 0, eBody);
+    legs[0].rotation.z -= legZ;
+    legs[1].rotation.z += legZ;
+    if (ride) {
+      // feet go round with the pedals
+      const pd = rideDist / 0.26;
+      legs[0].rotation.x = -0.12 + Math.sin(pd) * 0.28;
+      legs[1].rotation.x = -0.12 - Math.sin(pd) * 0.28;
+    }
     hips.position.x = 0;
+    if (coatTail) coatTail.scale.y = 1 - 0.6 * (rig ? rig.sit : lerp(p0.sit || 0, p1.sit || 0, clamp01(eBody)));
+    knees.forEach((kn, i) => {
+      if (!kn) return;
+      kn.shin.rotation.x = kn.foot.rotation.x = 0;
+      if (!rig) return;
+      hips.position.y = rig.y;
+      hips.rotation.z = 0;
+      const [ax, ay, toe] = i ? rig.r : rig.l;
+      const f = ax - rig.x; // forward
+      const u = ay - rig.y;
+      const d = Math.max(Math.abs(THIGH - SHIN) + 0.02, Math.min(THIGH + SHIN - 0.001, Math.hypot(f, u)));
+      const toAnkle = Math.atan2(f, -u); // from straight down, forward positive
+      const atHip = Math.acos((THIGH * THIGH + d * d - SHIN * SHIN) / (2 * THIGH * d));
+      const atKnee = Math.PI - Math.acos((THIGH * THIGH + SHIN * SHIN - d * d) / (2 * THIGH * SHIN));
+      legs[i].rotation.set(-(toAnkle + atHip), 0, 0);
+      kn.shin.rotation.x = atKnee;
+      kn.foot.rotation.x = -toe + toAnkle + atHip - atKnee;
+    });
     if (animalTail) {
       animalTail.rotation.y = Math.sin(timeSec * 1.7 + phase) * 0.35 + stride * 0.2;
       animalTail.rotation.z = Math.sin(timeSec * 1.1 + phase) * 0.08;
@@ -2330,7 +2855,7 @@ export function createStickman({ look: lookId, role } = {}) {
 
     // Squash & stretch when a new pose lands; breathing lifts the chest a little
     let sq = 0;
-    if (!same && poseAge < 0.45) {
+    if (!same && poseAge < 0.45 && !rig) {
       sq = Math.sin(clamp01(poseAge / 0.45) * Math.PI * 2) * (1 - poseAge / 0.45) * 0.05;
     } else if (pose === 'celebrate') {
       sq = Math.sin(timeSec * 14.4) * 0.03;
@@ -2354,6 +2879,11 @@ export function createStickman({ look: lookId, role } = {}) {
       lerp(p0.headTilt, p1.headTilt, eHead) + (speaking ? Math.sin(timeSec * 1.3 + phase) * 0.035 : 0) - shift * 0.015;
     headPivot.rotation.y =
       lerp(p0.headYaw, p1.headYaw, eHead) + lookYaw * 0.75 + Math.sin(timeSec * 0.47 + phase * 2.3) * 0.03 * idleDrift;
+
+    if (rig) {
+      torsoPivot.rotation.x = rig.lean - lookPitch * 0.12;
+      headPivot.rotation.x += -rig.lean * 0.7 - lerp(p0.headNod, p1.headNod, eHead);
+    }
 
     // Talking hands: irregular "beat" gestures from layered slow waves, louder voice = bigger
     const g =
@@ -2404,6 +2934,26 @@ export function createStickman({ look: lookId, role } = {}) {
         l: { at: paperMap.userData.grip(-1, _handW).toArray(), w },
       };
     }
+    if (B.armOut) {
+      armL.shoulder.rotation.z -= B.armOut;
+      armR.shoulder.rotation.z += B.armOut;
+    }
+    if (grab && grab.r === 'sack') {
+      sackOnBack.updateWorldMatrix(true, false);
+      grab = { ...grab, r: { at: sackOnBack.localToWorld(_handW.set(0, 0.03, 0.05)).toArray(), w: 1 } };
+    }
+    if (stash !== null && sackOpen) {
+      torsoPivot.updateWorldMatrix(true, false);
+      const at = (p) => torsoPivot.localToWorld(_handW.set(...p)).toArray();
+      const [mx, my, mz] = STASH.mouth;
+      grab = { l: { at: at([mx - 0.19, my, mz - 0.02]), w: 1 }, r: { at: at(_keyed(STASH.pR, stash)), w: _keyed(STASH.wR, stash) } };
+    }
+    if (ride && rideBike) {
+      root.updateWorldMatrix(true, false);
+      rideBike.updateWorldMatrix(true, false);
+      const at = (s) => rideBike.localToWorld(_handW.set(BIKE.bar[0] - 0.02, BIKE.bar[1] + 0.02, s * BIKE.grip)).toArray();
+      grab = { r: { at: at(1), w: 1 }, l: { at: at(-1), w: 1 } };
+    }
     if (nL >= 1) {
       // Several jackets on: the arms can't hang straight any more
       const bulk = Math.min(3, nL) * 0.11;
@@ -2444,9 +2994,9 @@ export function createStickman({ look: lookId, role } = {}) {
       for (const [arm, g1] of [[armR, grab.r], [armL, grab.l]]) {
         if (!g1 || !(g1.w > 0)) continue;
         torsoPivot.worldToLocal(_ikTo.set(...g1.at)).sub(arm.shoulder.position);
-        const d = Math.min(0.598, Math.max(0.12, _ikTo.length()));
-        const bend = -2 * Math.acos(d / 0.6);
-        _ikFrom.set(0, -0.3 - 0.3 * Math.cos(bend), -0.3 * Math.sin(bend)).normalize();
+        const d = Math.min(2 * ARM - 0.002, Math.max(0.12, _ikTo.length()));
+        const bend = -2 * Math.acos(d / (2 * ARM));
+        _ikFrom.set(0, -ARM - ARM * Math.cos(bend), -ARM * Math.sin(bend)).normalize();
         _ikQ.setFromUnitVectors(_ikFrom, _ikTo.normalize());
         arm.shoulder.quaternion.slerp(_ikQ, g1.w);
         arm.elbow.rotation.x = lerp(arm.elbow.rotation.x, bend, g1.w);
@@ -2465,6 +3015,14 @@ export function createStickman({ look: lookId, role } = {}) {
     for (const k of ['cup_empty', 'iced_cup']) {
       if (held[k].visible) keepUpright(armR, held[k], pose === 'sip' ? -0.5 * clamp01(eSh) : 0);
       if (heldL[k].visible) keepUpright(armL, heldL[k]);
+    }
+    if (look.xmas) {
+      if (held.milk.visible) keepUpright(armR, held.milk, pose === 'sip' ? -0.5 * clamp01(eSh) : 0);
+      for (const [arm, item] of [[armL, heldL.milk], [armR, held.necklace], [armR, held.price_tag], [armR, held.teddy], [armL, heldL.teddy]]) {
+        if (item.visible) keepUpright(arm, item);
+      }
+      // drawn out of the box pearl by pearl, not hanging at full length from the first moment
+      held.necklace.scale.y = 1.05 * Math.max(0.1, clamp01((holdAge - 0.06) / 0.36));
     }
 
     // A blink right as a new pose starts reads as a thought changing
@@ -2501,5 +3059,7 @@ export function createStickman({ look: lookId, role } = {}) {
     }
   }
 
-  return { root, update, height: look.height || 1 };
+  // `height` places eyes and cameras: 1 = the standard figure, whose eyes sit 1.72 m up
+  const height = look.build ? ((look.height || 1) * (HIP + 0.64 * B.torso[1] + 0.28 * B.head)) / 1.72 : look.height || 1;
+  return { root, update, height };
 }

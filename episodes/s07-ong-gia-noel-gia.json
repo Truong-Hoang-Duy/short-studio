@@ -1,0 +1,3253 @@
+{
+ "id": "s07-ong-gia-noel-gia",
+ "title": "Tên trộm giả ông già Noel gặp cô bé và cái kết",
+ "hud_mode": "story",
+ "staging": "world",
+ "name_tags": false,
+ "set": "chalet_room",
+ "music": "upbeat",
+ "_production": {
+  "status": "Kịch bản duyệt 2026-12-24. Ba nhân vật duyệt 2026-12-24. Đã xuất video 1080x1920.",
+  "built": [
+   "sets chalet_room and chalet_front (engine/chalet.js), props in engine/christmasItems.js",
+   "looks santa_thief (Felix), nora, santa with body builds (`build` in the look)",
+   "beat keys: bike (parts | upside_down | nearly | done), clock_time, necklace, toss, through_wall, floor_sack, soot_at, sleigh, house_lit",
+   "actor keys: sack, stash, beard (0 on, 1 slipped, 2 gone), tag, ride, head_y; holds necklace, screwdriver, price_tag, manual, teddy, milk",
+   "sfx tick, bells, jingle"
+  ]
+ },
+ "cast": {
+  "felix": {
+   "name": "Felix",
+   "gender": "male",
+   "look": "santa_thief",
+   "slot": "origin",
+   "voice": {
+    "en": {
+     "voice": "en-US-GuyNeural",
+     "rate": "+4%",
+     "pitch": "+6Hz"
+    },
+    "kokoro": "am_fenrir"
+   }
+  },
+  "nora": {
+   "name": "Nora",
+   "gender": "female",
+   "look": "nora",
+   "slot": "origin",
+   "voice": {
+    "en": {
+     "voice": "en-US-AnaNeural",
+     "rate": "-2%"
+    },
+    "kokoro": "af_bella"
+   }
+  },
+  "santa": {
+   "name": "Santa",
+   "gender": "male",
+   "look": "santa",
+   "slot": "origin",
+   "voice": {
+    "en": {
+     "voice": "en-US-ChristopherNeural",
+     "rate": "-8%",
+     "pitch": "-22Hz"
+    },
+    "kokoro": "am_michael"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "outside",
+   "cut": true,
+   "set": "chalet_front",
+   "voice_lines": [
+    {
+     "speaker": "felix",
+     "lang": "en",
+     "text": "Nobody stops Santa on Christmas Eve.",
+     "translation": "Đêm Noel, chẳng ai chặn ông già Noel cả.",
+     "at": 1.75
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.95,
+       2.3,
+       7.4
+      ],
+      "target": [
+       -0.7,
+       1.9,
+       0.6
+      ],
+      "fov": 54
+     },
+     {
+      "at": 1.55,
+      "pos": [
+       0.75,
+       2.25,
+       6.9
+      ],
+      "target": [
+       -0.75,
+       1.9,
+       0.6
+      ],
+      "fov": 50
+     },
+     {
+      "at": 1.6,
+      "pos": [
+       -2.6,
+       1.75,
+       1.1
+      ],
+      "target": {
+       "actor": "felix",
+       "offset": [
+        0,
+        -0.08,
+        0
+       ]
+      },
+      "fov": 44,
+      "move": 0.01
+     },
+     {
+      "p": 1,
+      "pos": [
+       -2.5,
+       1.75,
+       1.35
+      ],
+      "target": {
+       "actor": "felix",
+       "offset": [
+        0,
+        -0.04,
+        0
+       ]
+      },
+      "fov": 41
+     }
+    ]
+   },
+   "hook_banner": "Tên trộm giả ông già Noel",
+   "lead_pad": 0.3,
+   "tail_pad": 0.45,
+   "sfx": [
+    {
+     "name": "steps",
+     "offset": 0.0,
+     "volume": 0.25
+    },
+    {
+     "name": "whoosh",
+     "offset": 1.55,
+     "volume": 0.3
+    }
+   ],
+   "felix": {
+    "x": -0.45,
+    "z": 3.5,
+    "face": [
+     [
+      0,
+      -2.85
+     ],
+     [
+      1.45,
+      -2.45
+     ]
+    ],
+    "look": [
+     [
+      0,
+      "window"
+     ],
+     [
+      1.6,
+      [
+       -2.4,
+       1.9,
+       0.9
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "confident"
+     ],
+     [
+      1.6,
+      "proud"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "sneak"
+     ],
+     [
+      1.5,
+      "fix_beard"
+     ],
+     [
+      2.25,
+      "confident_talk"
+     ]
+    ],
+    "beard": [
+     [
+      0,
+      1
+     ],
+     [
+      1.75,
+      0
+     ]
+    ]
+   },
+   "nora": {
+    "hidden": true
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "climb",
+   "cut": true,
+   "mood": "dark",
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       -0.1,
+       1.65,
+       3.2
+      ],
+      "target": [
+       -3.05,
+       1.4,
+       1.05
+      ],
+      "fov": 52
+     },
+     {
+      "at": 1.4,
+      "pos": [
+       -0.12,
+       1.64,
+       3.17
+      ],
+      "target": [
+       -3.0,
+       1.4,
+       1.05
+      ],
+      "fov": 52
+     },
+     {
+      "at": 2.0,
+      "pos": [
+       -0.15,
+       1.62,
+       3.12
+      ],
+      "target": [
+       -2.72,
+       1.35,
+       1.05
+      ],
+      "fov": 52
+     },
+     {
+      "p": 1,
+      "pos": [
+       -0.2,
+       1.6,
+       3.05
+      ],
+      "target": [
+       -2.76,
+       1.38,
+       1.05
+      ],
+      "fov": 50
+     }
+    ]
+   },
+   "min_duration": 3.0,
+   "sfx": [
+    {
+     "name": "creak",
+     "offset": 0.1,
+     "volume": 0.4
+    },
+    {
+     "name": "rustle",
+     "offset": 0.7,
+     "volume": 0.3
+    },
+    {
+     "name": "thud",
+     "offset": 1.88,
+     "volume": 0.3
+    },
+    {
+     "name": "snore",
+     "offset": 2.1,
+     "volume": 0.14
+    }
+   ],
+   "window_open": 1,
+   "bike": "parts",
+   "clock_time": 0.17,
+   "felix": {
+    "x": -2.84,
+    "z": 1.15,
+    "face": [
+     [
+      0,
+      1.571
+     ],
+     [
+      2.2,
+      1.25
+     ]
+    ],
+    "look": [
+     [
+      0,
+      [
+       -1.2,
+       1.3,
+       1.5
+      ]
+     ],
+     [
+      2.3,
+      [
+       -0.6,
+       1.6,
+       2.6
+      ]
+     ],
+     [
+      2.65,
+      "mantel"
+     ]
+    ],
+    "emotion": "confident",
+    "pose": [
+     [
+      0,
+      "climb"
+     ],
+     [
+      1.75,
+      "land"
+     ],
+     [
+      2.35,
+      "sneak"
+     ]
+    ],
+    "settled": true,
+    "rig": [
+     [
+      0,
+      {
+       "x": -3.72,
+       "y": 1.17,
+       "lean": 0.95,
+       "sit": 0,
+       "l": [
+        -3.47,
+        0.87,
+        0
+       ],
+       "r": [
+        -3.36,
+        1.12,
+        -0.3
+       ]
+      }
+     ],
+     [
+      0.4,
+      {
+       "x": -3.58,
+       "y": 1.12,
+       "lean": 0.9,
+       "sit": 0,
+       "l": [
+        -3.47,
+        0.87,
+        0
+       ],
+       "r": [
+        -3.02,
+        0.97,
+        -0.3
+       ]
+      }
+     ],
+     [
+      0.75,
+      {
+       "x": -3.48,
+       "y": 1.02,
+       "lean": 0.75,
+       "sit": 1,
+       "l": [
+        -3.47,
+        0.87,
+        0
+       ],
+       "r": [
+        -2.96,
+        0.6,
+        -0.2
+       ]
+      }
+     ],
+     [
+      1.05,
+      {
+       "x": -3.4,
+       "y": 0.975,
+       "lean": 0.5,
+       "sit": 1,
+       "l": [
+        -3.2,
+        1.07,
+        -0.2
+       ],
+       "r": [
+        -2.94,
+        0.5,
+        -0.2
+       ]
+      }
+     ],
+     [
+      1.3,
+      {
+       "x": -3.31,
+       "y": 0.97,
+       "lean": 0.42,
+       "sit": 1,
+       "l": [
+        -2.95,
+        0.93,
+        -0.2
+       ],
+       "r": [
+        -2.94,
+        0.47,
+        -0.2
+       ]
+      }
+     ],
+     [
+      1.55,
+      {
+       "x": -3.18,
+       "y": 0.975,
+       "lean": 0.35,
+       "sit": 1,
+       "l": [
+        -2.92,
+        0.5,
+        -0.3
+       ],
+       "r": [
+        -2.88,
+        0.42,
+        -0.3
+       ]
+      }
+     ],
+     [
+      1.75,
+      {
+       "x": -3.0,
+       "y": 0.98,
+       "lean": 0.25,
+       "sit": 0,
+       "l": [
+        -2.88,
+        0.18,
+        -0.2
+       ],
+       "r": [
+        -2.8,
+        0.15,
+        -0.2
+       ]
+      }
+     ],
+     [
+      1.9,
+      {
+       "x": -2.9,
+       "y": 0.82,
+       "lean": 0.45,
+       "sit": 0,
+       "l": [
+        -2.9,
+        0.082,
+        0
+       ],
+       "r": [
+        -2.78,
+        0.082,
+        0
+       ]
+      }
+     ],
+     [
+      2.05,
+      {
+       "x": -2.86,
+       "y": 0.7,
+       "lean": 0.6,
+       "sit": 0,
+       "l": [
+        -2.9,
+        0.082,
+        0
+       ],
+       "r": [
+        -2.78,
+        0.082,
+        0
+       ]
+      }
+     ],
+     [
+      2.45,
+      {
+       "x": -2.84,
+       "y": 0.93,
+       "lean": 0.12,
+       "sit": 0,
+       "l": [
+        -2.9,
+        0.082,
+        0
+       ],
+       "r": [
+        -2.78,
+        0.082,
+        0
+       ]
+      }
+     ],
+     [
+      3.0,
+      {
+       "x": -2.84,
+       "y": 0.935,
+       "lean": 0.06,
+       "sit": 0,
+       "l": [
+        -2.9,
+        0.082,
+        0
+       ],
+       "r": [
+        -2.78,
+        0.082,
+        0
+       ]
+      }
+     ]
+    ],
+    "grab": {
+     "from": -1,
+     "to": 1.6,
+     "r": "sill_back",
+     "l": "sill_front"
+    }
+   },
+   "nora": {
+    "hidden": true
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "steal",
+   "cut": true,
+   "mood": "dark",
+   "through_wall": true,
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.78,
+       2.1,
+       -3.7
+      ],
+      "target": [
+       0.76,
+       2.03,
+       -1.6
+      ],
+      "fov": 50
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.76,
+       2.1,
+       -3.6
+      ],
+      "target": [
+       0.75,
+       2.03,
+       -1.6
+      ],
+      "fov": 49
+     }
+    ]
+   },
+   "min_duration": 2.3,
+   "sfx": [
+    {
+     "name": "rustle",
+     "offset": 0.0,
+     "volume": 0.35
+    },
+    {
+     "name": "jingle",
+     "offset": 0.1,
+     "volume": 0.4
+    },
+    {
+     "name": "whoosh",
+     "offset": 0.3,
+     "volume": 0.2
+    },
+    {
+     "name": "jingle",
+     "offset": 0.75,
+     "volume": 0.4
+    },
+    {
+     "name": "whoosh",
+     "offset": 0.8,
+     "volume": 0.2
+    },
+    {
+     "name": "sparkle",
+     "offset": 1.55,
+     "volume": 0.4
+    }
+   ],
+   "bike": "parts",
+   "clock_time": 0.18,
+   "necklace": [
+    [
+     0,
+     true
+    ],
+    [
+     1.4,
+     false
+    ]
+   ],
+   "toss": [
+    0.3,
+    0.8
+   ],
+   "felix": {
+    "x": 0.78,
+    "z": -1.42,
+    "from": {
+     "x": 0.78,
+     "z": -1.42
+    },
+    "restart": true,
+    "face": 3.14159,
+    "look": [
+     [
+      0,
+      [
+       0.7,
+       1.85,
+       -2.9
+      ]
+     ],
+     [
+      1.5,
+      [
+       1.35,
+       1.95,
+       -2.6
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "confident"
+     ],
+     [
+      1.5,
+      "love"
+     ]
+    ],
+    "pose": "reach",
+    "settled": true,
+    "hold": [
+     [
+      0,
+      null
+     ],
+     [
+      1.4,
+      "necklace"
+     ]
+    ],
+    "grab": {
+     "from": -1,
+     "to": 9,
+     "r": "jewels_r",
+     "l": "jewels_l"
+    }
+   },
+   "nora": {
+    "hidden": true
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "loot",
+   "cut": true,
+   "mood": "dark",
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       2.15,
+       1.8,
+       1.5
+      ],
+      "target": [
+       0.72,
+       1.5,
+       -1.2
+      ],
+      "fov": 46
+     },
+     {
+      "p": 1,
+      "pos": [
+       2.05,
+       1.8,
+       1.35
+      ],
+      "target": [
+       0.72,
+       1.5,
+       -1.2
+      ],
+      "fov": 44
+     }
+    ]
+   },
+   "min_duration": 2.1,
+   "sfx": [
+    {
+     "name": "rustle",
+     "offset": 0.75,
+     "volume": 0.35
+    },
+    {
+     "name": "jingle",
+     "offset": 0.85,
+     "volume": 0.45
+    }
+   ],
+   "bike": "parts",
+   "clock_time": 0.18,
+   "necklace": false,
+   "felix": {
+    "x": 0.72,
+    "z": -1.05,
+    "from": {
+     "x": 0.72,
+     "z": -1.05
+    },
+    "restart": true,
+    "face": 0.65,
+    "look": [
+     [
+      0,
+      [
+       1.0,
+       1.6,
+       0.2
+      ]
+     ],
+     [
+      0.45,
+      [
+       0.9,
+       1.0,
+       -0.4
+      ]
+     ],
+     [
+      1.5,
+      [
+       1.7,
+       1.75,
+       0.9
+      ]
+     ]
+    ],
+    "emotion": "proud",
+    "pose": "show_item",
+    "settled": true,
+    "hold": [
+     [
+      0,
+      "necklace"
+     ],
+     [
+      1.18,
+      null
+     ]
+    ],
+    "stash": [
+     0.1,
+     1.6
+    ]
+   },
+   "nora": {
+    "hidden": true
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "caught",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "nora",
+     "lang": "en",
+     "text": "Santa? You're early!",
+     "translation": "Ông già Noel? Ông đến sớm thế!",
+     "at": 0.75
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       1.15,
+       1.3,
+       3.1
+      ],
+      "target": {
+       "actor": "nora",
+       "offset": [
+        0,
+        -0.12,
+        0
+       ]
+      },
+      "fov": 42
+     },
+     {
+      "p": 1,
+      "pos": [
+       1.25,
+       1.27,
+       2.85
+      ],
+      "target": {
+       "actor": "nora",
+       "offset": [
+        0,
+        -0.1,
+        0
+       ]
+      },
+      "fov": 38
+     }
+    ]
+   },
+   "lead_pad": 0.6,
+   "tail_pad": 0.4,
+   "mood": "neutral",
+   "bike": "parts",
+   "clock_time": 0.19,
+   "necklace": false,
+   "sfx": [
+    {
+     "name": "pop",
+     "offset": 0.05,
+     "volume": 0.5
+    },
+    {
+     "name": "record_scratch",
+     "offset": 0.1,
+     "volume": 0.4
+    }
+   ],
+   "nora": {
+    "x": 2.35,
+    "z": 0.1,
+    "from": {
+     "x": 2.75,
+     "z": 0.1
+    },
+    "face": -0.7,
+    "look": [
+     0.45,
+     1.6,
+     2.0
+    ],
+    "emotion": "neutral",
+    "pose": "idle",
+    "hold_l": "teddy"
+   },
+   "felix": {
+    "x": -1.0,
+    "z": -0.25,
+    "face": -1.2,
+    "look": "forward",
+    "emotion": "shocked",
+    "pose": "sneak_sack",
+    "sack": true
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "traffic",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "felix",
+     "lang": "en",
+     "text": "Uh... no traffic tonight!",
+     "translation": "Ờ... đêm nay không kẹt xe!",
+     "at": 0.55
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.65,
+       1.85,
+       2.95
+      ],
+      "target": {
+       "actor": "felix",
+       "offset": [
+        0,
+        -0.25,
+        0
+       ]
+      },
+      "fov": 42
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.6,
+       1.85,
+       2.75
+      ],
+      "target": {
+       "actor": "felix",
+       "offset": [
+        0,
+        -0.22,
+        0
+       ]
+      },
+      "fov": 39
+     }
+    ]
+   },
+   "lead_pad": 0.4,
+   "tail_pad": 0.4,
+   "bike": "parts",
+   "clock_time": 0.19,
+   "necklace": false,
+   "sfx": [
+    {
+     "name": "boing",
+     "offset": 0.2,
+     "volume": 0.35
+    },
+    {
+     "name": "jingle",
+     "offset": 0.35,
+     "volume": 0.3
+    }
+   ],
+   "felix": {
+    "x": -1.0,
+    "z": -0.25,
+    "face": 0.85,
+    "look": [
+     1.6,
+     1.35,
+     1.1
+    ],
+    "emotion": "awkward",
+    "pose": [
+     [
+      0,
+      "sneak_sack"
+     ],
+     [
+      0.4,
+      "awkward_sweat"
+     ]
+    ],
+    "sack": true,
+    "beard": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      1
+     ]
+    ]
+   },
+   "nora": {
+    "x": 0.8,
+    "z": -0.5,
+    "face": -1.2,
+    "look": "felix",
+    "emotion": "neutral",
+    "pose": "idle",
+    "hold_l": "teddy"
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "window",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "nora",
+     "lang": "en",
+     "text": "Why did you use the window?",
+     "translation": "Sao ông lại vào bằng cửa sổ?",
+     "at": 0.35
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       -0.15,
+       1.6,
+       5.6
+      ],
+      "target": [
+       -0.08,
+       1.3,
+       -0.3
+      ],
+      "fov": 46
+     },
+     {
+      "at": 1.35,
+      "pos": [
+       -0.15,
+       1.6,
+       5.5
+      ],
+      "target": [
+       -0.08,
+       1.3,
+       -0.3
+      ],
+      "fov": 45
+     },
+     {
+      "at": 1.4,
+      "pos": [
+       0.7,
+       1.75,
+       1.0
+      ],
+      "target": [
+       -3.4,
+       1.62,
+       1.15
+      ],
+      "fov": 50,
+      "move": 0.01
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.4,
+       1.75,
+       1.02
+      ],
+      "target": [
+       -3.4,
+       1.62,
+       1.15
+      ],
+      "fov": 50
+     }
+    ]
+   },
+   "lead_pad": 0.3,
+   "tail_pad": 0.35,
+   "bike": "parts",
+   "clock_time": 0.2,
+   "necklace": false,
+   "nora": {
+    "x": 0.8,
+    "z": -0.5,
+    "face": [
+     [
+      0,
+      -1.2
+     ]
+    ],
+    "look": [
+     [
+      0,
+      "felix"
+     ],
+     [
+      0.9,
+      [
+       -3.4,
+       1.6,
+       1.15
+      ]
+     ]
+    ],
+    "emotion": "confused",
+    "pose": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.3,
+      "point_ahead"
+     ]
+    ],
+    "hold_l": "teddy"
+   },
+   "felix": {
+    "x": -1.0,
+    "z": 0.0,
+    "face": 1.3,
+    "look": [
+     [
+      0,
+      "nora"
+     ],
+     [
+      1.1,
+      [
+       -3.4,
+       1.6,
+       1.15
+      ]
+     ]
+    ],
+    "emotion": "awkward",
+    "pose": "idle",
+    "sack": true,
+    "beard": 0.35
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "chimney",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "felix",
+     "lang": "en",
+     "text": "Your chimney is too small.",
+     "translation": "Ống khói nhà cháu nhỏ quá.",
+     "at": 0.35
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       -2.3,
+       1.85,
+       2.55
+      ],
+      "target": [
+       0.1,
+       1.6,
+       -1.2
+      ],
+      "fov": 50
+     },
+     {
+      "p": 1,
+      "pos": [
+       -2.2,
+       1.85,
+       2.4
+      ],
+      "target": [
+       0.15,
+       1.6,
+       -1.2
+      ],
+      "fov": 47
+     }
+    ]
+   },
+   "lead_pad": 0.3,
+   "tail_pad": 0.35,
+   "bike": "parts",
+   "clock_time": 0.2,
+   "necklace": false,
+   "felix": {
+    "x": -1.0,
+    "z": 0.0,
+    "face": 0.1,
+    "look": [
+     [
+      0,
+      [
+       -0.9,
+       1.8,
+       2.4
+      ]
+     ],
+     [
+      0.6,
+      [
+       0.5,
+       1.6,
+       1.6
+      ]
+     ],
+     [
+      1.3,
+      [
+       -0.9,
+       1.8,
+       2.4
+      ]
+     ]
+    ],
+    "emotion": "confident",
+    "pose": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.35,
+      "present"
+     ]
+    ],
+    "beard": 0.35
+   },
+   "nora": {
+    "x": 0.8,
+    "z": -0.5,
+    "face": -1.0,
+    "look": [
+     [
+      0,
+      "felix"
+     ],
+     [
+      0.9,
+      "fireplace"
+     ]
+    ],
+    "emotion": "confused",
+    "pose": "idle",
+    "hold_l": "teddy"
+   },
+   "floor_sack": [
+    -1.55,
+    -0.35
+   ],
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "bye",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "felix",
+     "lang": "en",
+     "text": "Well, Merry Christmas! Bye!",
+     "translation": "Thôi, Giáng sinh vui vẻ! Chào cháu!",
+     "at": 0.3
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.35,
+       1.85,
+       2.9
+      ],
+      "target": {
+       "actor": "felix",
+       "offset": [
+        0,
+        -0.3,
+        0
+       ]
+      },
+      "fov": 48
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.2,
+       1.85,
+       2.9
+      ],
+      "target": {
+       "actor": "felix",
+       "offset": [
+        0,
+        -0.3,
+        0
+       ]
+      },
+      "fov": 48
+     }
+    ]
+   },
+   "lead_pad": 0.25,
+   "tail_pad": 0.3,
+   "bike": "parts",
+   "clock_time": 0.21,
+   "necklace": false,
+   "felix": {
+    "x": -2.35,
+    "z": 0.95,
+    "face": 1.05,
+    "look": [
+     1.0,
+     1.5,
+     1.0
+    ],
+    "emotion": "happy",
+    "pose": [
+     [
+      0,
+      "sneak_sack"
+     ],
+     [
+      1.6,
+      "idle"
+     ]
+    ],
+    "sack": true,
+    "beard": 0.2,
+    "speed": 0.9
+   },
+   "nora": {
+    "x": 0.8,
+    "z": -0.5,
+    "face": -1.0,
+    "look": "felix",
+    "emotion": "neutral",
+    "pose": "idle",
+    "hold_l": "teddy"
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "wake_dad",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "nora",
+     "lang": "en",
+     "text": "Should I wake up Dad? He loves Santa.",
+     "translation": "Cháu gọi bố dậy nhé? Bố mê ông già Noel lắm.",
+     "at": 0.35
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       -0.75,
+       1.3,
+       2.35
+      ],
+      "target": {
+       "actor": "nora",
+       "offset": [
+        0.1,
+        -0.1,
+        0
+       ]
+      },
+      "fov": 46
+     },
+     {
+      "p": 1,
+      "pos": [
+       -0.6,
+       1.28,
+       2.15
+      ],
+      "target": {
+       "actor": "nora",
+       "offset": [
+        0.1,
+        -0.08,
+        0
+       ]
+      },
+      "fov": 41
+     }
+    ]
+   },
+   "lead_pad": 0.3,
+   "tail_pad": 0.3,
+   "bike": "parts",
+   "clock_time": 0.21,
+   "necklace": false,
+   "sfx": [
+    {
+     "name": "snore",
+     "offset": 0.0,
+     "volume": 0.35
+    }
+   ],
+   "nora": {
+    "x": 0.8,
+    "z": -0.5,
+    "face": -0.4,
+    "look": [
+     [
+      0,
+      [
+       -0.7,
+       1.7,
+       1.4
+      ]
+     ],
+     [
+      0.5,
+      [
+       0.7,
+       2.9,
+       1.6
+      ]
+     ],
+     [
+      1.5,
+      [
+       -0.7,
+       1.7,
+       1.4
+      ]
+     ]
+    ],
+    "emotion": "neutral",
+    "pose": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.35,
+      "point_upstairs"
+     ],
+     [
+      2.3,
+      "idle"
+     ]
+    ],
+    "hold_l": "teddy"
+   },
+   "felix": {
+    "x": -2.35,
+    "z": 0.95,
+    "face": 1.2,
+    "look": "nora",
+    "emotion": "shocked",
+    "pose": "idle",
+    "sack": true
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "no_no",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "felix",
+     "lang": "en",
+     "text": "No, no! How can I help?",
+     "translation": "Đừng, đừng! Ông giúp gì được cho cháu?",
+     "at": 0.25
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.15,
+       1.8,
+       2.75
+      ],
+      "target": {
+       "actor": "felix",
+       "offset": [
+        0,
+        -0.25,
+        0
+       ]
+      },
+      "fov": 44
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.0,
+       1.8,
+       2.6
+      ],
+      "target": {
+       "actor": "felix",
+       "offset": [
+        0,
+        -0.25,
+        0
+       ]
+      },
+      "fov": 41
+     }
+    ]
+   },
+   "lead_pad": 0.2,
+   "tail_pad": 0.35,
+   "bike": "parts",
+   "clock_time": 0.21,
+   "necklace": false,
+   "sfx": [
+    {
+     "name": "thud",
+     "offset": 0.05,
+     "volume": 0.4
+    }
+   ],
+   "floor_sack": [
+    -2.75,
+    0.1
+   ],
+   "felix": {
+    "x": -2.35,
+    "z": 0.95,
+    "face": 1.05,
+    "look": [
+     0.9,
+     1.5,
+     1.5
+    ],
+    "emotion": [
+     [
+      0,
+      "shocked"
+     ],
+     [
+      1.2,
+      "awkward"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "no_no"
+     ],
+     [
+      1.5,
+      "shrug"
+     ]
+    ],
+    "beard": 0.15
+   },
+   "nora": {
+    "x": 0.8,
+    "z": -0.5,
+    "face": -1.0,
+    "look": "felix",
+    "emotion": "neutral",
+    "pose": "idle",
+    "hold_l": "teddy"
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "bike_ask",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "nora",
+     "lang": "en",
+     "text": "Can you put my bike together? Dad gave up.",
+     "translation": "Ông lắp xe đạp giúp cháu nhé? Bố cháu bó tay rồi.",
+     "at": 0.35
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       -0.1,
+       2.1,
+       5.5
+      ],
+      "target": [
+       -0.28,
+       1.05,
+       -0.1
+      ],
+      "fov": 46
+     },
+     {
+      "p": 1,
+      "pos": [
+       -0.1,
+       2.05,
+       5.35
+      ],
+      "target": [
+       -0.28,
+       1.05,
+       -0.1
+      ],
+      "fov": 45
+     }
+    ]
+   },
+   "lead_pad": 0.3,
+   "tail_pad": 0.45,
+   "bike": "parts",
+   "clock_time": 0.22,
+   "necklace": false,
+   "floor_sack": [
+    -2.75,
+    0.1
+   ],
+   "nora": {
+    "x": 0.62,
+    "z": -0.35,
+    "face": -0.45,
+    "look": [
+     [
+      0,
+      [
+       0.2,
+       1.6,
+       3.0
+      ]
+     ],
+     [
+      0.5,
+      "parts"
+     ],
+     [
+      2.0,
+      [
+       0.2,
+       1.6,
+       3.0
+      ]
+     ]
+    ],
+    "emotion": "happy",
+    "pose": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.4,
+      "present"
+     ]
+    ],
+    "hold_l": "teddy"
+   },
+   "felix": {
+    "x": -1.35,
+    "z": -0.35,
+    "face": 0.6,
+    "look": [
+     [
+      0,
+      "nora"
+     ],
+     [
+      0.8,
+      "parts"
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "awkward"
+     ],
+     [
+      1.4,
+      "blank"
+     ]
+    ],
+    "pose": "idle",
+    "beard": 0.1
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "one_am",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "nora",
+     "lang": "en",
+     "text": "That's upside down.",
+     "translation": "Cái đó ngược rồi ạ.",
+     "at": 1.0
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.3,
+       1.5,
+       4.9
+      ],
+      "target": [
+       0.27,
+       0.95,
+       -0.1
+      ],
+      "fov": 46
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.3,
+       1.48,
+       4.7
+      ],
+      "target": [
+       0.27,
+       0.95,
+       -0.1
+      ],
+      "fov": 45
+     }
+    ]
+   },
+   "hook_banner": "1 giờ sáng",
+   "lead_pad": 0.8,
+   "tail_pad": 0.5,
+   "bike": "upside_down",
+   "clock_time": 1.0,
+   "necklace": false,
+   "floor_sack": [
+    -2.75,
+    0.1
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "offset": 0.0,
+     "volume": 0.3
+    },
+    {
+     "name": "tick",
+     "offset": 0.5,
+     "volume": 0.35
+    },
+    {
+     "name": "tick",
+     "offset": 1.0,
+     "volume": 0.35
+    },
+    {
+     "name": "tick",
+     "offset": 1.5,
+     "volume": 0.35
+    },
+    {
+     "name": "tick",
+     "offset": 2.0,
+     "volume": 0.35
+    }
+   ],
+   "felix": {
+    "x": -0.3,
+    "z": -0.2,
+    "from": {
+     "x": -0.3,
+     "z": -0.2
+    },
+    "restart": true,
+    "head_y": 1.2,
+    "face": 0.05,
+    "look": [
+     [
+      0,
+      "bike"
+     ],
+     [
+      1.3,
+      [
+       0.6,
+       1.0,
+       1.4
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "confident"
+     ],
+     [
+      1.4,
+      "blank"
+     ]
+    ],
+    "pose": "floor_work",
+    "settled": true,
+    "hold": "screwdriver",
+    "grab": {
+     "from": -1,
+     "to": 9,
+     "l": "bike_seat"
+    }
+   },
+   "nora": {
+    "x": 1.02,
+    "z": 0.42,
+    "from": {
+     "x": 1.02,
+     "z": 0.42
+    },
+    "restart": true,
+    "head_y": 1.05,
+    "face": -0.55,
+    "look": [
+     [
+      0,
+      "bike"
+     ],
+     [
+      1.5,
+      [
+       0.1,
+       1.1,
+       1.6
+      ]
+     ]
+    ],
+    "emotion": "neutral",
+    "pose": "perch",
+    "settled": true,
+    "hold_l": "milk",
+    "hold": "manual"
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "three_am",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "felix",
+     "lang": "en",
+     "text": "Who designed this thing?!",
+     "translation": "Ai thiết kế cái này vậy trời?!",
+     "at": 0.75
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       -1.35,
+       1.35,
+       2.95
+      ],
+      "target": [
+       -0.2,
+       0.85,
+       -0.1
+      ],
+      "fov": 47
+     },
+     {
+      "p": 1,
+      "pos": [
+       -1.25,
+       1.32,
+       2.75
+      ],
+      "target": [
+       -0.2,
+       0.88,
+       -0.1
+      ],
+      "fov": 43
+     }
+    ]
+   },
+   "hook_banner": "3 giờ sáng",
+   "lead_pad": 0.6,
+   "tail_pad": 0.45,
+   "bike": "nearly",
+   "clock_time": 3.0,
+   "necklace": false,
+   "floor_sack": [
+    -2.75,
+    0.1
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "offset": 0.0,
+     "volume": 0.3
+    },
+    {
+     "name": "snap",
+     "offset": 0.45,
+     "volume": 0.35
+    }
+   ],
+   "felix": {
+    "x": -0.3,
+    "z": -0.2,
+    "head_y": 1.2,
+    "face": -0.2,
+    "look": [
+     [
+      0,
+      "bike"
+     ],
+     [
+      0.7,
+      [
+       -0.9,
+       1.7,
+       2.4
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "confused"
+     ],
+     [
+      0.7,
+      "sad"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "floor_work"
+     ],
+     [
+      0.7,
+      "floor_fed_up"
+     ]
+    ],
+    "settled": true,
+    "beard": 2
+   },
+   "nora": {
+    "x": 1.02,
+    "z": 0.42,
+    "head_y": 1.05,
+    "face": -0.75,
+    "look": "felix",
+    "emotion": "neutral",
+    "pose": "perch",
+    "settled": true,
+    "hold_l": "milk",
+    "hold": "manual"
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "done",
+   "cut": true,
+   "mood": "celebrate",
+   "voice_lines": [
+    {
+     "speaker": "felix",
+     "lang": "en",
+     "text": "I did it. I really did it!",
+     "translation": "Mình làm được rồi. Làm được rồi nè!",
+     "at": 0.6
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       -0.05,
+       1.75,
+       5.2
+      ],
+      "target": [
+       0.1,
+       1.25,
+       -0.1
+      ],
+      "fov": 46
+     },
+     {
+      "p": 1,
+      "pos": [
+       -0.05,
+       1.7,
+       5.0
+      ],
+      "target": [
+       -0.05,
+       1.28,
+       -0.1
+      ],
+      "fov": 45
+     }
+    ]
+   },
+   "lead_pad": 0.5,
+   "tail_pad": 0.5,
+   "clock_time": 4.5,
+   "necklace": false,
+   "floor_sack": [
+    -2.75,
+    0.1
+   ],
+   "sfx": [
+    {
+     "name": "sparkle",
+     "offset": 0.1,
+     "volume": 0.4
+    },
+    {
+     "name": "levelup",
+     "offset": 0.3,
+     "volume": 0.35
+    }
+   ],
+   "felix": {
+    "x": -0.55,
+    "z": -0.65,
+    "from": {
+     "x": -0.55,
+     "z": -0.65
+    },
+    "restart": true,
+    "face": 0.15,
+    "look": [
+     [
+      0,
+      "nora"
+     ],
+     [
+      1.3,
+      [
+       0.0,
+       1.9,
+       3.4
+      ]
+     ]
+    ],
+    "emotion": "love",
+    "pose": [
+     [
+      0,
+      "hand_on_heart"
+     ],
+     [
+      1.4,
+      "celebrate"
+     ]
+    ],
+    "settled": true,
+    "beard": 0.25
+   },
+   "nora": {
+    "x": 0.38,
+    "z": 1.25,
+    "from": {
+     "x": 1.4,
+     "z": 1.0
+    },
+    "restart": true,
+    "walk_on": true,
+    "move_dur": 3.2,
+    "face": -1.1,
+    "look": "forward",
+    "emotion": "happy",
+    "smile": 1.4,
+    "pose": "ride",
+    "settled": true,
+    "ride": true
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "put_back",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "nora",
+     "lang": "en",
+     "text": "Thanks! Now put Mom's necklace back.",
+     "translation": "Cảm ơn ông! Giờ trả dây chuyền của mẹ cháu về chỗ cũ đi ạ.",
+     "at": 0.35
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.1,
+       1.75,
+       5.5
+      ],
+      "target": [
+       -0.05,
+       1.2,
+       0.4
+      ],
+      "fov": 53
+     },
+     {
+      "at": 1.15,
+      "pos": [
+       0.1,
+       1.75,
+       5.4
+      ],
+      "target": [
+       -0.05,
+       1.2,
+       0.4
+      ],
+      "fov": 52
+     },
+     {
+      "at": 1.2,
+      "pos": [
+       0.3,
+       1.25,
+       3.0
+      ],
+      "target": {
+       "actor": "nora",
+       "offset": [
+        0,
+        -0.15,
+        0
+       ]
+      },
+      "fov": 41,
+      "move": 0.01
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.35,
+       1.22,
+       2.8
+      ],
+      "target": {
+       "actor": "nora",
+       "offset": [
+        0,
+        -0.12,
+        0
+       ]
+      },
+      "fov": 37
+     }
+    ]
+   },
+   "lead_pad": 0.3,
+   "tail_pad": 0.5,
+   "bike": "done",
+   "clock_time": 4.6,
+   "necklace": false,
+   "sfx": [
+    {
+     "name": "steps",
+     "offset": 0.0,
+     "volume": 0.2
+    },
+    {
+     "name": "drama_piano",
+     "offset": 1.2,
+     "volume": 0.25
+    }
+   ],
+   "nora": {
+    "x": 0.6,
+    "z": -0.12,
+    "from": {
+     "x": 0.6,
+     "z": -0.12
+    },
+    "restart": true,
+    "face": [
+     [
+      0,
+      -0.9
+     ]
+    ],
+    "look": [
+     [
+      0,
+      "felix"
+     ],
+     [
+      1.2,
+      [
+       0.0,
+       1.45,
+       2.6
+      ]
+     ]
+    ],
+    "emotion": "neutral",
+    "pose": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.3,
+      "hands_on_hips"
+     ]
+    ]
+   },
+   "felix": {
+    "x": -0.95,
+    "z": 1.05,
+    "from": {
+     "x": -0.95,
+     "z": 1.05
+    },
+    "restart": true,
+    "face": -1.35,
+    "look": "forward",
+    "emotion": "confident",
+    "pose": "sneak_sack",
+    "settled": true,
+    "sack": true
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "you_knew",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "felix",
+     "lang": "en",
+     "text": "You knew?",
+     "translation": "Cháu biết à?",
+     "at": 1.35
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.35,
+       1.9,
+       4.05
+      ],
+      "target": {
+       "actor": "felix",
+       "offset": [
+        0,
+        -0.25,
+        0
+       ]
+      },
+      "fov": 42
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.3,
+       1.9,
+       3.8
+      ],
+      "target": {
+       "actor": "felix",
+       "offset": [
+        0,
+        -0.2,
+        0
+       ]
+      },
+      "fov": 37
+     }
+    ]
+   },
+   "lead_pad": 1.2,
+   "tail_pad": 0.45,
+   "bike": "done",
+   "clock_time": 4.6,
+   "necklace": false,
+   "sfx": [
+    {
+     "name": "jingle",
+     "offset": 0.4,
+     "volume": 0.35
+    }
+   ],
+   "felix": {
+    "x": -0.95,
+    "z": 1.05,
+    "face": [
+     [
+      0,
+      -1.35
+     ],
+     [
+      0.45,
+      0.4
+     ]
+    ],
+    "look": [
+     [
+      0,
+      "forward"
+     ],
+     [
+      0.5,
+      [
+       1.0,
+       1.6,
+       2.6
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "shocked"
+     ],
+     [
+      1.2,
+      "awkward"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "sneak_sack"
+     ],
+     [
+      0.6,
+      "idle"
+     ]
+    ],
+    "sack": true,
+    "beard": [
+     [
+      0,
+      0
+     ],
+     [
+      0.9,
+      1
+     ]
+    ]
+   },
+   "nora": {
+    "x": 0.6,
+    "z": -0.12,
+    "face": -0.9,
+    "look": "felix",
+    "emotion": "neutral",
+    "pose": "hands_on_hips"
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "price_tag",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "nora",
+     "lang": "en",
+     "text": "Santa doesn't wear a price tag.",
+     "translation": "Ông già Noel đâu có đeo mác giá.",
+     "at": 0.7
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.05,
+       1.62,
+       4.2
+      ],
+      "target": [
+       0.02,
+       0.62,
+       0.3
+      ],
+      "fov": 46
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.0,
+       1.6,
+       4.05
+      ],
+      "target": [
+       0.02,
+       0.64,
+       0.3
+      ],
+      "fov": 45
+     }
+    ]
+   },
+   "lead_pad": 0.6,
+   "tail_pad": 0.5,
+   "bike": null,
+   "clock_time": 4.6,
+   "necklace": true,
+   "sfx": [
+    {
+     "name": "snap",
+     "offset": 0.1,
+     "volume": 0.4
+    }
+   ],
+   "nora": {
+    "x": 0.42,
+    "z": 0.3,
+    "from": {
+     "x": 0.42,
+     "z": 0.3
+    },
+    "restart": true,
+    "face": -0.35,
+    "look": [
+     [
+      0,
+      [
+       -0.45,
+       1.1,
+       1.5
+      ]
+     ],
+     [
+      0.75,
+      [
+       0.1,
+       1.3,
+       3.6
+      ]
+     ]
+    ],
+    "emotion": "confident",
+    "pose": "give",
+    "settled": true,
+    "hold": "price_tag"
+   },
+   "felix": {
+    "x": -0.62,
+    "z": 0.2,
+    "from": {
+     "x": -0.62,
+     "z": 0.2
+    },
+    "restart": true,
+    "head_y": 1.2,
+    "face": 0.25,
+    "look": [
+     0.35,
+     0.85,
+     1.3
+    ],
+    "emotion": "awkward",
+    "pose": "floor_slump",
+    "settled": true,
+    "tag": false,
+    "beard": 1
+   },
+   "santa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "crash",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "santa",
+     "lang": "en",
+     "text": "Who built this bike?",
+     "translation": "Ai lắp chiếc xe này?",
+     "at": 2.0
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       -0.55,
+       1.7,
+       3.6
+      ],
+      "target": [
+       0.6,
+       1.15,
+       -1.9
+      ],
+      "fov": 50
+     },
+     {
+      "at": 1.5,
+      "pos": [
+       -0.5,
+       1.7,
+       3.5
+      ],
+      "target": [
+       0.6,
+       1.25,
+       -1.9
+      ],
+      "fov": 48
+     },
+     {
+      "p": 1,
+      "pos": [
+       -0.35,
+       1.6,
+       2.9
+      ],
+      "target": {
+       "actor": "santa",
+       "offset": [
+        -0.1,
+        -0.35,
+        0
+       ]
+      },
+      "fov": 43
+     }
+    ],
+    "shake": [
+     [
+      0.1,
+      0.9,
+      1.6
+     ]
+    ]
+   },
+   "lead_pad": 1.8,
+   "tail_pad": 0.5,
+   "bike": "done",
+   "clock_time": 4.7,
+   "soot_at": 0.0,
+   "sfx": [
+    {
+     "name": "crash",
+     "offset": 0.1,
+     "volume": 0.6
+    },
+    {
+     "name": "thud",
+     "offset": 0.25,
+     "volume": 0.6
+    },
+    {
+     "name": "bells",
+     "offset": 1.3,
+     "volume": 0.35
+    }
+   ],
+   "santa": {
+    "x": 0.75,
+    "z": -1.32,
+    "from": {
+     "x": 0.75,
+     "z": -3.9
+    },
+    "move_delay": 0.25,
+    "move_dur": 0.7,
+    "face": -0.2,
+    "look": [
+     [
+      0,
+      "forward"
+     ],
+     [
+      1.7,
+      "bike"
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "happy"
+     ],
+     [
+      1.8,
+      "confused"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.8,
+      "hands_on_hips"
+     ]
+    ]
+   },
+   "felix": {
+    "x": -1.75,
+    "z": -0.2,
+    "from": {
+     "x": -1.75,
+     "z": -0.2
+    },
+    "restart": true,
+    "face": 1.7,
+    "look": "santa",
+    "emotion": "shocked",
+    "pose": "idle",
+    "settled": true,
+    "tag": false,
+    "beard": 1
+   },
+   "nora": {
+    "x": 1.95,
+    "z": -0.35,
+    "from": {
+     "x": 1.95,
+     "z": -0.35
+    },
+    "restart": true,
+    "face": -2.2,
+    "look": "santa",
+    "emotion": "surprised",
+    "pose": "idle",
+    "settled": true
+   }
+  },
+  {
+   "id": "i_did",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "felix",
+     "lang": "en",
+     "text": "I... I did.",
+     "translation": "Dạ... tôi.",
+     "at": 0.5
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.35,
+       1.75,
+       2.75
+      ],
+      "target": {
+       "actor": "felix",
+       "offset": [
+        0.05,
+        -0.25,
+        0
+       ]
+      },
+      "fov": 42
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.3,
+       1.75,
+       2.6
+      ],
+      "target": {
+       "actor": "felix",
+       "offset": [
+        0.05,
+        -0.22,
+        0
+       ]
+      },
+      "fov": 38
+     }
+    ]
+   },
+   "lead_pad": 0.4,
+   "tail_pad": 0.6,
+   "bike": "done",
+   "clock_time": 4.7,
+   "felix": {
+    "x": -1.75,
+    "z": -0.2,
+    "face": 0.75,
+    "look": [
+     0.7,
+     1.75,
+     0.6
+    ],
+    "emotion": "awkward",
+    "pose": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.3,
+      "meek_hand"
+     ]
+    ],
+    "tag": false,
+    "beard": 1
+   },
+   "santa": {
+    "x": 0.75,
+    "z": -1.32,
+    "face": -0.9,
+    "look": "felix",
+    "emotion": "confused",
+    "pose": "hands_on_hips"
+   },
+   "nora": {
+    "x": 1.95,
+    "z": -0.35,
+    "face": -1.7,
+    "look": "felix",
+    "emotion": "neutral",
+    "pose": "idle"
+   }
+  },
+  {
+   "id": "forty_more",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "santa",
+     "lang": "en",
+     "text": "Good. I have forty more.",
+     "translation": "Tốt. Ta còn bốn mươi chiếc nữa.",
+     "at": 0.75
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       -0.3,
+       1.8,
+       5.0
+      ],
+      "target": [
+       -0.27,
+       1.4,
+       -0.8
+      ],
+      "fov": 46
+     },
+     {
+      "p": 1,
+      "pos": [
+       -0.3,
+       1.8,
+       4.85
+      ],
+      "target": [
+       -0.27,
+       1.42,
+       -0.8
+      ],
+      "fov": 45
+     }
+    ]
+   },
+   "lead_pad": 0.6,
+   "tail_pad": 0.6,
+   "bike": null,
+   "clock_time": 4.7,
+   "sfx": [
+    {
+     "name": "pop",
+     "offset": 0.4,
+     "volume": 0.4
+    }
+   ],
+   "santa": {
+    "x": 0.3,
+    "z": -0.95,
+    "from": {
+     "x": 0.3,
+     "z": -0.95
+    },
+    "restart": true,
+    "face": -0.3,
+    "look": [
+     [
+      0,
+      [
+       -0.75,
+       1.6,
+       0.6
+      ]
+     ],
+     [
+      1.6,
+      [
+       -0.2,
+       1.7,
+       1.6
+      ]
+     ]
+    ],
+    "emotion": "happy",
+    "pose": "show_item",
+    "settled": true,
+    "hold": "screwdriver"
+   },
+   "felix": {
+    "x": -1.2,
+    "z": -0.55,
+    "from": {
+     "x": -1.2,
+     "z": -0.55
+    },
+    "restart": true,
+    "face": 0.65,
+    "look": [
+     [
+      0,
+      [
+       0.0,
+       1.2,
+       -0.1
+      ]
+     ],
+     [
+      1.7,
+      [
+       0.1,
+       1.7,
+       1.4
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "confused"
+     ],
+     [
+      1.6,
+      "blank"
+     ]
+    ],
+    "pose": "idle",
+    "settled": true,
+    "tag": false,
+    "beard": 1
+   },
+   "nora": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "forty",
+   "cut": true,
+   "set": "chalet_front",
+   "sleigh": true,
+   "house_lit": true,
+   "voice_lines": [
+    {
+     "speaker": "felix",
+     "lang": "en",
+     "text": "Forty?!",
+     "translation": "Bốn mươi?!",
+     "at": 0.95
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.7,
+       2.3,
+       10.0
+      ],
+      "target": [
+       -0.1,
+       2.05,
+       2.6
+      ],
+      "fov": 52
+     },
+     {
+      "at": 0.7,
+      "pos": [
+       0.5,
+       2.3,
+       9.7
+      ],
+      "target": [
+       -0.2,
+       2.05,
+       2.6
+      ],
+      "fov": 51
+     },
+     {
+      "p": 1,
+      "pos": [
+       -0.9,
+       2.1,
+       8.4
+      ],
+      "target": [
+       -0.75,
+       2.1,
+       3.2
+      ],
+      "fov": 45
+     }
+    ]
+   },
+   "lead_pad": 0.8,
+   "tail_pad": 0.9,
+   "sfx": [
+    {
+     "name": "bells",
+     "offset": 0.0,
+     "volume": 0.4
+    },
+    {
+     "name": "zoom_hit",
+     "offset": 0.8,
+     "volume": 0.4
+    }
+   ],
+   "felix": {
+    "x": -1.2,
+    "z": 4.3,
+    "from": {
+     "x": -1.2,
+     "z": 4.3
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.35,
+    "look": [
+     [
+      0,
+      "pile"
+     ],
+     [
+      0.85,
+      [
+       -0.7,
+       2.0,
+       7.6
+      ]
+     ]
+    ],
+    "emotion": "shocked",
+    "pose": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.85,
+      "shocked"
+     ]
+    ],
+    "hold": "screwdriver",
+    "tag": false,
+    "beard": 1
+   },
+   "santa": {
+    "x": 0.3,
+    "z": 3.1,
+    "head_y": 2.0,
+    "face": 0.6,
+    "look": [
+     -0.2,
+     2.0,
+     7.5
+    ],
+    "emotion": "happy",
+    "pose": "reins",
+    "settled": true
+   },
+   "nora": {
+    "x": 1.75,
+    "z": 0.62,
+    "face": 0.0,
+    "look": [
+     0.4,
+     1.7,
+     7.0
+    ],
+    "emotion": "happy",
+    "pose": "wave"
+   }
+  },
+  {
+   "id": "outro",
+   "cut": true,
+   "set": "chalet_front",
+   "sleigh": true,
+   "house_lit": true,
+   "min_duration": 4.2,
+   "lead_pad": 0,
+   "tail_pad": 0.5,
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       1.0,
+       3.0,
+       11.4
+      ],
+      "target": [
+       -0.2,
+       4.15,
+       2.0
+      ],
+      "fov": 56
+     },
+     {
+      "p": 1,
+      "pos": [
+       1.0,
+       3.05,
+       11.7
+      ],
+      "target": [
+       -0.2,
+       4.2,
+       2.0
+      ],
+      "fov": 57
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "pop",
+     "offset": 0.3,
+     "volume": 0.3
+    },
+    {
+     "name": "bells",
+     "offset": 0.5,
+     "volume": 0.3
+    }
+   ],
+   "card": {
+    "type": "compare",
+    "kicker": "Cụm từ với put",
+    "delay": 0.3,
+    "rows": [
+     {
+      "tone": "info",
+      "text": "put together → lắp ráp",
+      "highlights": [
+       "put together"
+      ]
+     },
+     {
+      "tone": "info",
+      "text": "put back → trả lại chỗ cũ",
+      "highlights": [
+       "put back"
+      ]
+     }
+    ]
+   },
+   "end_question": {
+    "title": "Bạn nhận ra ông già Noel giả từ đâu?",
+    "a": "Mác giá",
+    "b": "Cửa sổ",
+    "or": "hay",
+    "at": 1.2
+   },
+   "felix": {
+    "x": -1.2,
+    "z": 4.3,
+    "face": 0.35,
+    "look": [
+     1.0,
+     2.0,
+     10
+    ],
+    "emotion": "awkward",
+    "pose": "tired",
+    "hold": "screwdriver",
+    "tag": false,
+    "beard": 1
+   },
+   "santa": {
+    "x": 0.3,
+    "z": 3.1,
+    "head_y": 2.0,
+    "face": 0.6,
+    "look": [
+     1.2,
+     2.0,
+     10
+    ],
+    "emotion": "happy",
+    "pose": "reins"
+   },
+   "nora": {
+    "x": 1.75,
+    "z": 0.62,
+    "face": 0.0,
+    "look": [
+     1.2,
+     1.7,
+     10
+    ],
+    "emotion": "happy",
+    "pose": "wave"
+   }
+  }
+ ]
+}

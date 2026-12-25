@@ -445,6 +445,45 @@ def gen_creak(dur: float = 0.75) -> list[float]:
     return out
 
 
+def synth_tick(t: float, p: float) -> float:
+    """Wall clock in a quiet room: one woody tick, then a lower tock."""
+    v = 0.0
+    for at, freq, amp in ((0.0, 2100.0, 0.7), (0.25, 1500.0, 0.55)):
+        lt = t - at
+        if lt >= 0:
+            v += amp * math.sin(2 * math.pi * freq * lt) * math.exp(-lt * 90)
+            v += 0.5 * amp * math.sin(2 * math.pi * freq * 0.31 * lt) * math.exp(-lt * 60)
+    return v
+
+
+def gen_jingle(dur: float = 0.7) -> list[float]:
+    """Coins and jewellery stirred by hand: a scatter of small metal pings."""
+    rnd = random.Random(77)
+    out = [0.0] * int(dur * SAMPLE_RATE)
+    for _ in range(16):
+        i0 = int(rnd.uniform(0.0, dur - 0.16) * SAMPLE_RATE)
+        f = rnd.uniform(2600, 6800)
+        amp = rnd.uniform(0.12, 0.4)
+        for j in range(int(0.15 * SAMPLE_RATE)):
+            lt = j / SAMPLE_RATE
+            env = math.exp(-lt * 34) * min(1.0, lt / 0.002)
+            out[i0 + j] += amp * env * (math.sin(2 * math.pi * f * lt) + 0.4 * math.sin(2 * math.pi * f * 1.51 * lt))
+    peak = max(abs(v) for v in out) or 1.0
+    return [0.7 * v / peak for v in out]
+
+
+def synth_bells(t: float, p: float) -> float:
+    """Sleigh bells: a shaken cluster of small high bells, five shakes."""
+    v = 0.0
+    for k in range(5):
+        lt = t - k * 0.24
+        if lt < 0:
+            continue
+        for freq, amp in ((3150.0, 0.3), (4020.0, 0.24), (5230.0, 0.16), (6110.0, 0.1)):
+            v += amp * math.sin(2 * math.pi * (freq + 13 * k) * lt) * math.exp(-lt * 13) * min(1.0, lt / 0.004)
+    return 0.6 * v
+
+
 def gen_thud(dur: float = 0.45) -> list[float]:
     """Shoulder against a stuck wooden door: a dull thump and a short rattle of the frame."""
     rnd = random.Random(23)
@@ -568,6 +607,8 @@ def ensure_sfx_pack(cache_dir: Path) -> dict[str, Path]:
         "door": (0.9, synth_door),
         "brand_sting": (1.4, synth_brand_sting),
         "shop_bell": (0.9, synth_shop_bell),
+        "tick": (0.45, synth_tick),
+        "bells": (1.5, synth_bells),
     }
     paths: dict[str, Path] = {}
     for name, (dur, fn) in specs.items():
@@ -587,7 +628,7 @@ def ensure_sfx_pack(cache_dir: Path) -> dict[str, Path]:
                       ("crash", gen_crash), ("drip", gen_drip), ("tape", gen_tape),
                       ("creak", gen_creak), ("thud", gen_thud), ("door_burst", gen_door_burst),
                       ("bulb_buzz", gen_bulb_buzz), ("train", gen_train), ("snap", gen_snap), ("ringback", gen_ringback),
-                      ("zip", gen_zip), ("rustle", gen_rustle), ("sigh", gen_sigh)):
+                      ("zip", gen_zip), ("rustle", gen_rustle), ("jingle", gen_jingle), ("sigh", gen_sigh)):
         p = cache_dir / f"sfx_{name}.wav"
         if not p.exists():
             _write_wav(p, gen())

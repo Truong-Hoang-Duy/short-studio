@@ -9,6 +9,7 @@ import {
   starShape,
   toonMat,
 } from './toon.js';
+import { buildChaletFront, buildChaletRoom } from './chalet.js';
 import { buildRooftopNight } from './rooftop.js';
 import { buildNycStairs, buildNycStreet } from './nycEntrance.js';
 import { buildNycWalkup } from './nycWalkup.js';
@@ -825,6 +826,8 @@ const SET_BUILDERS = {
   airport_security: buildAirportSecurity,
   vn_bedroom: buildVnBedroom,
   seoul_corner: buildSeoulCorner,
+  chalet_room: buildChaletRoom,
+  chalet_front: buildChaletFront,
 };
 export const SET_IDS = Object.keys(SET_BUILDERS);
 

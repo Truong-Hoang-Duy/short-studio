@@ -368,6 +368,36 @@ function numberAt(v, local, dur) {
   return n;
 }
 
+// `"rig": [[t, {x, y, lean, sit, l: [x, y, toe], r: [...]}], ...]`: hips and ankles in world metres along x,
+// for moves no pose can do (climbing in through a window). Smooth through every key.
+function rigAt(keys, local) {
+  if (!keys) return null;
+  const flat = (k) => [k.x, k.y, k.lean, k.sit || 0, ...k.l, ...k.r];
+  const T = keys.map((k) => k[0]);
+  const V = keys.map((k) => flat(k[1]));
+  const n = T.length;
+  const t = Math.max(T[0], Math.min(T[n - 1], local));
+  let i = 0;
+  while (i < n - 2 && t > T[i + 1]) i++;
+  const h = T[i + 1] - T[i];
+  const u = (t - T[i]) / h;
+  // monotone cubic: no overshoot, so a planted foot stays planted
+  const slope = (a, c) => (V[a + 1][c] - V[a][c]) / (T[a + 1] - T[a]);
+  const tan = (a, c) => {
+    if (a === 0 || a === n - 1) return 0;
+    const s0 = slope(a - 1, c);
+    const s1 = slope(a, c);
+    return s0 * s1 <= 0 ? 0 : (2 * s0 * s1) / (s0 + s1);
+  };
+  const o = V[i].map((v, c) => {
+    const w = V[i + 1][c];
+    const u2 = u * u;
+    const u3 = u2 * u;
+    return v * (2 * u3 - 3 * u2 + 1) + h * tan(i, c) * (u3 - 2 * u2 + u) + w * (3 * u2 - 2 * u3) + h * tan(i + 1, c) * (u3 - u2);
+  });
+  return { x: o[0], y: o[1], lean: o[2], sit: o[3], l: o.slice(4, 7), r: o.slice(7, 10) };
+}
+
 function nearestOther(self, list) {
   const others = list.filter((o) => o !== self && !o.hidden);
   if (!others.length) return null;
@@ -602,12 +632,14 @@ function renderAt(timeSec) {
       dir: samePrev ? [at.dx, at.dz] : travelDir(path, along * total, total, at),
       turn: (prev.turn || 0) + ((st.turn || 0) - (prev.turn || 0)) * turnK,
       hidden: Boolean(st.hidden),
-      headY: y + 1.72 * (actor.figure.height || 1),
+      headY: typeof st.head_y === 'number' ? st.head_y : y + 1.72 * (actor.figure.height || 1), // `head_y`: sitting down
     };
   });
 
   for (const p of placed) {
     const { actor, st, prev } = p;
+    const rig = rigAt(st.rig, localAnim);
+    if (rig) p.x = rig.x;
     actor.figure.root.position.set(p.x, p.y, p.z);
     // Off stage: `hidden` characters are not drawn. Enter by going from a hidden beat with an
     // off-screen x (e.g. 2.4) to a visible one; leave by walking out, then hiding.
@@ -673,7 +705,7 @@ function renderAt(timeSec) {
     let grab = null;
     if (st.grab) {
       const ease = (k) => ((k = Math.max(0, Math.min(1, k))), k * k * (3 - 2 * k));
-      const w = ease((localAnim - st.grab.from) / (st.grab.ease || 0.3)) * (1 - ease((localAnim - st.grab.to) / 0.12));
+      const w = ease((localAnim - st.grab.from) / (st.grab.ease || 0.3)) * (1 - ease((localAnim - st.grab.to) / (st.grab.ease_out || 0.12)));
       const grips = env?.grips?.(beat, localAnim) || {};
       if (w > 0) {
         grab = {};
@@ -696,6 +728,7 @@ function renderAt(timeSec) {
       walking: p.stride,
       walkPhase: facingMode || worldMode ? (p.walkDist / 0.17) * Math.PI : null,
       hold: hk.cur || null,
+      holdAge: isKeyed(st.hold) && st.hold[1] && localAnim >= st.hold[1][0] ? hk.since : 99, // 99 = held since the shot opened
       holdL: keyedAt(st.hold_l, localAnim, null).cur || null,
       towel: Boolean(keyedAt(st.towel, localAnim, false).cur),
       apron: Boolean(st.apron),
@@ -704,6 +737,13 @@ function renderAt(timeSec) {
       grab,
       mask: Boolean(st.mask),
       map: st.map_open == null ? null : { open: numberAt(st.map_open, localAnim, 0.55), flip: numberAt(st.map_flip, localAnim, 0.8) },
+      sack: Boolean(keyedAt(st.sack, localAnim, false).cur),
+      stash: st.stash ? Math.max(0, Math.min(1, (localAnim - st.stash[0]) / (st.stash[1] - st.stash[0]))) : null,
+      beard: numberAt(st.beard, localAnim, 0.3),
+      tag: keyedAt(st.tag, localAnim, true).cur !== false,
+      ride: Boolean(st.ride),
+      rideDist: p.walkDist,
+      rig,
       ...wornStack(st, 'layers', localAnim),
       ...wornStack(st, 'hats', localAnim),
     });
@@ -772,6 +812,9 @@ window.__debugActors = () =>
     z: +a.figure.root.position.z.toFixed(3),
     yaw: +a.figure.root.rotation.y.toFixed(3),
   }));
+
+// QA: a character's 3D root, for measuring what it touches
+window.__debugFigure = (id = 'felix') => actors.find((a) => a.id === id)?.figure.root;
 
 window.__setSafezone = (visible) => {
   document.getElementById('safezone-overlay')?.classList.toggle('visible', Boolean(visible));

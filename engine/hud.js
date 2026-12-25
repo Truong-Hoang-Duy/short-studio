@@ -797,7 +797,9 @@ export function createHudController() {
         curLen += x.w.length + 1;
         const breakAfterPunct = /[,.:;!?]$/.test(x.w) && curLen >= 14;
         const next = words[idx + 1];
-        if (breakAfterPunct || (next && curLen + next.w.length > 30)) {
+        // a last word or two just over the limit stays with its phrase ("... a price tag.")
+        const rest = words.slice(idx + 1).reduce((n, y) => n + y.w.length + 1, 0);
+        if (breakAfterPunct || (next && curLen + next.w.length > 30 && curLen + rest > 37)) {
           chunks.push(cur);
           cur = [];
           curLen = 0;
