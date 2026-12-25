@@ -207,6 +207,26 @@
         { "name": "sleigh", "rect": [0.0, 3.1, 2.5, 1.1, 0], "only_with": "sleigh", "owner": "santa" },
         { "name": "reindeer", "rect": [2.1, 3.1, 1.6, 1.4, 0], "only_with": "sleigh" }
       ]
+    },
+    "sydney_rooftop": {
+      "_doc": "360° apartment rooftop over Sydney Harbour on New Year's Eve, world coordinates: lift cabin x -1.7..1.7, z 0..2.6 with its doors at z 0 (beat 'doors'), the roof beyond them to a glass parapet at z -8.2, x -4.6 and x 4.6, bar tables at (-3.0, -3.6) and (3.1, -3.7).",
+      "bounds": { "x": [-4.3, 4.3], "z": [-7.9, 2.4] },
+      "obstacles": [
+        { "name": "lift wall", "rect": [-2.9, 1.2, 2.4, 2.8, 0] },
+        { "name": "lift wall", "rect": [2.9, 1.2, 2.4, 2.8, 0] },
+        { "name": "bar table", "circle": [-3.0, -3.6, 0.42] },
+        { "name": "bar table", "circle": [3.1, -3.7, 0.42] },
+        { "name": "planter", "rect": [-3.95, -7.55, 0.6, 0.6, 0] },
+        { "name": "planter", "rect": [3.95, -7.55, 0.6, 0.6, 0] }
+      ]
+    },
+    "sydney_lift": {
+      "_doc": "The same lift cabin (x -1.7..1.7, z 0..2.6, doors at z 0, button panel on the left wall at z 0.8) on the ground floor: lobby beyond the doors to z -8.",
+      "bounds": { "x": [-3.0, 3.0], "z": [-7.6, 2.4] },
+      "obstacles": [
+        { "name": "lift wall", "rect": [-2.4, 1.2, 1.4, 2.8, 0] },
+        { "name": "lift wall", "rect": [2.4, 1.2, 1.4, 2.8, 0] }
+      ]
     }
   }
 }

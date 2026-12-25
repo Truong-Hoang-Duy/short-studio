@@ -19,7 +19,7 @@ Use this skill whenever creating channel profiles (`channels/*.md`), weekly plan
 
 ## 2. One-Asset Multi-Platform Workflow
 
-1. Every vertical 3D video rendered in `output/<episode>/final.mp4` is clean (no platform watermark) and publishes natively to **YouTube Shorts + TikTok + Facebook Reels** from one post pack in `content/posts/`.
+1. Every vertical 3D video rendered in `output/<episode>/final.mp4` carries only our own OPIc Practice marks (no platform watermark; see `AGENTS.md` section 5) and publishes natively to **YouTube Shorts + TikTok + Facebook Reels** from one post pack in `content/posts/`.
 2. Every 3-part listening video (`16:9`, 1080p) exported from OPIc Practice Admin publishes natively to **YouTube Long-form** (with auto-generated Chapters + `1280×720` thumbnail) and optionally **Facebook Page Video**.
 3. Keep channels strictly single-language (**Vietnamese** for this workspace). Do not mix Korean or English-only audience videos on the same Shorts/TikTok feed.
 
@@ -27,4 +27,5 @@ Use this skill whenever creating channel profiles (`channels/*.md`), weekly plan
 
 Before finalizing any post pack:
 - Enforce all rules in `brand/BRAND_GUIDE.md` (no `&` in Vietnamese copy, no em-dashes `—` / en-dashes `–` / ` - ` separators in titles, playlists, or posts, no `"AI"` / `"trí tuệ nhân tạo"`, no `"thật"` claims like `"đề thi thật"` / `"phòng thi thật"` / `"kết quả thật"`, no ✨ 🪄 🤖 emojis, sentence case Vietnamese headings, ACTFL/LTI disclaimer where introducing the platform).
+- List the upload settings against copying (`brand/BRAND_GUIDE.md` section 5) in the post pack.
 - Run `python scripts/check_copy.py` and fix every reported error.

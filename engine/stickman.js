@@ -4,6 +4,8 @@ import { bankCard, dollarBill, handCloth, takeCup } from './cafeItems.js';
 import { boardingPass, jacketPile, noodlePack, securityTray } from './airportItems.js';
 import { cityMap } from './cityMap.js';
 import { oldPhotoTexture } from './oldPhoto.js';
+import { bouquet, daisyEarring, leopardTexture, looseGlasses, notedPalm, photoPhone, ring as diamondRing, ringBox, ringFinger } from './partyItems.js';
+import { partyHat } from './sydney.js';
 import { bike, BIKE, blobBeard, lootSack, manualSheet, milkGlass, pearlNecklace, priceTag, santaHat, screwdriver, teddy } from './christmasItems.js';
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -35,7 +37,10 @@ function blinkAmount(t, phase) {
 // Calm poses where talking hands move freely; loud poses keep their shape
 const GESTURE_SCALE = { idle: 1, confident_talk: 0.7, shrug: 0.45, cool_stand: 0.35, hand_on_heart: 0.5, shy: 0.2 };
 
+// Down on one knee (S08, looks with `knees`): the left foot is planted in front
+const KNEEL = { bodyY: 0, hipAt: 0.335, kneeL: [-1.6, 1.6, 0], kneeR: [0.05, 1.5, 1.3], headYaw: 0, headTilt: 0.04, torsoTwist: 0 };
 // Shoulder rotations are [x, y, z] with arms hanging along -Y at rest.
+// `hands`: { r, l } torso-local points (times the build's torso scale) that the hands go to by IK.
 const POSE_LIBRARY = {
   idle: {
     bodyY: 0, torsoLean: 0, torsoTwist: 0, headNod: 0, headTilt: 0, headYaw: 0,
@@ -357,6 +362,114 @@ const POSE_LIBRARY = {
     bodyY: 0, torsoLean: -0.04, torsoTwist: 0, headNod: 0, headTilt: 0.04, headYaw: 0,
     lShoulder: [-0.75, 0, -0.1], lElbow: -0.8, rShoulder: [-0.75, 0, 0.1], rElbow: -0.8,
     legX: -1.4, hipAt: 0.86,
+  },
+  // S08. Running for the lift: one arm stretched out in front
+  rush: {
+    bodyY: 0.02, torsoLean: 0.26, torsoTwist: 0.12, headNod: -0.18, headTilt: 0, headYaw: 0,
+    lShoulder: [-0.7, 0, -0.5], lElbow: -1.2, rShoulder: [-1.65, 0, 0.3], rElbow: -0.15,
+  },
+  // The same with a bouquet held up in front of the chest in the right hand
+  rush_flowers: {
+    bodyY: 0.02, torsoLean: 0.2, torsoTwist: 0, headNod: -0.16, headTilt: 0, headYaw: 0,
+    lShoulder: [-1.65, 0, -0.4], lElbow: -0.15, rShoulder: [-0.9, 0, -0.1], rElbow: -1.2,
+    hands: { r: [0.12, 0.1, 0.42] },
+  },
+  // Standing with the bouquet in the right hand, proud of it
+  show_flowers: {
+    bodyY: 0, torsoLean: -0.03, torsoTwist: 0, headNod: 0, headTilt: 0.05, headYaw: 0,
+    lShoulder: [-0.2, 0, -0.25], lElbow: -0.5, rShoulder: [-0.9, 0, 0.1], rElbow: -1.2,
+    hands: { r: [0.27, 0.12, 0.42] },
+  },
+  fold_arms: {
+    bodyY: 0.02, torsoLean: -0.07, torsoTwist: 0, headNod: 0.02, headTilt: 0.05, headYaw: 0,
+    lShoulder: [-0.6, 0, -0.3], lElbow: -1.5, rShoulder: [-0.6, 0, 0.3], rElbow: -1.5,
+    fold: 1, // elbows out, forearms across the chest (placed in update())
+  },
+  // Wiping the corner of an eye with the right hand
+  wipe_eye: {
+    bodyY: 0, torsoLean: 0.07, torsoTwist: 0, headNod: 0.2, headTilt: 0.1, headYaw: 0,
+    lShoulder: [-0.2, 0, -0.2], lElbow: -1.0, rShoulder: [-1.4, 0, 0.2], rElbow: -1.6,
+    headHand: [0.2, 0.0, 0.46],
+  },
+  // The ring hand (left) held up in front to admire it
+  admire_ring: {
+    bodyY: 0.02, torsoLean: -0.06, torsoTwist: -0.05, headNod: 0.06, headTilt: 0.14, headYaw: 0,
+    lShoulder: [-1.15, 0, -0.5], lElbow: -1.0, rShoulder: [0.35, 0, 0.75], rElbow: -1.5,
+  },
+  // Tugging at the ring on the left hand with the right one
+  tug_ring: {
+    bodyY: 0, torsoLean: 0.1, torsoTwist: 0, headNod: 0.14, headTilt: 0.06, headYaw: 0,
+    lShoulder: [-0.6, 0, -0.2], lElbow: -1.3, rShoulder: [-0.6, 0, 0.2], rElbow: -1.3,
+    hands: { l: [-0.07, 0.36, 0.42], r: [0.06, 0.47, 0.42] },
+  },
+  // Dusting down the front of a dress
+  brush_dress: {
+    bodyY: 0.01, torsoLean: 0.04, torsoTwist: 0, headNod: 0.06, headTilt: 0.05, headYaw: 0,
+    lShoulder: [-0.4, 0, -0.2], lElbow: -0.7, rShoulder: [-0.4, 0, 0.2], rElbow: -0.7,
+    hands: { r: [0.13, 0.14, 0.27], l: [-0.13, 0.14, 0.27] },
+  },
+  // Flapping both hands: come on, quick!
+  hurry: {
+    bodyY: 0.03, torsoLean: 0.08, torsoTwist: 0, headNod: -0.02, headTilt: 0, headYaw: 0,
+    lShoulder: [-0.85, 0, -0.45], lElbow: -1.2, rShoulder: [-0.85, 0, 0.45], rElbow: -1.2,
+  },
+  // Both hands at the cheeks, overcome
+  gasp: {
+    bodyY: 0.02, torsoLean: -0.05, torsoTwist: 0, headNod: -0.02, headTilt: 0.06, headYaw: 0,
+    lShoulder: [-1.2, 0, -0.3], lElbow: -1.8, rShoulder: [-1.2, 0, 0.3], rElbow: -1.8,
+    hands: { r: [0.23, 0.62, 0.36], l: [-0.23, 0.62, 0.36] },
+  },
+  // Leaning back with all one's weight, both arms out in front (hands placed by `grab`)
+  tug_back: {
+    bodyY: 0, torsoLean: -0.3, torsoTwist: 0, headNod: 0.12, headTilt: 0, headYaw: 0,
+    lShoulder: [-1.2, 0, 0.1], lElbow: -0.25, rShoulder: [-1.2, 0, -0.1], rElbow: -0.25,
+  },
+  cheer_glass: {
+    bodyY: 0.03, torsoLean: -0.05, torsoTwist: 0.05, headNod: -0.1, headTilt: 0.06, headYaw: 0,
+    lShoulder: [-0.3, 0, -0.35], lElbow: -1.2, rShoulder: [-0.35, 0, 2.35], rElbow: -0.35,
+  },
+  kneel_offer: {
+    ...KNEEL, torsoLean: 0.04, headNod: -0.05,
+    lShoulder: [-0.35, 0, -0.3], lElbow: -0.7, rShoulder: [-1.35, 0, 0.12], rElbow: -0.3,
+  },
+  kneel_read: {
+    ...KNEEL, torsoLean: 0.05, headNod: 0.06,
+    lShoulder: [-1.15, 0, -0.42], lElbow: -1.35, rShoulder: [-0.95, 0, 0.3], rElbow: -0.75,
+  },
+  // Left hand holds the phone up to read or to look at a photo, the ring box waits low in the right one
+  kneel_phone: {
+    ...KNEEL, torsoLean: 0.05, headNod: 0.02,
+    lShoulder: [-0.9, 0, -0.3], lElbow: -1.3, rShoulder: [-0.6, 0, 0.2], rElbow: -0.9,
+    hands: { l: [-0.34, 0.2, 0.44], r: [0.24, 0.08, 0.4] },
+  },
+  // The ring box raised next to the phone
+  kneel_vow: {
+    ...KNEEL, torsoLean: 0.02, headNod: 0.0,
+    lShoulder: [-0.9, 0, -0.3], lElbow: -1.3, rShoulder: [-1.1, 0, 0.1], rElbow: -0.9,
+    hands: { l: [-0.34, 0.2, 0.44], r: [0.12, 0.22, 0.52] },
+  },
+  // Head down over empty shoulders: a long breath out
+  kneel_slump: {
+    ...KNEEL, torsoLean: 0.14, headNod: 0.05,
+    lShoulder: [-0.25, 0, -0.12], lElbow: -0.35, rShoulder: [-0.6, 0, 0.2], rElbow: -0.7,
+    hands: { r: [0.22, 0.04, 0.4] },
+  },
+  kneel_sincere: {
+    ...KNEEL, torsoLean: 0.03, headNod: -0.04,
+    lShoulder: [-0.75, 0, -0.35], lElbow: -1.35, rShoulder: [-0.45, 0.5, 0.05], rElbow: -2.0,
+  },
+  kneel_wide: {
+    ...KNEEL, torsoLean: -0.1, headNod: -0.1,
+    lShoulder: [-0.55, 0, -1.6], lElbow: -0.15, rShoulder: [-0.55, 0, 1.6], rElbow: -0.15,
+  },
+  kneel_rest: {
+    ...KNEEL, torsoLean: 0.06, headNod: 0.02,
+    lShoulder: [-0.45, 0, -0.2], lElbow: -0.8, rShoulder: [-0.45, 0, 0.2], rElbow: -0.8,
+  },
+  // Open hand held out: give it here
+  palm_out: {
+    bodyY: 0, torsoLean: 0.06, torsoTwist: 0.05, headNod: 0, headTilt: 0.06, headYaw: 0,
+    lShoulder: [0.1, 0, -0.16], lElbow: -0.3, rShoulder: [-1.05, 0, 0.15], rElbow: -0.45,
   },
   // Seated, reaching out to hold someone's hand
   sit_reach: {
@@ -857,7 +970,111 @@ const LOOKS = {
     height: 1.06,
     tempo: 0.7,
   },
+  // Theo (S08): short, round and nervous. A white dinner jacket one size too small, crooked bow tie.
+  theo: {
+    build: { leg: -0.16, torso: [1.42, 1.0, 1.42], head: 1.06, limb: 1.32, armOut: 0.24 },
+    face: { head: [1.1, 0.93, 0.95], jaw: -0.1, eyeSize: 1.0, eyeGap: 0.145, eyeY: 0.035, browThick: 0.026, browLen: 0.1, browTilt: -0.12, browY: 0.185, nose: 'button', mouthWidth: 0.9 },
+    skin: 0xf0bf95,
+    noseColor: 0xe79f78,
+    top: 0xfdfaf3,
+    topDark: 0x1f2233,
+    pants: 0x1f2233,
+    shoes: 0x111111,
+    hands: 0xf0bf95,
+    hair: 0x3a2116,
+    brow: 0x2f1a11,
+    outfit: 'tux',
+    hairStyle: 'parted',
+    glasses: true,
+    glassesColor: 0x1e2a5a,
+    party: true,
+    knees: true,
+    pales: true,
+    restLid: 0.04,
+    blush: 0.75,
+    phase: 0.9,
+    blinkPhase: 1.3,
+    height: 0.95,
+    tempo: 1.15,
+  },
+  // Rosa (S08), Mia's grandmother from Rome: tall, broad, short silver hair, leopard dress, red lips.
+  rosa: {
+    build: { leg: 0.02, torso: [1.24, 1.08, 1.18], head: 1.0, limb: 1.16, armOut: 0.12 },
+    face: { head: [0.98, 1.0, 0.93], jaw: -0.02, eyeSize: 1.0, eyeGap: 0.135, eyeY: 0.04, browShape: 'arch', browThick: 0.017, browLen: 0.12, browTilt: 0.1, browY: 0.165, nose: 'button', mouthWidth: 1.0, mole: [0.13, -0.15] },
+    skin: 0xf3cba9,
+    noseColor: 0xe9b18d,
+    top: 0xeab052,
+    topDark: 0x3a2012,
+    pants: 0x2b2330,
+    shoes: 0xdc2626,
+    hands: 0xf3cba9,
+    hair: 0xe3e7ef,
+    brow: 0x5b5260,
+    iris: 0x4aa8e0,
+    lips: 0xd01f3c,
+    outfit: 'leopard',
+    hairStyle: 'pixie',
+    daisies: 1.3,
+    lashes: true,
+    party: true,
+    restLid: 0.26,
+    blush: 0.45,
+    phase: 2.2,
+    blinkPhase: 0.7,
+    height: 1.1,
+    tempo: 0.75,
+  },
+  // Mia (S08): tall and slim, straight platinum hair in one thick braid, ice blue eyes, red dress.
+  mia_party: {
+    build: { leg: 0.13, arm: 0.315, torso: [0.84, 1.02, 0.86], head: 0.95, limb: 0.84 },
+    face: { head: [0.93, 1.02, 0.92], jaw: 0.16, eyeSize: 1.24, eyeGap: 0.135, eyeY: 0.03, browShape: 'arch', browThick: 0.013, browLen: 0.095, browY: 0.142, browTilt: -0.05, nose: 'line', mouthWidth: 0.85 },
+    skin: 0xfde6d8,
+    top: 0xd21f45,
+    topDark: 0x9b1230,
+    pants: 0xfde6d8,
+    shoes: 0xe5e7eb,
+    hands: 0xfde6d8,
+    hair: 0xfbecbb,
+    brow: 0xc9a35a,
+    iris: 0x4aa8e0,
+    lips: 0xe0416a,
+    outfit: 'gown',
+    hairStyle: 'braid',
+    daisies: 1.1,
+    lashes: true,
+    party: true,
+    restLid: -0.2,
+    blush: 0.6,
+    phase: 3.4,
+    blinkPhase: 1.9,
+    height: 1.03,
+  },
 };
+
+// Guests of the rooftop party (S08): plain summer clothes and paper hats
+Object.assign(LOOKS, {
+  guest_ravi: {
+    face: { head: [0.98, 1.0, 0.92], jaw: 0.06, eyeSize: 1.02, browThick: 0.028, browLen: 0.12, nose: 'button', mouthWidth: 1.1 },
+    skin: 0xb97a4e, noseColor: 0xa3683f, top: 0x22c1c3, topDark: 0x0e7f86, pants: 0xf1e3c6, shoes: 0x7c4a21, hands: 0xb97a4e,
+    hair: 0x17110e, brow: 0x17110e, outfit: 'tee', hairStyle: 'quiff', partyHat: 0xfacc15, restLid: 0.1, blush: 0.3, phase: 0.4, blinkPhase: 0.9, height: 1.04,
+  },
+  guest_june: {
+    face: { head: [0.98, 0.98, 0.92], jaw: 0.1, eyeShape: 'almond', eyeSize: 1.08, eyeGap: 0.13, browShape: 'arch', browThick: 0.015, browLen: 0.1, nose: 'dot', mouthWidth: 0.9 },
+    skin: 0xf9dcc0, top: 0x8b5cf6, topDark: 0x6d28d9, pants: 0x312e81, shoes: 0xf8fafc, hands: 0xf9dcc0, blouse: 0xfef9c3,
+    hair: 0x1c1826, brow: 0x1c1826, outfit: 'blazer', hairStyle: 'bob', lashes: true, partyHat: 0x38bdf8, restLid: 0.1, blush: 0.45, phase: 1.9, blinkPhase: 2.2, height: 0.93,
+  },
+  guest_walt: {
+    build: { torso: [1.3, 1.0, 1.25], limb: 1.15, armOut: 0.14 },
+    face: { head: [1.04, 0.96, 0.93], jaw: -0.06, eyeSize: 0.96, browThick: 0.03, browLen: 0.12, nose: 'button', mouthWidth: 1.0 },
+    skin: 0xf4c3a0, noseColor: 0xe59a80, top: 0xf97316, topDark: 0xc2410c, pants: 0x475569, shoes: 0x27272a, hands: 0xf4c3a0,
+    hair: 0xd1d5db, brow: 0x9ca3af, outfit: 'tee', hairStyle: 'bald', mustache: true, partyHat: 0x4ade80, restLid: 0.16, blush: 0.6, phase: 2.8, blinkPhase: 1.5, height: 0.98,
+  },
+  guest_kemi: {
+    face: { head: [0.97, 1.0, 0.92], jaw: 0.08, eyeSize: 1.12, browShape: 'arch', browThick: 0.017, browLen: 0.11, nose: 'button', mouthWidth: 1.1 },
+    skin: 0x8a5536, noseColor: 0x784730, top: 0xfde047, topDark: 0xca8a04, pants: 0xfde047, shoes: 0xf8fafc, hands: 0x8a5536,
+    hair: 0x1a120e, brow: 0x1a120e, outfit: 'tee', hairStyle: 'ponytail', scrunchie: 0xf43f5e, earrings: 0xfacc15, lashes: true, partyHat: 0xf43f5e, restLid: 0.06, blush: 0.4, phase: 3.6, blinkPhase: 0.3, height: 1.0,
+  },
+});
 
 export const LOOK_IDS = Object.keys(LOOKS);
 
@@ -894,9 +1111,20 @@ export function createStickman({ look: lookId, role } = {}) {
             ctx.fill();
           }
         }, { repeat: [5, 4] }) })
-      : null;
+      : look.outfit === 'leopard'
+        ? toonMat(0xffffff, { map: leopardTexture([1, 1]) })
+        : null;
   const cloth = (m) => {
     if (starMat) m.material = starMat;
+    if (look.outfit === 'leopard') {
+      // spots of one size on every part: wrap the print by position, 0.42 m a tile
+      const p = m.geometry.attributes.position;
+      const uv = m.geometry.attributes.uv;
+      m.geometry.computeBoundingBox();
+      const b = m.geometry.boundingBox;
+      const around = Math.max(1, Math.round((Math.PI * (b.max.x - b.min.x)) / 0.42));
+      for (let i = 0; i < p.count; i++) uv.setXY(i, uv.getX(i) * around, p.getY(i) / 0.42);
+    }
     return m;
   };
   // Black and white bands along a limb from y0 down to y1 (the burglar shirt and socks)
@@ -916,8 +1144,8 @@ export function createStickman({ look: lookId, role } = {}) {
   // Legs + shoes (each leg on a hip pivot so it can swing while walking)
   const legs = [];
   const knees = []; // { shin, foot } where the leg bends (`rig`), else null
-  const THIGH = 0.29 + B.leg;
-  const SHIN = 0.42;
+  const THIGH = look.knees ? (0.71 + B.leg) * 0.49 : 0.29 + B.leg;
+  const SHIN = look.knees ? (0.71 + B.leg) * 0.51 : 0.42;
   for (const side of [-1, 1]) {
     let knee = null;
     const legPivot = new THREE.Group();
@@ -938,8 +1166,19 @@ export function createStickman({ look: lookId, role } = {}) {
       cuff.position.y = THIGH - L * 0.6 - 0.05;
       shin.add(cuff);
       bands(shin, 0.045, THIGH - L * 0.6 - 0.06, THIGH - 0.7 - B.leg, 5);
+    } else if (look.knees) {
+      // trousers that bend at the knee (poses with `kneeL` / `kneeR`)
+      const shin = new THREE.Group();
+      shin.position.y = -THIGH;
+      const foot = new THREE.Group();
+      foot.position.y = -SHIN;
+      shin.add(foot);
+      knee = { shin, foot };
+      legPivot.add(limb(0.062 * B.limb, THIGH, look.pants), shin);
+      shin.add(limb(0.0615 * B.limb, SHIN - 0.1, look.pants));
     } else {
-      legPivot.add(cloth(limb(0.062 * B.limb, 0.62 + B.leg, look.pants)));
+      const leg = limb(0.062 * B.limb, 0.62 + B.leg, look.pants);
+      legPivot.add(look.outfit === 'pajama' ? cloth(leg) : leg);
     }
     const shoeGeo = new THREE.SphereGeometry(0.1, 18, 12);
     shoeGeo.scale(1.0, 0.62, 1.5);
@@ -1107,6 +1346,109 @@ export function createStickman({ look: lookId, role } = {}) {
       const b = inked(new THREE.SphereGeometry(0.022, 10, 8).scale(1, 1, 0.5), 0xfacc15, { outline: 0.002, shadow: false });
       b.position.set(0.032, by, 0.166);
       torsoPivot.add(b);
+    }
+  } else if (look.outfit === 'tux') {
+    // White dinner jacket that will not close: black satin lapels, a belly, one button under strain
+    const belly = inked(new THREE.SphereGeometry(0.235, 28, 20).scale(1.02, 0.95, 0.96), look.top, { outline: 0.005 });
+    belly.position.set(0, 0.17, 0.015);
+    torsoPivot.add(belly);
+    const front = (a, y, lift = 0) => {
+      // a point on the front of jacket and belly, `a` radians round from the middle
+      const onBelly = Math.abs(y - 0.17) < 0.21 ? 0.232 * Math.sqrt(1 - ((y - 0.17) / 0.223) ** 2) + 0.012 : 0;
+      const r = Math.max(onBelly, 0.166) + lift;
+      return [Math.sin(a) * r * 1.03, y, Math.cos(a) * r];
+    };
+    const patch = (pts, color, lift) => {
+      // pts: [angle, y] outline of a piece of cloth lying on the front, left to right pairs per row
+      const pos = [];
+      const idx = [];
+      pts.forEach(([a0, a1, y]) => { for (let i = 0; i <= 8; i++) pos.push(...front(a0 + ((a1 - a0) * i) / 8, y, lift)); });
+      for (let r = 0; r < pts.length - 1; r++) for (let i = 0; i < 8; i++) { const k = r * 9 + i; idx.push(k, k + 9, k + 1, k + 1, k + 9, k + 10); }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(new Array((pos.length / 3) * 2).fill(0), 2));
+      geo.setIndex(idx);
+      geo.computeVertexNormals();
+      const m = new THREE.Mesh(geo, toonMat(color, { side: THREE.DoubleSide }));
+      m.receiveShadow = true;
+      return m;
+    };
+    const rows = (f) => [0.6, 0.54, 0.48, 0.42, 0.36, 0.31, 0.27].map((y, i) => f(1 - i / 6, y));
+    // pale blue shirt in the V, and again where the jacket gives up below the button
+    torsoPivot.add(patch(rows((k, y) => [-0.62 * k - 0.02, 0.62 * k + 0.02, y]), 0xbfdcff, 0.006));
+    torsoPivot.add(patch([0.2, 0.15, 0.1, 0.05, 0.0, -0.03].map((y, i) => [-0.03 - i * 0.075, 0.03 + i * 0.075, y]), 0xbfdcff, 0.006));
+    for (const s of [-1, 1]) torsoPivot.add(patch(rows((k, y) => { const a = 0.62 * k + 0.02; const b = a + 0.1 + 0.28 * Math.sin(Math.PI * Math.min(1, k * 1.15)); return s > 0 ? [a, b, y] : [-b, -a, y]; }), look.topDark, 0.011));
+    const btn = inked(new THREE.SphereGeometry(0.024, 12, 10).scale(1, 1, 0.5), look.topDark, { outline: 0.002, shadow: false });
+    btn.position.set(...front(0, 0.235, 0.012));
+    torsoPivot.add(btn);
+    for (const s of [-1, 1]) {
+      for (const [dy, rz] of [[0.02, 0.35], [-0.02, -0.35]]) {
+        const crease = new THREE.Mesh(new THREE.CapsuleGeometry(0.0045, 0.06, 3, 6).rotateZ(Math.PI / 2), flatMat(0xb8b2a6));
+        crease.position.set(...front(s * 0.3, 0.235 + dy, 0.006));
+        crease.rotation.set(0, s * 0.3, s * rz);
+        torsoPivot.add(crease);
+      }
+    }
+    const bow = new THREE.Group();
+    bow.position.set(0.012, 0.585, 0.19);
+    bow.rotation.set(-0.15, 0, 0.3); // he tied it in the taxi
+    for (const s of [-1, 1]) {
+      const wing = inked(new THREE.ConeGeometry(0.052, 0.09, 12).rotateZ((s * Math.PI) / 2).scale(1, 1, 0.5), 0x1f2233, { outline: 0.003, shadow: false });
+      wing.position.x = s * 0.045;
+      bow.add(wing);
+    }
+    bow.add(inked(new THREE.SphereGeometry(0.022, 10, 8), 0x1f2233, { outline: 0.002, shadow: false }));
+    torsoPivot.add(bow);
+    const flower = inked(new THREE.SphereGeometry(0.03, 12, 10).scale(1, 1, 0.7), 0xf43f5e, { outline: 0.003, shadow: false });
+    flower.position.set(...front(-0.72, 0.45, 0.028));
+    torsoPivot.add(flower);
+  } else if (look.outfit === 'leopard' || look.outfit === 'gown') {
+    // A dress: fitted top, flared skirt to the knee, belt; Rosa's is leopard, Mia's plain with a wide neckline
+    const leo = look.outfit === 'leopard';
+    const prof = leo
+      ? [[0.2, 0.16], [0.225, 0.08], [0.25, -0.02], [0.275, -0.14], [0.3, -0.27]]
+      : [[0.185, 0.17], [0.22, 0.08], [0.275, -0.04], [0.33, -0.17], [0.375, -0.3]];
+    const skirt = inked(new THREE.LatheGeometry(new THREE.SplineCurve(prof.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(20).reverse(), 40), look.top, { outline: 0.005, matOpts: { side: THREE.DoubleSide } });
+    if (!leo) {
+      // soft folds
+      const p = skirt.geometry.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        const k = clamp01((0.12 - p.getY(i)) / 0.42);
+        const f = 1 + 0.07 * k * Math.sin(Math.atan2(p.getZ(i), p.getX(i)) * 9);
+        p.setX(i, p.getX(i) * f);
+        p.setZ(i, p.getZ(i) * f);
+      }
+      skirt.geometry.computeVertexNormals();
+    }
+    if (leo) skirt.material = toonMat(0xffffff, { map: leopardTexture([5, 1.6]), side: THREE.DoubleSide });
+    skirt.scale.z = 0.9;
+    const belt = inked(new THREE.TorusGeometry(leo ? 0.203 : 0.196, 0.022, 8, 36).rotateX(Math.PI / 2).scale(1.03, 1.3, 0.86), leo ? 0x2b1a12 : look.topDark, { outline: 0.003, shadow: false });
+    belt.position.y = 0.19;
+    torsoPivot.add(skirt, belt);
+    const neck = new THREE.Mesh(new THREE.SphereGeometry(0.2, 28, 12, 0, Math.PI * 2, 0, leo ? 1.02 : 1.36), toonMat(look.skin));
+    neck.scale.set(1.075, 1.02, 0.86);
+    neck.position.y = 0.482;
+    neck.receiveShadow = true;
+    torsoPivot.add(neck);
+    if (!leo) {
+      for (const s of [-1, 1]) {
+        const strap = inked(new THREE.TorusGeometry(0.135, 0.017, 8, 24, Math.PI), look.top, { outline: 0.003, shadow: false });
+        strap.position.set(s * 0.125, 0.5, 0);
+        strap.rotation.y = Math.PI / 2;
+        strap.scale.set(1.12, 1.28, 1);
+        torsoPivot.add(strap);
+      }
+    }
+    if (leo) {
+      const buckle = inked(new THREE.TorusGeometry(0.036, 0.011, 8, 20), 0xf5c542, { outline: 0.002, shadow: false });
+      buckle.position.set(0, 0.19, 0.2);
+      torsoPivot.add(buckle);
+      for (let i = 0; i < 13; i++) {
+        const a = -1.15 + (i / 12) * 2.3;
+        const b = inked(new THREE.SphereGeometry(0.021, 10, 8), 0xf5c542, { outline: 0.002, shadow: false });
+        b.position.set(Math.sin(a) * 0.155, 0.575 - Math.cos(a) * 0.05, Math.cos(a) * 0.15 + 0.03);
+        torsoPivot.add(b);
+      }
     }
   } else if (look.outfit === 'tee') {
     // Plain T-shirt: a round collar
@@ -1366,9 +1708,26 @@ export function createStickman({ look: lookId, role } = {}) {
     const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.05, 18, 16), inkMat);
     pupil.scale.set(EYE_BASE[0], EYE_BASE[1], 0.45);
     g.add(pupil);
+    if (look.iris) {
+      // coloured iris inside the dark eye
+      const iris = new THREE.Mesh(new THREE.SphereGeometry(0.038, 18, 14), flatMat(look.iris));
+      iris.position.z = 0.02;
+      const core = new THREE.Mesh(new THREE.SphereGeometry(0.019, 14, 12), inkMat);
+      core.position.z = 0.046;
+      pupil.add(iris, core);
+    }
     const shine = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 8), flatMat(0xffffff));
     shine.position.set(0.012, 0.024, 0.022);
     g.add(shine);
+    // emotion `moved`: a second catchlight and a tear standing on the lower lid
+    const wet = new THREE.Group();
+    const spark = new THREE.Mesh(new THREE.SphereGeometry(0.009, 8, 8), flatMat(0xffffff));
+    spark.position.set(-0.014, -0.018, 0.024);
+    const drop = new THREE.Mesh(new THREE.SphereGeometry(0.02, 12, 10).scale(1.5, 0.62, 0.5), flatMat(0xbfe9ff));
+    drop.position.set(0, -0.058, 0.014);
+    wet.add(spark, drop);
+    wet.visible = false;
+    g.add(wet);
     const lid = new THREE.Group();
     const lidSkin = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), skinMat);
     lidSkin.scale.set(1.15, 1.3, 0.62);
@@ -1382,7 +1741,7 @@ export function createStickman({ look: lookId, role } = {}) {
     lid.add(lidLine);
     lid.position.z = 0.006;
     g.add(lid);
-    return { g, pupil, shine, lid };
+    return { g, pupil, shine, lid, wet };
   };
   const eyeL = makeEye(-F.eyeGap);
   const eyeR = makeEye(F.eyeGap);
@@ -1428,7 +1787,8 @@ export function createStickman({ look: lookId, role } = {}) {
   mouth.rotation.x = -Math.asin(clamp01(Math.abs(mouthY) / HEAD_R)) * Math.sign(mouthY) * 0.9;
   headPivot.add(mouth);
 
-  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.015, 8, 20, Math.PI), inkMat);
+  const lipMat = look.lips ? flatMat(look.lips) : inkMat;
+  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.07, look.lips ? 0.019 : 0.015, 8, 20, Math.PI), lipMat);
   smile.rotation.z = Math.PI;
   smile.position.y = 0.035;
   mouth.add(smile);
@@ -1437,7 +1797,12 @@ export function createStickman({ look: lookId, role } = {}) {
   const openGeo = new THREE.SphereGeometry(0.06, 18, 14);
   openGeo.scale(1.2, 1, 0.4);
   const openMesh = new THREE.Mesh(openGeo, flatMat(0x4a1010));
-  addOutline(openMesh, 0.004);
+  if (look.lips) {
+    // red lips all round, of one piece with the mouth at any distance
+    const lipRing = new THREE.Mesh(new THREE.SphereGeometry(0.06, 22, 14).scale(1.52, 1.34, 0.36), lipMat);
+    lipRing.position.z = -0.004;
+    openMouth.add(lipRing);
+  } else addOutline(openMesh, 0.004);
   const tongue = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 10), flatMat(0xe86a6a));
   tongue.scale.set(1.3, 0.7, 0.4);
   tongue.position.set(0, -0.03, 0.012);
@@ -1445,7 +1810,7 @@ export function createStickman({ look: lookId, role } = {}) {
   openMouth.visible = false;
   mouth.add(openMouth);
 
-  const flatMouth = new THREE.Mesh(new THREE.CapsuleGeometry(0.014, 0.1, 4, 8).rotateZ(Math.PI / 2), inkMat);
+  const flatMouth = new THREE.Mesh(new THREE.CapsuleGeometry(look.lips ? 0.019 : 0.014, 0.1, 4, 8).rotateZ(Math.PI / 2), lipMat);
   flatMouth.visible = false;
   mouth.add(flatMouth);
 
@@ -1517,6 +1882,9 @@ export function createStickman({ look: lookId, role } = {}) {
     l.rotation.z = rz;
     shock.add(l);
   }
+  // clear of tall hair; nobody needs them over a paper hat
+  if (look.party && look.hairStyle !== 'parted') shock.position.y = 0.13;
+  if (look.partyHat) shock.clear();
   shock.visible = false;
   headPivot.add(shock);
 
@@ -1544,6 +1912,7 @@ export function createStickman({ look: lookId, role } = {}) {
   };
 
   let ponytail = null;
+  let braid = null;
   const hairTufts = []; // stick-out bits that a beanie pulled over the head hides
   if (look.hairStyle === 'quiff') {
     // Short back and sides, volume on top, side-swept "comma" fringe (K-drama lead)
@@ -1868,6 +2237,110 @@ export function createStickman({ look: lookId, role } = {}) {
       headPivot.add(hoop);
     }
   }
+  if (look.hairStyle === 'parted') {
+    // Neat for once: a parting and two combed waves, one hair standing up at the back
+    hairCap(0.27, 1.035);
+    hairBack(1.72, 1.045, 1.0);
+    for (const [x, y, rz, len, r] of [[0.12, 0.315, 1.2, 0.3, 0.074], [0.3, 0.225, 0.78, 0.13, 0.058], [-0.23, 0.275, -0.95, 0.15, 0.062]]) {
+      const w = inked(new THREE.CapsuleGeometry(r, len, 6, 14).scale(1, 1, 0.72), look.hair, { outline: 0.005, shadow: false });
+      w.position.set(...onFace(x, y, 0.0));
+      w.rotation.set(-0.35, faceYaw(x) * 0.6, rz);
+      headPivot.add(w);
+    }
+    const sprout = inked(new THREE.TorusGeometry(0.075, 0.013, 6, 14, Math.PI * 0.75), look.hair, { outline: 0.003, shadow: false });
+    sprout.position.set(-0.02, HEAD_Y + HEAD_R * HEAD_SCALE.y + 0.0, -0.16);
+    sprout.rotation.set(0.1, Math.PI / 2, 0.2);
+    headPivot.add(sprout);
+  }
+  if (look.hairStyle === 'pixie') {
+    // Short silver hair, blow-dried up and over to one side
+    hairCap(0.235, 1.045);
+    hairBack(1.85, 1.06, 1.03);
+    for (const [x, y, rz, len, r, lift] of [[-0.27, 0.27, -0.75, 0.16, 0.08, 0.0], [-0.14, 0.33, -1.05, 0.2, 0.09, 0.015], [0.02, 0.37, -1.2, 0.22, 0.095, 0.02], [0.18, 0.34, -1.0, 0.2, 0.088, 0.015], [0.31, 0.23, -0.55, 0.16, 0.074, 0.0]]) {
+      const w = inked(new THREE.CapsuleGeometry(r, len, 6, 14).scale(1, 1, 0.85), look.hair, { outline: 0.005, shadow: false });
+      w.position.set(...onFace(x, y, lift));
+      w.rotation.set(-0.3, faceYaw(x) * 0.6, rz);
+      headPivot.add(w);
+    }
+    for (const [x, y, z, r] of [[-0.12, 0.47, -0.05, 0.16], [0.1, 0.48, -0.03, 0.17], [0.0, 0.44, -0.22, 0.17], [0.26, 0.36, -0.1, 0.14], [-0.27, 0.35, -0.1, 0.13]]) {
+      const m = inked(new THREE.SphereGeometry(r, 18, 14).scale(1.1, 0.7, 1.1), look.hair, { outline: 0.005, shadow: false });
+      m.position.set(x, HEAD_Y + y * HEAD_SCALE.y, z);
+      headPivot.add(m);
+    }
+  }
+  if (look.hairStyle === 'braid') {
+    // Straight platinum hair: a centre parting, long locks framing the face, one thick braid over the shoulder
+    hairCap(0.3, 1.075);
+    hairBack(1.98, 1.085, 1.0);
+    const fr = HEAD_R * 1.075;
+    const line = new THREE.Color(look.hair).multiplyScalar(0.74).getHex();
+    const onHair = (a, th, r = fr) => new THREE.Vector3(Math.sin(th) * Math.sin(a) * r * HEAD_SCALE.x, HEAD_Y + Math.cos(th) * r * HEAD_SCALE.y, Math.sin(th) * Math.cos(a) * r * HEAD_SCALE.z);
+    const lockOf = (pts, r0, r1, flat) => {
+      // a flat lock of hair along a curve on the head, tapering from r0 to r1
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const [n, m] = [26, 12];
+      const geo = new THREE.TubeGeometry(curve, n, 1, m, false);
+      const pos = geo.attributes.position;
+      const c = new THREE.Vector3(0, HEAD_Y, 0);
+      const q = new THREE.Vector3();
+      const out = new THREE.Vector3();
+      for (let i = 0; i <= n; i++) {
+        const u = i / n;
+        const at = curve.getPointAt(u);
+        const r = (r0 + (r1 - r0) * u) * Math.min(1, 0.25 + u * 6) * Math.sqrt(Math.max(0.02, Math.min(1, (1 - u) * 5)));
+        out.copy(at).sub(c).normalize();
+        for (let j = 0; j <= m; j++) {
+          const k = i * (m + 1) + j;
+          q.fromBufferAttribute(pos, k).sub(at);
+          const d = q.dot(out);
+          q.addScaledVector(out, d * (flat - 1)).multiplyScalar(r).add(at);
+          pos.setXYZ(k, q.x, q.y, q.z);
+        }
+      }
+      geo.computeVertexNormals();
+      const m2 = inked(geo, look.hair, { outline: 0.005, shadow: false });
+      headPivot.add(m2);
+    };
+    for (const s of [-1, 1]) {
+      lockOf([onHair(s * 0.02, 0.34), onHair(s * 0.42, 0.7, fr * 1.01), onHair(s * 0.95, 1.02, fr * 1.02), onHair(s * 1.24, 1.4, fr * 1.01), onHair(s * 1.3, 1.78, fr * 0.99)], 0.115, 0.05, 0.42);
+      lockOf([onHair(s * 0.2, 0.3), onHair(s * 0.85, 0.8, fr * 1.01), onHair(s * 1.35, 1.25, fr * 1.01), onHair(s * 1.55, 1.6), onHair(s * 1.62, 1.95, fr * 0.98)], 0.13, 0.08, 0.42);
+    }
+    for (const [a0, a1, t0, t1] of [[2.5, 2.8, 0.3, 1.95], [-2.4, -2.6, 0.3, 1.95], [3.1, 3.2, 0.3, 2.0], [1.9, 2.1, 0.4, 1.9], [-1.9, -2.0, 0.4, 1.9]]) {
+      const pts = [];
+      for (let i = 0; i <= 8; i++) pts.push(onHair(a0 + ((a1 - a0) * i) / 8, t0 + ((t1 - t0) * i) / 8, HEAD_R * 1.1));
+      headPivot.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.006, 5, false), flatMat(line)));
+    }
+    braid = new THREE.Group();
+    braid.position.set(-0.32, HEAD_Y - 0.2, 0.02);
+    headPivot.add(braid);
+    const n = 8;
+    for (let i = 0; i < n; i++) {
+      const u = i / (n - 1);
+      const s = 1 - 0.38 * u;
+      const y = -0.05 - i * 0.082;
+      const z = 0.05 + 0.21 * Math.sin(Math.min(1, u * 1.5) * Math.PI * 0.5);
+      for (const k of [-1, 1]) {
+        const b = inked(new THREE.SphereGeometry(0.066 * s, 14, 10).scale(0.95, 1.12, 0.9), look.hair, { outline: 0.004 });
+        b.position.set(0.17 * u + k * 0.036 * s, y + (k > 0 ? 0.03 : 0), z);
+        b.rotation.z = k * 0.6;
+        braid.add(b);
+      }
+    }
+    const tie = inked(new THREE.TorusGeometry(0.034, 0.017, 8, 16).rotateX(Math.PI / 2), look.top, { outline: 0.003, shadow: false });
+    tie.position.set(0.17, -0.69, 0.26);
+    const tuft = inked(new THREE.ConeGeometry(0.05, 0.13, 12), look.hair, { outline: 0.004 });
+    tuft.position.set(0.17, -0.75, 0.26);
+    braid.add(tie, tuft);
+  }
+  if (look.daisies) {
+    for (const side of [-1, 1]) {
+      const d = daisyEarring(look.daisies);
+      const out = look.hairStyle === 'braid' ? 0.03 : 0.012;
+      d.position.set(side * (HEAD_R * 0.99 * HEAD_SCALE.x + out), HEAD_Y - 0.16, out > 0.02 ? 0.16 : 0.1);
+      d.rotation.y = side * 0.75;
+      headPivot.add(d);
+    }
+  }
   if (look.hairStyle === 'bun') {
     hairCap(0.25, 1.04);
     hairBack(1.9, 1.05, 1.0);
@@ -1889,6 +2362,13 @@ export function createStickman({ look: lookId, role } = {}) {
     headPivot.add(badge);
   }
 
+  if (look.partyHat) {
+    var paperHat = partyHat(look.partyHat);
+    paperHat.position.set(0.1, HEAD_Y + HEAD_R * HEAD_SCALE.y * 1.0 + 0.17, 0.02);
+    paperHat.rotation.z = -0.24;
+    headPivot.add(paperHat);
+  }
+
   // Sheet face mask (Korean skincare): white shell over the face; features stay on top
   const maskGeo = new THREE.SphereGeometry(HEAD_R * 1.006, 36, 24, Math.PI * 0.12, Math.PI * 0.76, Math.PI * 0.2, Math.PI * 0.55);
   maskGeo.scale(HEAD_SCALE.x, HEAD_SCALE.y, HEAD_SCALE.z);
@@ -1900,17 +2380,19 @@ export function createStickman({ look: lookId, role } = {}) {
   faceMask.visible = false;
   headPivot.add(faceMask);
 
+  const worn = new THREE.Group(); // the glasses, so they can come off (`glasses: false`)
+  headPivot.add(worn);
   if (look.glasses) {
     const frameGeo = new THREE.TorusGeometry(0.082, 0.012, 8, 26);
     for (const x of [-F.eyeGap, F.eyeGap]) {
       const f = new THREE.Mesh(frameGeo, look.glassesColor ? flatMat(look.glassesColor) : inkMat);
       f.position.set(...onFace(x, F.eyeY, 0.03));
       f.rotation.y = faceYaw(x);
-      headPivot.add(f);
+      worn.add(f);
     }
     const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.014, 0.014), look.glassesColor ? flatMat(look.glassesColor) : inkMat);
     bridge.position.set(...onFace(0, F.eyeY + 0.01, 0.045));
-    headPivot.add(bridge);
+    worn.add(bridge);
   }
 
   const skinShade = (k) => new THREE.Color(look.skin).multiplyScalar(k).getHex();
@@ -2048,12 +2530,13 @@ export function createStickman({ look: lookId, role } = {}) {
     const shoulder = new THREE.Group();
     shoulder.position.set(side * 0.2 * B.torso[0], 0.53 * B.torso[1], 0);
     torsoPivot.add(shoulder);
-    shoulder.add(cloth(limb(0.052 * (look.stripes ? 1.2 : B.limb), ARM, look.top)));
+    const sleeve = look.outfit === 'gown' ? look.skin : look.top;
+    shoulder.add(cloth(limb(0.052 * (look.stripes ? 1.2 : B.limb), ARM, sleeve)));
     const elbow = new THREE.Group();
     elbow.position.y = -ARM;
     shoulder.add(elbow);
     const fore = look.stripes ? ARM * 0.36 : ARM - 0.04;
-    elbow.add(cloth(limb(0.048 * (look.stripes ? 1.25 : B.limb), fore, look.top)));
+    elbow.add(cloth(limb(0.048 * (look.stripes ? 1.25 : B.limb), fore, sleeve)));
     if (look.outfit === 'santa') {
       const cr = look.stripes ? 0.062 : 0.05 * B.limb;
       const cuff = inked(new THREE.TorusGeometry(cr, 0.03, 8, 20).rotateX(Math.PI / 2), 0xffffff, { outline: 0.004, shadow: false });
@@ -2069,6 +2552,9 @@ export function createStickman({ look: lookId, role } = {}) {
   const _ikTo = new THREE.Vector3();
   const _ikFrom = new THREE.Vector3();
   const _ikQ = new THREE.Quaternion();
+  const _ikQ2 = new THREE.Quaternion();
+  const _ikQ3 = new THREE.Quaternion();
+  const _down = new THREE.Vector3(0, -1, 0);
   const armL = makeArm(-1);
   const armR = makeArm(1);
 
@@ -2356,6 +2842,21 @@ export function createStickman({ look: lookId, role } = {}) {
         heldL[k].scale.setScalar(1.35);
       }
     }
+    if (look.party) {
+      held.ring_box = ringBox(1.25);
+      held.ring = diamondRing(1.6);
+      held.ring_box_empty = ringBox(1.25, { empty: true });
+      held.photo_phone = photoPhone(1.35);
+      heldL.palm = notedPalm(look.skin);
+      heldL.palm.scale.setScalar(1.45);
+      heldL.glasses = looseGlasses(look.glassesColor || INK);
+      heldL.photo_phone = photoPhone(1.35);
+      var fingerRing = ringFinger(look.skin);
+      fingerRing.visible = false;
+      armL.hand.add(fingerRing);
+      held.bouquet = bouquet();
+      held.bouquet.scale.setScalar(1.35);
+    }
     heldL.cup_empty = takeCup();
     heldL.iced_cup = takeCup({ full: true });
     for (const item of Object.values(heldL)) {
@@ -2473,10 +2974,22 @@ export function createStickman({ look: lookId, role } = {}) {
     squash: [[0.6, 1], [0.64, 0.82], [0.72, 1.04], [0.8, 1]],
     nod: [[0, 0], [0.3, 0.1], [0.5, -0.15], [0.66, 0.08], [0.85, 0.08], [1, 0]],
   };
+  // `pale`: the blood leaves the face (a material of its own, the cached ones are shared)
+  let paleMat = null;
+  if (look.pales) {
+    const shared = toonMat(look.skin);
+    paleMat = shared.clone();
+    root.traverse((m) => {
+      if (m.isMesh && m.material === shared) m.material = paleMat;
+    });
+  }
+  const _skin = new THREE.Color(look.skin);
+  const _white = new THREE.Color(0xdfe9ea);
   const _qHand = new THREE.Quaternion();
   const _qRoot = new THREE.Quaternion();
   const _qTip = new THREE.Quaternion();
   const _xAxis = new THREE.Vector3(1, 0, 0);
+  const _yAxis = new THREE.Vector3(0, 1, 0);
   const _off = new THREE.Vector3();
   // Cups stay upright whatever the arm does; `tip` leans the cup toward the face (drinking)
   const keepUpright = (arm, item, tip = 0) => {
@@ -2586,6 +3099,12 @@ export function createStickman({ look: lookId, role } = {}) {
         mouthScale = 1.1;
         blush = 0.8;
         break;
+      case 'moved':
+        // Close to tears: inner brows up, wet shining eyes, a small smile
+        lidAmt = 0.04; eyeSX = 1.1; eyeSY = 1.14; browLZ = 0.3; browRZ = -0.3; browLY = browRY = 0.025;
+        mouthScale = 0.8;
+        blush = 0.85;
+        break;
       case 'blank':
         // Stunned, brain-empty stare
         lidAmt = 0; eyeSX = 0.7; eyeSY = 0.7; browLY = browRY = 0.05;
@@ -2604,6 +3123,8 @@ export function createStickman({ look: lookId, role } = {}) {
     for (const e of [eyeL, eyeR]) {
       e.pupil.scale.set(EYE_BASE[0] * eyeSX, EYE_BASE[1] * eyeSY, 0.45);
       e.shine.visible = eyeSY > 0.4;
+      e.wet.visible = emotion === 'moved' && eyeSY > 0.4;
+      e.wet.scale.setScalar(1 + 0.05 * Math.sin(t * 5));
       const a = clamp01(lidAmt);
       e.lid.visible = a > 0.03;
       // Lid slides down over the top of the pupil
@@ -2696,6 +3217,10 @@ export function createStickman({ look: lookId, role } = {}) {
     dress = null, // 0..1 progress of the next jacket going on (step by step), null = none
     hatDress = null, // 0..1 progress of the next hat going on
     sack = false, // loot sack over the right shoulder
+    glasses: glassesOn = true,
+    hat: hatOn = true, // paper party hat
+    pale = 0, // 0..1
+    ringOn = false, // wearing the ring on the left hand
     holdAge = 99, // seconds since the right hand took what it holds
     stash = null, // 0..1: putting what the right hand holds into an open sack
     beard = 0, // false beard: 0 on straight, 1 slipped off one ear, 2 gone
@@ -2777,6 +3302,10 @@ export function createStickman({ look: lookId, role } = {}) {
       hatTag.visible = tag;
       hatTag.rotation.z = 0.08 + Math.sin(timeSec * 2.1) * 0.07;
     }
+    worn.visible = glassesOn;
+    if (look.partyHat) paperHat.visible = hatOn;
+    if (paleMat) paleMat.color.copy(_skin).lerp(_white, pale);
+    if (look.party) fingerRing.visible = ringOn;
     if (sackOnBack) {
       sackOnBack.visible = sack;
       if (sack) grab = { ...(grab || {}), r: (grab && grab.r) || 'sack' };
@@ -2830,7 +3359,15 @@ export function createStickman({ look: lookId, role } = {}) {
     knees.forEach((kn, i) => {
       if (!kn) return;
       kn.shin.rotation.x = kn.foot.rotation.x = 0;
-      if (!rig) return;
+      if (!rig) {
+        const key = i ? 'kneeR' : 'kneeL';
+        if (!p0[key] && !p1[key]) return;
+        const [a, b, c] = [0, 1, 2].map((j) => lerp(p0[key]?.[j] || 0, p1[key]?.[j] || 0, clamp01(eBody)));
+        legs[i].rotation.x += a;
+        kn.shin.rotation.x = b;
+        kn.foot.rotation.x = c;
+        return;
+      }
       hips.position.y = rig.y;
       hips.rotation.z = 0;
       const [ax, ay, toe] = i ? rig.r : rig.l;
@@ -2847,6 +3384,11 @@ export function createStickman({ look: lookId, role } = {}) {
     if (animalTail) {
       animalTail.rotation.y = Math.sin(timeSec * 1.7 + phase) * 0.35 + stride * 0.2;
       animalTail.rotation.z = Math.sin(timeSec * 1.1 + phase) * 0.08;
+    }
+    if (braid) {
+      // it hangs from behind the ear and stays on the chest when she turns her head
+      braid.rotation.y = -headPivot.rotation.y * 0.8;
+      braid.rotation.z = Math.sin(timeSec * 2.1 + phase) * 0.025 + stride * 0.05;
     }
     if (ponytail) {
       ponytail.rotation.z = Math.sin(timeSec * 2.6 + phase) * 0.12 + stride * 0.15 + lookYaw * -0.3;
@@ -2934,6 +3476,30 @@ export function createStickman({ look: lookId, role } = {}) {
         l: { at: paperMap.userData.grip(-1, _handW).toArray(), w },
       };
     }
+    if (pose === 'hurry') {
+      armR.elbow.rotation.x += Math.sin(timeSec * 17) * 0.4;
+      armL.elbow.rotation.x += Math.sin(timeSec * 17 + 0.6) * 0.4;
+    }
+    if (p0.headHand || p1.headHand) {
+      headPivot.updateWorldMatrix(true, false);
+      const [hx, hy, hz] = p1.headHand || p0.headHand;
+      const dab = p1.headHand ? Math.sin(timeSec * 9) * 0.02 : 0;
+      _handW.set(hx + dab, HEAD_Y + hy + dab, hz).applyMatrix4(headPivot.matrixWorld);
+      grab = { ...(grab || {}), r: { at: _handW.toArray(), w: clamp01(p1.headHand ? eSh : 1 - eSh) } };
+    }
+    if (p0.hands || p1.hands) {
+      torsoPivot.updateWorldMatrix(true, false);
+      const sway = pose === 'tug_ring' ? Math.max(0, Math.sin(timeSec * 11)) * 0.05 : pose === 'brush_dress' ? Math.sin(timeSec * 13) * 0.05 : 0;
+      for (const h of ['r', 'l']) {
+        if (grab && grab[h]) continue;
+        const [a, b] = [p0.hands?.[h], p1.hands?.[h]];
+        if (!a && !b) continue;
+        const k = clamp01(eSh);
+        const p = a && b ? a.map((v, j) => lerp(v, b[j], k)) : b || a;
+        _handW.set(p[0] * B.torso[0], p[1] * B.torso[1] + (h === 'r' || pose === 'brush_dress' ? sway : 0), p[2] * B.torso[2]);
+        grab = { ...(grab || {}), [h]: { at: torsoPivot.localToWorld(_handW).toArray(), w: a && b ? 1 : b ? k : 1 - k } };
+      }
+    }
     if (B.armOut) {
       armL.shoulder.rotation.z -= B.armOut;
       armR.shoulder.rotation.z += B.armOut;
@@ -3003,6 +3569,25 @@ export function createStickman({ look: lookId, role } = {}) {
       }
     }
 
+    // Folded arms: short cartoon arms do not reach round the chest, so the forearms stretch a little
+    const fold = lerp(p0.fold || 0, p1.fold || 0, clamp01(eSh));
+    for (const [arm, s] of [[armR, 1], [armL, -1]]) {
+      arm.elbow.rotation.set(arm.elbow.rotation.x, 0, 0);
+      arm.elbow.scale.y = arm.hand.scale.y = 1;
+      if (fold < 0.001) continue;
+      _ikTo.set(s * 0.3, -0.88, s > 0 ? 0.36 : 0.44).normalize(); // upper arm
+      _ikQ.setFromUnitVectors(_down, _ikTo);
+      const el = _handW.copy(_ikTo).multiplyScalar(ARM).add(arm.shoulder.position);
+      const to = _ikFrom.set(-s * 0.13 * B.torso[0], (s > 0 ? 0.35 : 0.42) * B.torso[1], (s > 0 ? 0.25 : 0.3) * B.torso[2]).sub(el);
+      const len = to.length();
+      _ikQ2.copy(_ikQ).invert();
+      _ikQ3.setFromUnitVectors(_down, to.normalize().applyQuaternion(_ikQ2));
+      arm.shoulder.quaternion.slerp(_ikQ, fold);
+      arm.elbow.quaternion.slerp(_ikQ3, fold);
+      arm.elbow.scale.y = lerp(1, len / ARM, fold);
+      arm.hand.scale.y = 1 / arm.elbow.scale.y;
+    }
+
     if (map && map.open > 0.001 && map.open < 0.3) {
       // folded small, it stays in the right hand on its way from or to the pocket
       armR.hand.getWorldPosition(_handW);
@@ -3015,6 +3600,25 @@ export function createStickman({ look: lookId, role } = {}) {
     for (const k of ['cup_empty', 'iced_cup']) {
       if (held[k].visible) keepUpright(armR, held[k], pose === 'sip' ? -0.5 * clamp01(eSh) : 0);
       if (heldL[k].visible) keepUpright(armL, heldL[k]);
+    }
+    if (look.party) {
+      for (const k of ['ring_box', 'ring_box_empty', 'ring', 'photo_phone']) if (held[k].visible) keepUpright(armR, held[k]);
+      if (heldL.palm.visible) {
+        // the palm faces its owner; a big flat hand in place of the round one
+        keepUpright(armL, heldL.palm);
+        heldL.palm.position.set(0, 0.02, -0.075).applyQuaternion(_qHand); // in front of the round hand
+        heldL.palm.quaternion.multiply(_qTip.setFromAxisAngle(_yAxis, Math.PI + 0.55));
+      }
+      if (heldL.glasses.visible) keepUpright(armL, heldL.glasses);
+      if (heldL.photo_phone.visible) {
+        keepUpright(armL, heldL.photo_phone); // the screen looks at its owner
+        heldL.photo_phone.quaternion.multiply(_qTip.setFromAxisAngle(_yAxis, Math.PI + 0.35));
+      }
+      if (ringOn) {
+        keepUpright(armL, fingerRing);
+        fingerRing.position.set(0, 0, 0);
+      }
+      if (held.bouquet.visible) keepUpright(armR, held.bouquet);
     }
     if (look.xmas) {
       if (held.milk.visible) keepUpright(armR, held.milk, pose === 'sip' ? -0.5 * clamp01(eSh) : 0);

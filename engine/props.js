@@ -10,6 +10,8 @@ import {
   toonMat,
 } from './toon.js';
 import { buildChaletFront, buildChaletRoom } from './chalet.js';
+import { buildSydneyRooftop } from './sydney.js';
+import { buildSydneyLift } from './lift.js';
 import { buildRooftopNight } from './rooftop.js';
 import { buildNycStairs, buildNycStreet } from './nycEntrance.js';
 import { buildNycWalkup } from './nycWalkup.js';
@@ -828,6 +830,8 @@ const SET_BUILDERS = {
   seoul_corner: buildSeoulCorner,
   chalet_room: buildChaletRoom,
   chalet_front: buildChaletFront,
+  sydney_rooftop: buildSydneyRooftop,
+  sydney_lift: buildSydneyLift,
 };
 export const SET_IDS = Object.keys(SET_BUILDERS);
 

@@ -186,7 +186,9 @@ python scripts/render_short.py episodes/<ten-tap>.json                   # xuấ
 | `cast.<id>.look` | ngoại hình 3D: `learner` · `examiner` · `jiho` · `sooah` · `park` · `mom` · `officer` · `tourist_f` · `tourist_m` · `lan` (bà Lan: tóc bạc búi, kính, áo len tím; cử động chậm) (mặc định = id). Nhiều nhân vật có thể dùng chung một slot nếu không cùng lên hình |
 | `name_tags` | `true`: hiện bảng tên người nói (lấy `tag` / `tag_color` trong `cast/characters.json`; `cast.<id>.tag` trong tập ghi đè, ví dụ "Ji-ho · cháu nội ông Park") |
 | `music` | nhạc nền mở đầu: `upbeat` · `romance` · `none` |
-| `hud_mode` | `story`: phim kể chuyện. Ẩn thanh tiến trình, nhãn chủ đề, thanh band, dòng chữ chân video và logo; logo OPIc Practice chỉ hiện ở màn intro/outro (`fx: brand_intro` / `brand_outro`) |
+| `hud_mode` | `story`: phim kể chuyện. Ẩn thanh tiến trình, nhãn chủ đề, thanh band, dòng chữ chân video |
+| `brand_in_scene` | logo OPIc Practice nằm ở đồ vật nào trong bối cảnh (`brandPlaque()` trong `engine/brandMark.js`). Thiếu khóa này thì `render_short.py` cảnh báo. Quy tắc: [AGENTS.md](./AGENTS.md) mục 5 |
+| `opening_mark` / `brand_end` | logo nhỏ ở góc trong 2,6 giây đầu và màn kết thương hiệu, mặc định bật ở mọi tập; `false` để tắt, `brand_end: {button, tagline}` để đổi chữ |
 | `staging` | `facing`: nhân vật quay về phía nhau và nhìn người đang nói; cận cảnh (`left_close`, `right_close`, `center_close`) quay từ phía người đối diện, theo vị trí đứng thực tế. Bỏ trống = kiểu cũ (đứng theo slot, nhìn về máy quay) |
 | `series_title` / `series_subtitle` / `episode_title` | chữ trên thẻ mở đầu `fx: ["title_card"]` (tên phim, tên tiếng Anh nhỏ, tên tập) |
 
@@ -204,7 +206,8 @@ python scripts/render_short.py episodes/<ten-tap>.json                   # xuấ
 | `phone` | màn hình ứng dụng dịch: `{from, to, src, out, type_dur, out_at}` |
 | `insert` / `insert_caption` | `"photo"`: chèn cận tấm ảnh cũ của bà · `"letter"`: chèn cận phong bì "Gửi Lan · LAN CAFÉ, số 37 · Seoul" (cả hai vẽ trong `engine/oldPhoto.js`) |
 | `recap` | thẻ "TẬP TRƯỚC" kèm một câu tóm tắt, hiện suốt beat (đặt ở beat đầu của tập 2 trở đi) |
-| `brand` | chữ trên màn intro/outro: `{series, episode}` / `{next, button, tagline}` |
+| `mark` | (beat đầu) chỗ đặt logo mở đầu: `topLeft` · `topRight` · `low` · `foot` |
+| `brand` | chữ trên màn intro/outro: `{series, episode}` / `{next, button, tagline, site}` |
 | `night_at` / `night_radius` | tâm và độ rộng vùng sáng của `fx: night` |
 | `music` | đổi nhạc từ beat này: `upbeat` · `romance` · `none` (giữ đến khi beat khác đổi) |
 | `slowmo` | `0.45` = hành động chậm lại (giọng và phụ đề vẫn chạy bình thường) |

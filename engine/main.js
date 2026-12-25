@@ -4,6 +4,7 @@ import { createStudioEnvironment } from './props.js';
 import { applyCameraShot } from './cameraDirector.js';
 import { createHudController } from './hud.js';
 import { stairHeight } from './sets.js';
+import { liftLight } from './lift.js';
 
 const params = new URLSearchParams(window.location.search);
 const isHeadless = params.get('headless') === '1';
@@ -559,6 +560,13 @@ function renderAt(timeSec) {
   moodLight.intensity =
     (palPrev.accentPower + (palCurr.accentPower - palPrev.accentPower) * mBlend) * alarmPulse;
 
+  // `"flicker": [[from, to], ...]`: failing light. `"key_from": [x, y, z]`: the key light comes from
+  // there in this shot (a reverse angle, so faces are not in shade)
+  const lit = liftLight(beat.flicker, localAnim);
+  hemiLight.intensity = lighting.hemi.intensity * (0.35 + 0.65 * lit);
+  keyLight.intensity = lighting.key.intensity * lit;
+  keyLight.position.set(...(beat.key_from || lighting.key.position));
+
   // Who is speaking right now (lip-sync). `figure` (set by render_short.py or the episode
   // cast) maps a speaker onto a staged character; legacy episodes use the speaker id itself.
   const activeSpeaker =
@@ -687,7 +695,8 @@ function renderAt(timeSec) {
     }
     p.yaw = facing;
 
-    const speaking = activeSpeaker === actor.id && !frozenNow;
+    // a line's `with`: ["mia"] says it in chorus
+    const speaking = (activeSpeaker === actor.id || (activeSpeaker !== null && Boolean(activeLine.with?.includes(actor.id)))) && !frozenNow;
     let talkLevel = null;
     if (speaking && activeLine.env?.length) {
       const i = Math.floor((t - activeLine.start) * 50);
@@ -742,6 +751,10 @@ function renderAt(timeSec) {
       beard: numberAt(st.beard, localAnim, 0.3),
       tag: keyedAt(st.tag, localAnim, true).cur !== false,
       ride: Boolean(st.ride),
+      glasses: keyedAt(st.glasses, localAnim, true).cur !== false,
+      hat: keyedAt(st.hat, localAnim, true).cur !== false,
+      pale: numberAt(st.pale, localAnim, 0.5),
+      ringOn: Boolean(keyedAt(st.ring_on, localAnim, false).cur),
       rideDist: p.walkDist,
       rig,
       ...wornStack(st, 'layers', localAnim),

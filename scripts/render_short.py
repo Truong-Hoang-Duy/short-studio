@@ -25,6 +25,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 STUDIO_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
+import branding
 import staging
 from critique_sheet import build_contact_sheet
 from sfx_synth import BGM_STYLES, ensure_bgm, ensure_bgm_bed, ensure_sfx_pack
@@ -145,7 +146,9 @@ def build_audio_and_timeline(
     sfx_paths = ensure_sfx_pack(sfx_cache)
     cast = load_voice_cast(episode)
 
-    resolved = json.loads(json.dumps(episode))
+    resolved = branding.add_brand_end(episode)
+    for warning in branding.warnings(episode):
+        print(f"      [WARN branding] {warning}")
     # Blocking: walk paths around furniture and people, and beats long enough to finish walking
     for warning in staging.annotate(resolved):
         print(f"      [WARN staging] {warning}")
@@ -211,7 +214,22 @@ def build_audio_and_timeline(
             ln["env"] = loudness_envelope(Path(wav_path))
             ln["start"] = round(line_cursor, 4)
             ln["end"] = round(line_cursor + dur, 4)
-            audio_events.append({"path": wav_path, "start": line_cursor, "volume": 1.0})
+            volume = float(ln.get("volume", 1.0))
+            audio_events.append({"path": wav_path, "start": line_cursor, "volume": volume})
+            # "with": more characters say the same words in chorus, a hair later each
+            for n, other in enumerate(ln.get("with", []), start=1):
+                other_wav, other_dur, _, _ = synthesize_mixed_line(
+                    text=spoken_text,
+                    lang=ln.get("lang", "vi"),
+                    speaker=other,
+                    cache_dir=tts_cache,
+                    tempo=ln.get("tempo"),
+                    en_provider=en_provider,
+                    cast=cast,
+                )
+                audio_events.append({"path": other_wav, "start": line_cursor + 0.03 * n, "volume": volume * 0.9})
+                dur = max(dur, other_dur + 0.03 * n)
+            ln["end"] = round(line_cursor + dur, 4)
             line_cursor += dur + line_gap
 
         beat_content_end = (line_cursor - line_gap + tail_pad) if beat.get("voice_lines") else (beat_start + min_dur)
@@ -470,6 +488,7 @@ def render_video(
         "192k",
         "-movflags",
         "+faststart",
+        *branding.metadata_args(episode),
         "-shortest",
         str(partial_mp4),
     ]
@@ -521,6 +540,8 @@ def render_video(
         if ret != 0:
             raise RuntimeError(f"FFmpeg exited with code {ret}")
     partial_mp4.replace(final_mp4)
+    if not draft:
+        branding.write_proof(final_mp4, episode)
 
     print("[4/4] Generating 3x3 Critique Contact Sheet...")
     sheet_path = out_dir / "contact_sheet.jpg"

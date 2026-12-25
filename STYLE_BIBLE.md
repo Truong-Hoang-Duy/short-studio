@@ -19,7 +19,7 @@ TikTok / YouTube Shorts / Instagram Reels phủ các nút tương tác ở mép 
 
 **Phim kể chuyện đăng YouTube Shorts** (`"hud_mode": "story"`) dùng vùng an toàn chặt hơn, vì tên kênh,
 nút đăng ký và tiêu đề của YouTube phủ phần dưới, các nút thích, bình luận, chia sẻ phủ mép phải:
-chừa **288px trên**, **460px dưới**, **190px phải**. Logo nằm ở `top: 300px`, phụ đề ở `bottom: 500–540px`.
+chừa **288px trên**, **460px dưới**, **190px phải**. Logo mở đầu (2,6 giây) nằm ở `top: 300px`, phụ đề ở `bottom: 500–540px`.
 Xem khung đỏ bằng `?safezone=1` khi xem trước.
 
 ---

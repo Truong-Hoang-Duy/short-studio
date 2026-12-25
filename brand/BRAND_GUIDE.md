@@ -66,3 +66,28 @@ Repo `short-studio` là xưởng nội dung độc lập. **Tuyệt đối khôn
 - Khóa API (`.env`, `*.key`), mật khẩu, cookie phiên đăng nhập hay mã khôi phục 2FA.
 - Địa chỉ Gmail đăng nhập quản trị kênh YouTube, Facebook hoặc TikTok.
 - Mã nguồn backend, dữ liệu người dùng hoặc bộ đề phòng thi (`question_bank`) từ dự án chính.
+
+---
+
+## 5. Bảo vệ video khỏi bị sao chép
+
+Các lớp nhận diện gắn sẵn trong video được mô tả ở [AGENTS.md](../AGENTS.md) mục 5. Phần dưới đây là việc cần làm trên từng nền tảng. Tên menu có thể thay đổi theo thời gian.
+
+### Cài đặt trước hoặc ngay sau khi đăng
+
+| Nền tảng | Việc cần làm |
+|---|---|
+| **YouTube Shorts** | YouTube Studio trên máy tính: mở video, `Show more`, mục `Shorts remixing`, chọn không cho phép remix (hoặc chỉ cho phép âm thanh). Shorts mới mặc định đang cho phép remix. Cài đặt này không chặn người khác quay màn hình |
+| **TikTok** | `Cài đặt và quyền riêng tư`, `Quyền riêng tư`, `Lượt tải xuống (Downloads)`: tắt cho phép tải video. Tắt thêm tái sử dụng nội dung (Duet, Stitch) nếu không muốn người khác ghép video. Bản đã tải trước khi tắt vẫn nằm ở máy người tải |
+| **Facebook Reels** | Đăng Reels gốc trực tiếp lên Facebook. Nếu trang được mời, bật `Content protection` trong bảng điều khiển chuyên nghiệp để được báo khi có Reels trùng trên Facebook và Instagram |
+
+### Khi phát hiện video bị đăng lại
+
+1. Lưu đường dẫn, ngày đăng và ảnh chụp màn hình của bản sao trước khi liên hệ.
+2. Chuẩn bị bằng chứng: đường dẫn video gốc (ngày đăng sớm hơn), `output/<id>/ownership.json`, tệp `final.mp4` gốc và kịch bản trong `episodes/`.
+3. Gửi yêu cầu gỡ bỏ:
+   - **YouTube:** gửi yêu cầu gỡ bỏ vì vi phạm bản quyền trong YouTube Studio. Khi yêu cầu đầu tiên được chấp nhận, kênh được dùng `Copyright Match Tool` để tự tìm bản đăng lại.
+   - **TikTok, Facebook:** dùng biểu mẫu báo cáo vi phạm bản quyền của nền tảng, hoặc xử lý ngay trong `Content protection` nếu đã có.
+4. Chỉ gửi yêu cầu với nội dung chắc chắn là của mình. Yêu cầu sai có thể làm kênh mất quyền dùng công cụ.
+
+Nguồn: [YouTube Copyright Match Tool](https://support.google.com/youtube/answer/7648743), [YouTube remix Shorts](https://support.google.com/youtube/answer/10623810), [TikTok Stitch](https://support.tiktok.com/en/account-and-privacy/account-privacy-settings/stitch), [Facebook Content protection](https://creators.facebook.com/blog/content-protection-your-new-creative-guardian-on-facebook).

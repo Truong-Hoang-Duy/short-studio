@@ -500,6 +500,33 @@ def gen_thud(dur: float = 0.45) -> list[float]:
     return [0.85 * v / peak for v in out]
 
 
+def gen_firework(dur: float = 1.5) -> list[float]:
+    """A shell going up far away: a short whistle, a deep boom, a crackle that dies away."""
+    rnd = random.Random(57)
+    pops = [(0.5 + rnd.random() * 0.8, 0.3 + rnd.random() * 0.7) for _ in range(42)]
+    out: list[float] = []
+    low = 0.0
+    for i in range(int(dur * SAMPLE_RATE)):
+        t = i / SAMPLE_RATE
+        n = rnd.uniform(-1, 1)
+        low += 0.06 * (n - low)
+        v = 0.0
+        if t < 0.3:
+            f = 900 + 1500 * t
+            v += 0.1 * math.sin(2 * math.pi * f * t) * math.sin(math.pi * t / 0.3)
+        lt = t - 0.3
+        if lt > 0:
+            v += 0.9 * math.sin(2 * math.pi * (48 + 60 * math.exp(-lt * 22)) * lt) * math.exp(-lt * 6)
+            v += 2.2 * low * math.exp(-lt * 7)
+        for p0, amp in pops:
+            pt = t - p0
+            if 0 <= pt < 0.02:
+                v += 0.22 * amp * n * math.exp(-pt * 260) * max(0.0, 1.45 - t)
+        out.append(v)
+    peak = max(abs(v) for v in out) or 1.0
+    return [0.85 * v / peak for v in out]
+
+
 def gen_ringback(dur: float = 1.1) -> list[float]:
     """What a caller hears while the other phone rings (US ringback, 440 + 480 Hz)."""
     out: list[float] = []
@@ -628,7 +655,8 @@ def ensure_sfx_pack(cache_dir: Path) -> dict[str, Path]:
                       ("crash", gen_crash), ("drip", gen_drip), ("tape", gen_tape),
                       ("creak", gen_creak), ("thud", gen_thud), ("door_burst", gen_door_burst),
                       ("bulb_buzz", gen_bulb_buzz), ("train", gen_train), ("snap", gen_snap), ("ringback", gen_ringback),
-                      ("zip", gen_zip), ("rustle", gen_rustle), ("jingle", gen_jingle), ("sigh", gen_sigh)):
+                      ("zip", gen_zip), ("rustle", gen_rustle), ("jingle", gen_jingle), ("sigh", gen_sigh),
+                      ("firework", gen_firework)):
         p = cache_dir / f"sfx_{name}.wav"
         if not p.exists():
             _write_wav(p, gen())

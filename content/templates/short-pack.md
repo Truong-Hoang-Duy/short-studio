@@ -4,6 +4,9 @@
 - **Tuyến nội dung:** Video ngắn nói tiếng Anh 20 đến 40 giây (độc lập từng tập, đa chủ đề)
 - **Video liên quan trên YouTube (Related Video):** `[Video dài 16:9 cùng chủ đề hoặc Playlist nổi bật]`
 
+- **Nhận diện thương hiệu:** logo trong bối cảnh ở `[đồ vật nào]`, có logo mở đầu và màn kết (AGENTS.md mục 5)
+- **Khi đăng:** tắt remix trên YouTube, tắt tải xuống trên TikTok (brand/BRAND_GUIDE.md mục 5)
+
 ---
 
 ## 1. YouTube Shorts

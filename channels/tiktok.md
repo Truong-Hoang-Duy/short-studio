@@ -34,7 +34,7 @@ Tự học miễn phí: opicpractice.com
 
 ## 3. Quy tắc đăng video và kéo người dùng từ TikTok
 
-1. **Tuyệt đối không đăng lại video có logo nền tảng khác:** Luôn tải lên tệp `output/<id>/final.mp4` sạch xuất trực tiếp từ `short-studio` (không tải từ YouTube hay Reels về đăng chéo vì thuật toán TikTok bóp đề xuất video dính watermark).
+1. **Tuyệt đối không đăng lại video có logo nền tảng khác:** Luôn tải lên tệp `output/<id>/final.mp4` xuất trực tiếp (chỉ có dấu OPIc Practice) từ `short-studio` (không tải từ YouTube hay Reels về đăng chéo vì thuật toán TikTok bóp đề xuất video dính watermark).
 2. **Định dạng tối ưu cho TikTok:**
    - Ưu tiên các video ngắn `9:16` độc lập (20 đến 40 giây) tập trung vào **nói tiếng Anh giao tiếp đa chủ đề**: hội thoại 2 lượt *Bạn đọc câu màu vàng*, đố nhanh 3 giây *Câu này tiếng Anh nói sao?*, nâng cấp câu nói tự nhiên và tình huống hài 3D Stickman.
    - Video dài `16:9` (4 đến 15 phút) **không** nên đăng nguyên bản lên TikTok; thay vào đó hãy ghim bình luận dẫn sang kênh YouTube hoặc trang `opicpractice.com`.

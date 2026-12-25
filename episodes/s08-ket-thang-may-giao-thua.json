@@ -1,0 +1,5861 @@
+{
+ "id": "s08-ket-thang-may-giao-thua",
+ "title": "Kẹt thang máy đêm giao thừa và lời cầu hôn nhầm người",
+ "hud_mode": "story",
+ "staging": "world",
+ "name_tags": false,
+ "set": "sydney_lift",
+ "music": "upbeat",
+ "brand_in_scene": "biển OPIc Practice hai bên cửa thang máy; hai lá cờ logo trên dây chữ HAPPY NEW YEAR ở sân thượng",
+ "_production": {
+  "status": "Kịch bản và ba nhân vật duyệt 2026-12-25. Đoạn đầu dựng lại (vali đổ đè lên hoa) và duyệt cùng ngày. Đoạn tỏ tình viết lại và duyệt cùng ngày. Đã xuất video 1080x1920.",
+  "built": [
+   "sets sydney_lift and sydney_rooftop (engine/lift.js, engine/sydney.js) share one lift cabin at the same coordinates",
+   "props in engine/partyItems.js",
+   "beat keys: doors, floor, roof_at, flicker, mash, box_fall, suitcase, case_fall, case_up, drop_flowers, crushed, petals, points, fireworks, confetti_at, hat_drop, key_from, no_lift",
+   "actor keys: glasses, hat, pale, ring_on; holds bouquet, ring_box, ring_box_empty, ring, photo_phone; left hand palm, glasses, photo_phone (screen to its owner); grabs roof, buttons, door, case",
+   "voice line keys: with (chorus), volume, break_after (caption line break); emotion moved",
+   "sfx firework"
+  ]
+ },
+ "cast": {
+  "theo": {
+   "name": "Theo",
+   "gender": "male",
+   "look": "theo",
+   "slot": "origin",
+   "voice": {
+    "en": {
+     "voice": "en-AU-WilliamMultilingualNeural",
+     "rate": "+4%",
+     "pitch": "+8Hz"
+    },
+    "kokoro": "am_fenrir"
+   }
+  },
+  "rosa": {
+   "name": "Rosa",
+   "gender": "female",
+   "look": "rosa",
+   "slot": "origin",
+   "voice": {
+    "en": {
+     "voice": "en-GB-HollieNeural",
+     "rate": "-6%",
+     "pitch": "-14Hz"
+    },
+    "kokoro": "af_bella"
+   }
+  },
+  "mia": {
+   "name": "Mia",
+   "gender": "female",
+   "look": "mia_party",
+   "slot": "origin",
+   "voice": {
+    "en": {
+     "voice": "en-AU-NatashaNeural",
+     "rate": "+2%"
+    },
+    "kokoro": "af_heart"
+   }
+  },
+  "theo_soft": {
+   "name": "Theo",
+   "gender": "male",
+   "figure": "theo",
+   "voice": {
+    "en": {
+     "voice": "en-AU-WilliamMultilingualNeural",
+     "rate": "-14%",
+     "pitch": "+3Hz"
+    },
+    "kokoro": "am_fenrir"
+   }
+  },
+  "ravi": {
+   "name": "Ravi",
+   "gender": "male",
+   "look": "guest_ravi",
+   "slot": "origin",
+   "voice": {
+    "en": {
+     "voice": "en-US-GuyNeural"
+    }
+   }
+  },
+  "june": {
+   "name": "June",
+   "gender": "female",
+   "look": "guest_june",
+   "slot": "origin",
+   "voice": {
+    "en": {
+     "voice": "en-US-AvaNeural"
+    }
+   }
+  },
+  "walt": {
+   "name": "Walt",
+   "gender": "male",
+   "look": "guest_walt",
+   "slot": "origin",
+   "voice": {
+    "en": {
+     "voice": "en-US-ChristopherNeural"
+    }
+   }
+  },
+  "kemi": {
+   "name": "Kemi",
+   "gender": "female",
+   "look": "guest_kemi",
+   "slot": "origin",
+   "voice": {
+    "en": {
+     "voice": "en-US-JennyNeural"
+    }
+   }
+  },
+  "crowd1": {
+   "name": "Khách dự tiệc",
+   "gender": "male",
+   "voice": {
+    "en": {
+     "voice": "en-US-GuyNeural",
+     "rate": "+28%",
+     "pitch": "+6Hz"
+    },
+    "kokoro": "am_michael"
+   }
+  },
+  "crowd2": {
+   "name": "Khách dự tiệc",
+   "gender": "female",
+   "voice": {
+    "en": {
+     "voice": "en-US-JennyNeural",
+     "rate": "+28%",
+     "pitch": "+10Hz"
+    },
+    "kokoro": "af_bella"
+   }
+  },
+  "crowd3": {
+   "name": "Khách dự tiệc",
+   "gender": "female",
+   "voice": {
+    "en": {
+     "voice": "en-IE-EmilyNeural",
+     "rate": "+28%"
+    },
+    "kokoro": "af_heart"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "hold_door",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "theo",
+     "lang": "en",
+     "text": "Hold the door!",
+     "translation": "Giữ cửa giúp cháu với!",
+     "at": 0.25
+    }
+   ],
+   "hook_banner": "10 phút trước giao thừa",
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.08,
+       1.75,
+       5.8
+      ],
+      "target": [
+       0.1,
+       1.38,
+       0
+      ],
+      "fov": 50
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.08,
+       1.74,
+       5.6
+      ],
+      "target": [
+       0.1,
+       1.38,
+       0
+      ],
+      "fov": 50
+     }
+    ]
+   },
+   "min_duration": 3.15,
+   "tail_pad": 0.1,
+   "sfx": [
+    {
+     "name": "steps",
+     "offset": 0.0,
+     "volume": 0.35
+    },
+    {
+     "name": "whoosh",
+     "offset": 0.15,
+     "volume": 0.25
+    },
+    {
+     "name": "ding",
+     "offset": 0.95,
+     "volume": 0.3
+    },
+    {
+     "name": "whoosh",
+     "offset": 2.35,
+     "volume": 0.3
+    }
+   ],
+   "doors": [
+    [
+     0,
+     1
+    ],
+    [
+     0.1,
+     0.5,
+     0.7
+    ],
+    [
+     1.0,
+     1,
+     0.5
+    ],
+    [
+     2.3,
+     0,
+     0.75
+    ]
+   ],
+   "floor": "G",
+   "suitcase": [
+    1.3,
+    1.9,
+    0.1
+   ],
+   "theo": {
+    "x": -0.5,
+    "z": 1.2,
+    "from": {
+     "x": -0.25,
+     "z": -5.6
+    },
+    "restart": true,
+    "via": [
+     [
+      -0.12,
+      -0.6
+     ]
+    ],
+    "speed": 3.6,
+    "move_dur": 2.2,
+    "face": 0.15,
+    "look": [
+     -0.1,
+     1.7,
+     5
+    ],
+    "emotion": [
+     [
+      0,
+      "shocked"
+     ],
+     [
+      2.0,
+      "happy"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "rush_flowers"
+     ],
+     [
+      2.05,
+      "show_flowers"
+     ]
+    ],
+    "hold": "bouquet"
+   },
+   "rosa": {
+    "x": 1.14,
+    "z": 0.72,
+    "from": {
+     "x": 1.14,
+     "z": 0.72
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.7,
+    "look": [
+     [
+      0,
+      [
+       -0.1,
+       1.5,
+       -4
+      ]
+     ],
+     [
+      1.7,
+      "theo"
+     ],
+     [
+      2.6,
+      [
+       0.2,
+       1.8,
+       5
+      ]
+     ]
+    ],
+    "emotion": "cool",
+    "pose": "idle",
+    "grab": {
+     "from": 0.4,
+     "to": 1.15,
+     "ease": 0.35,
+     "ease_out": 0.3,
+     "l": "door"
+    }
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "roof_button",
+   "cut": true,
+   "min_duration": 0.95,
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       -0.42,
+       1.66,
+       0.2
+      ],
+      "target": [
+       -1.6,
+       1.46,
+       0.88
+      ],
+      "fov": 50
+     },
+     {
+      "p": 1,
+      "pos": [
+       -0.46,
+       1.65,
+       0.22
+      ],
+      "target": [
+       -1.6,
+       1.48,
+       0.87
+      ],
+      "fov": 48
+     }
+    ]
+   },
+   "doors": 0,
+   "floor": "G",
+   "roof_at": 0.4,
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "sfx": [
+    {
+     "name": "tick",
+     "offset": 0.4,
+     "volume": 0.7
+    },
+    {
+     "name": "ding",
+     "offset": 0.43,
+     "volume": 0.25
+    }
+   ],
+   "theo": {
+    "x": -1.12,
+    "z": 1.3,
+    "from": {
+     "x": -1.12,
+     "z": 1.3
+    },
+    "restart": true,
+    "settled": true,
+    "face": -1.45,
+    "look": [
+     -1.65,
+     1.5,
+     0.85
+    ],
+    "emotion": "neutral",
+    "pose": "idle",
+    "hold": "bouquet",
+    "grab": {
+     "from": 0.08,
+     "to": 0.62,
+     "ease": 0.28,
+     "l": "roof"
+    }
+   },
+   "rosa": {
+    "x": 0.85,
+    "z": 1.0,
+    "from": {
+     "x": 0.85,
+     "z": 1.0
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.35,
+    "look": "forward",
+    "emotion": "cool",
+    "pose": "idle"
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "going_up",
+   "cut": true,
+   "min_duration": 1.35,
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.14,
+       1.9,
+       6.5
+      ],
+      "target": [
+       0.17,
+       1.48,
+       0.8
+      ],
+      "fov": 49
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.14,
+       1.9,
+       6.4
+      ],
+      "target": [
+       0.17,
+       1.46,
+       0.8
+      ],
+      "fov": 49
+     }
+    ]
+   },
+   "doors": 0,
+   "floor": [
+    [
+     0,
+     "1"
+    ],
+    [
+     0.13,
+     "3"
+    ],
+    [
+     0.25,
+     "5"
+    ],
+    [
+     0.37,
+     "8"
+    ],
+    [
+     0.49,
+     "11"
+    ],
+    [
+     0.61,
+     "14"
+    ],
+    [
+     0.73,
+     "17"
+    ],
+    [
+     0.86,
+     "19"
+    ],
+    [
+     1.0,
+     "20"
+    ],
+    [
+     1.17,
+     "21"
+    ]
+   ],
+   "suitcase": [
+    1.3,
+    1.9,
+    0.1
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "offset": 0.0,
+     "volume": 0.25
+    }
+   ],
+   "theo": {
+    "x": -0.62,
+    "z": 1.2,
+    "from": {
+     "x": -0.62,
+     "z": 1.2
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.2,
+    "look": [
+     0.2,
+     1.7,
+     4
+    ],
+    "emotion": "happy",
+    "pose": "show_flowers",
+    "hold": "bouquet"
+   },
+   "rosa": {
+    "x": 0.72,
+    "z": 1.0,
+    "from": {
+     "x": 0.72,
+     "z": 1.0
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.2,
+    "look": [
+     [
+      0,
+      [
+       -0.3,
+       1.2,
+       3.2
+      ]
+     ],
+     [
+      0.7,
+      "forward"
+     ]
+    ],
+    "emotion": "cool",
+    "pose": "idle"
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "jolt",
+   "cut": true,
+   "min_duration": 2.55,
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.14,
+       1.9,
+       6.4
+      ],
+      "target": [
+       0.17,
+       1.46,
+       0.8
+      ],
+      "fov": 49
+     },
+     {
+      "at": 1.0,
+      "pos": [
+       0.14,
+       1.85,
+       6.25
+      ],
+      "target": [
+       0.17,
+       1.38,
+       0.8
+      ],
+      "fov": 49
+     },
+     {
+      "at": 1.05,
+      "pos": [
+       0.25,
+       1.15,
+       4.9
+      ],
+      "target": [
+       0.42,
+       0.34,
+       1.9
+      ],
+      "fov": 40,
+      "move": 0.01
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.25,
+       1.12,
+       4.7
+      ],
+      "target": [
+       0.4,
+       0.32,
+       1.9
+      ],
+      "fov": 39
+     }
+    ],
+    "shake": [
+     [
+      0.3,
+      0.95,
+      2.6
+     ],
+     [
+      1.92,
+      2.2,
+      1.6
+     ]
+    ]
+   },
+   "doors": 0,
+   "floor": [
+    [
+     0,
+     "22"
+    ],
+    [
+     0.25,
+     "23"
+    ]
+   ],
+   "flicker": [
+    [
+     0.32,
+     0.95
+    ]
+   ],
+   "suitcase": [
+    1.3,
+    1.9,
+    0.1
+   ],
+   "case_fall": 1.3,
+   "drop_flowers": {
+    "at": 0.42,
+    "from": [
+     -0.3,
+     1.15,
+     1.65
+    ],
+    "to": [
+     0.5,
+     1.72,
+     0.2
+    ],
+    "crush": 1.9
+   },
+   "petals": {
+    "at": 1.9,
+    "from": [
+     0.45,
+     0.2,
+     2.15
+    ],
+    "burst": true
+   },
+   "sfx": [
+    {
+     "name": "creak",
+     "offset": 0.12,
+     "volume": 0.5
+    },
+    {
+     "name": "thud",
+     "offset": 0.3,
+     "volume": 0.6
+    },
+    {
+     "name": "bulb_buzz",
+     "offset": 0.4,
+     "volume": 0.3
+    },
+    {
+     "name": "creak",
+     "offset": 1.3,
+     "volume": 0.5
+    },
+    {
+     "name": "crash",
+     "offset": 1.9,
+     "volume": 0.45
+    }
+   ],
+   "theo": {
+    "x": -0.62,
+    "z": 1.2,
+    "from": {
+     "x": -0.62,
+     "z": 1.2
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.2,
+    "look": [
+     [
+      0,
+      [
+       0.2,
+       1.7,
+       4
+      ]
+     ],
+     [
+      0.5,
+      [
+       0.4,
+       0.8,
+       2.2
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "happy"
+     ],
+     [
+      0.35,
+      "shocked"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "show_flowers"
+     ],
+     [
+      0.38,
+      "shocked"
+     ]
+    ],
+    "hold": [
+     [
+      0,
+      "bouquet"
+     ],
+     [
+      0.42,
+      null
+     ]
+    ]
+   },
+   "rosa": {
+    "x": 0.72,
+    "z": 1.0,
+    "from": {
+     "x": 0.72,
+     "z": 1.0
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.2,
+    "look": [
+     [
+      0,
+      "forward"
+     ],
+     [
+      0.4,
+      [
+       0.1,
+       3.1,
+       2.8
+      ]
+     ],
+     [
+      1.2,
+      [
+       0.7,
+       0.6,
+       2.0
+      ]
+     ]
+    ],
+    "emotion": "cool",
+    "pose": "idle"
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "flowers",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "theo",
+     "lang": "en",
+     "text": "My flowers!",
+     "translation": "Hoa của mình!",
+     "at": 0.2
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.08,
+       1.6,
+       6.2
+      ],
+      "target": [
+       0.1,
+       1.14,
+       1.2
+      ],
+      "fov": 46
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.08,
+       1.55,
+       5.8
+      ],
+      "target": [
+       0.1,
+       1.1,
+       1.2
+      ],
+      "fov": 45
+     }
+    ]
+   },
+   "tail_pad": 0.45,
+   "min_duration": 1.45,
+   "doors": 0,
+   "floor": "23",
+   "suitcase": [
+    1.3,
+    1.9,
+    0.1
+   ],
+   "case_fall": -1,
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "theo": {
+    "x": -0.62,
+    "z": 1.2,
+    "from": {
+     "x": -0.62,
+     "z": 1.2
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.45,
+    "look": [
+     [
+      0,
+      [
+       0.4,
+       0.7,
+       2.3
+      ]
+     ],
+     [
+      0.95,
+      [
+       0.1,
+       1.5,
+       4.5
+      ]
+     ]
+    ],
+    "emotion": "shocked",
+    "pose": "gasp"
+   },
+   "rosa": {
+    "x": 0.72,
+    "z": 1.0,
+    "from": {
+     "x": 0.72,
+     "z": 1.0
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.2,
+    "look": [
+     [
+      0,
+      [
+       0.4,
+       0.7,
+       2.3
+      ]
+     ],
+     [
+      1.0,
+      "forward"
+     ]
+    ],
+    "emotion": "cool",
+    "pose": "hands_on_hips"
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "stuck",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "rosa",
+     "lang": "en",
+     "text": "Great. We're stuck.",
+     "translation": "Hay rồi. Kẹt thang máy rồi.",
+     "at": 0.55
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.3,
+       1.8,
+       5.3
+      ],
+      "target": [
+       0.62,
+       1.35,
+       1.3
+      ],
+      "fov": 44
+     },
+     {
+      "at": 0.6,
+      "pos": [
+       0.3,
+       1.82,
+       5.1
+      ],
+      "target": [
+       0.66,
+       1.42,
+       1.3
+      ],
+      "fov": 43
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.25,
+       1.85,
+       4.6
+      ],
+      "target": [
+       0.72,
+       1.58,
+       1.3
+      ],
+      "fov": 41
+     }
+    ]
+   },
+   "tail_pad": 0.35,
+   "doors": 0,
+   "floor": "23",
+   "suitcase": [
+    1.3,
+    1.9,
+    0.1
+   ],
+   "case_fall": -1,
+   "case_up": 0.0,
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "sfx": [
+    {
+     "name": "thud",
+     "offset": 0.55,
+     "volume": 0.3
+    }
+   ],
+   "theo": {
+    "x": -0.9,
+    "z": 1.0,
+    "from": {
+     "x": -0.9,
+     "z": 1.0
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.25,
+    "look": "rosa",
+    "emotion": "shocked",
+    "pose": "idle"
+   },
+   "rosa": {
+    "x": 0.72,
+    "z": 1.3,
+    "from": {
+     "x": 0.72,
+     "z": 1.3
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.0,
+    "look": [
+     [
+      0,
+      [
+       0.8,
+       0.8,
+       2.6
+      ]
+     ],
+     [
+      0.45,
+      [
+       0.3,
+       1.85,
+       4.5
+      ]
+     ]
+    ],
+    "emotion": "cool",
+    "pose": "idle",
+    "grab": {
+     "from": -1,
+     "to": 9,
+     "r": "case"
+    }
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "not_tonight",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "theo",
+     "lang": "en",
+     "text": "No, no! Not tonight!",
+     "translation": "Đừng mà! Đừng là tối nay!",
+     "at": 0.35
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       -0.75,
+       1.65,
+       4.9
+      ],
+      "target": [
+       -0.92,
+       1.28,
+       0.9
+      ],
+      "fov": 44
+     },
+     {
+      "at": 1.75,
+      "pos": [
+       -0.75,
+       1.62,
+       4.7
+      ],
+      "target": [
+       -0.9,
+       1.26,
+       0.9
+      ],
+      "fov": 43
+     },
+     {
+      "at": 1.8,
+      "pos": [
+       0.35,
+       0.75,
+       3.7
+      ],
+      "target": [
+       -0.28,
+       0.22,
+       1.75
+      ],
+      "fov": 36,
+      "move": 0.01
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.3,
+       0.7,
+       3.5
+      ],
+      "target": [
+       -0.28,
+       0.2,
+       1.75
+      ],
+      "fov": 33
+     }
+    ]
+   },
+   "min_duration": 3.3,
+   "tail_pad": 0.9,
+   "doors": 0,
+   "floor": "23",
+   "suitcase": [
+    1.3,
+    1.9,
+    0.1
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "mash": [
+    0,
+    1.8
+   ],
+   "sfx": [
+    {
+     "name": "tick",
+     "offset": 0.1,
+     "volume": 0.6
+    },
+    {
+     "name": "tick",
+     "offset": 0.33,
+     "volume": 0.6
+    },
+    {
+     "name": "tick",
+     "offset": 0.56,
+     "volume": 0.6
+    },
+    {
+     "name": "tick",
+     "offset": 0.79,
+     "volume": 0.6
+    },
+    {
+     "name": "tick",
+     "offset": 1.02,
+     "volume": 0.6
+    },
+    {
+     "name": "tick",
+     "offset": 1.25,
+     "volume": 0.6
+    },
+    {
+     "name": "pop",
+     "offset": 1.95,
+     "volume": 0.4
+    },
+    {
+     "name": "sparkle",
+     "offset": 2.4,
+     "volume": 0.5
+    }
+   ],
+   "box_fall": {
+    "at": 1.55,
+    "from": [
+     -0.85,
+     0.75,
+     1.55
+    ],
+    "to": [
+     -0.28,
+     1.75
+    ],
+    "turn": 0.35
+   },
+   "theo": {
+    "x": -0.87,
+    "z": 0.95,
+    "from": {
+     "x": -0.87,
+     "z": 0.95
+    },
+    "restart": true,
+    "settled": true,
+    "face": -1.15,
+    "look": [
+     [
+      0,
+      [
+       -1.7,
+       1.35,
+       1.55
+      ]
+     ],
+     [
+      1.75,
+      [
+       -0.3,
+       0.1,
+       1.75
+      ]
+     ]
+    ],
+    "emotion": "shocked",
+    "pose": "reach",
+    "grab": {
+     "from": -1,
+     "to": 1.7,
+     "r": "buttons"
+    }
+   },
+   "rosa": {
+    "x": 0.72,
+    "z": 1.15,
+    "from": {
+     "x": 0.72,
+     "z": 1.15
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.5,
+    "look": [
+     [
+      0,
+      "theo"
+     ],
+     [
+      1.75,
+      [
+       -0.3,
+       0.1,
+       1.75
+      ]
+     ]
+    ],
+    "emotion": "cool",
+    "pose": "hands_on_hips"
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "for_me",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "rosa",
+     "lang": "en",
+     "text": "Is this for me?",
+     "translation": "Cái này cho tôi à?",
+     "at": 0.6
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.2,
+       1.85,
+       5.1
+      ],
+      "target": {
+       "actor": "rosa",
+       "offset": [
+        0.08,
+        -0.3,
+        0
+       ]
+      },
+      "fov": 42
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.18,
+       1.85,
+       4.8
+      ],
+      "target": {
+       "actor": "rosa",
+       "offset": [
+        0.08,
+        -0.28,
+        0
+       ]
+      },
+      "fov": 41
+     }
+    ]
+   },
+   "lead_pad": 0.5,
+   "tail_pad": 0.45,
+   "doors": 0,
+   "floor": "23",
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "offset": 0.05,
+     "volume": 0.35
+    }
+   ],
+   "rosa": {
+    "x": 0.55,
+    "z": 1.35,
+    "from": {
+     "x": 0.55,
+     "z": 1.35
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.35,
+    "look": [
+     [
+      0,
+      [
+       0.2,
+       1.3,
+       2.2
+      ]
+     ],
+     [
+      0.55,
+      [
+       -0.6,
+       1.6,
+       2.8
+      ]
+     ]
+    ],
+    "emotion": "confident",
+    "pose": "show_item",
+    "hold": "ring_box"
+   },
+   "theo": {
+    "x": -0.75,
+    "z": 1.0,
+    "from": {
+     "x": -0.75,
+     "z": 1.0
+    },
+    "restart": true,
+    "settled": true,
+    "face": 1.0,
+    "look": "rosa",
+    "emotion": "shocked",
+    "pose": "idle"
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "girlfriend",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "theo",
+     "lang": "en",
+     "text": "It's for my girlfriend. I'm proposing at midnight!",
+     "translation": "Cho bạn gái cháu ạ. Nửa đêm nay cháu cầu hôn!",
+     "at": 0.3
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.7,
+       1.7,
+       4.9
+      ],
+      "target": [
+       -0.42,
+       1.25,
+       1.1
+      ],
+      "fov": 42
+     },
+     {
+      "at": 1.35,
+      "pos": [
+       0.65,
+       1.68,
+       4.7
+      ],
+      "target": [
+       -0.42,
+       1.25,
+       1.1
+      ],
+      "fov": 41
+     },
+     {
+      "at": 1.4,
+      "pos": [
+       0.5,
+       1.2,
+       1.05
+      ],
+      "target": [
+       -0.06,
+       1.12,
+       0.88
+      ],
+      "fov": 62,
+      "move": 0.01
+     },
+     {
+      "at": 2.5,
+      "pos": [
+       0.48,
+       1.19,
+       1.04
+      ],
+      "target": [
+       -0.06,
+       1.13,
+       0.88
+      ],
+      "fov": 61
+     },
+     {
+      "at": 2.55,
+      "pos": [
+       0.75,
+       1.68,
+       4.6
+      ],
+      "target": [
+       -0.5,
+       1.28,
+       1.2
+      ],
+      "fov": 40,
+      "move": 0.01
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.72,
+       1.68,
+       4.4
+      ],
+      "target": [
+       -0.5,
+       1.28,
+       1.2
+      ],
+      "fov": 39
+     }
+    ]
+   },
+   "tail_pad": 0.3,
+   "doors": 0,
+   "floor": "23",
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "theo": {
+    "x": -0.75,
+    "z": 1.25,
+    "from": {
+     "x": -0.75,
+     "z": 1.25
+    },
+    "restart": true,
+    "settled": true,
+    "face": 1.35,
+    "look": [
+     [
+      0,
+      "rosa"
+     ],
+     [
+      2.6,
+      [
+       0.5,
+       1.7,
+       2.6
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "awkward"
+     ],
+     [
+      0.6,
+      "love"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.15,
+      "give"
+     ]
+    ],
+    "hold": "photo_phone"
+   },
+   "rosa": {
+    "x": 1.0,
+    "z": 1.3,
+    "from": {
+     "x": 1.0,
+     "z": 1.3
+    },
+    "restart": true,
+    "settled": true,
+    "face": -1.2,
+    "look": "theo",
+    "emotion": "neutral",
+    "pose": "idle",
+    "hold": "ring_box"
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "rosa_knows",
+   "cut": true,
+   "min_duration": 1.75,
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       -0.15,
+       1.85,
+       5.0
+      ],
+      "target": [
+       0.38,
+       1.5,
+       1.2
+      ],
+      "fov": 42
+     },
+     {
+      "p": 1,
+      "pos": [
+       -0.15,
+       1.85,
+       4.75
+      ],
+      "target": [
+       0.42,
+       1.53,
+       1.2
+      ],
+      "fov": 41
+     }
+    ]
+   },
+   "doors": 0,
+   "floor": "23",
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "rosa": {
+    "x": 0.72,
+    "z": 1.3,
+    "from": {
+     "x": 0.72,
+     "z": 1.3
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.75,
+    "look": [
+     [
+      0,
+      [
+       -0.4,
+       1.35,
+       1.9
+      ]
+     ],
+     [
+      1.05,
+      [
+       -0.4,
+       1.5,
+       2.5
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      0.75,
+      "confident"
+     ]
+    ],
+    "pose": "idle",
+    "hold": "ring_box"
+   },
+   "theo": {
+    "x": -0.75,
+    "z": 1.25,
+    "from": {
+     "x": -0.75,
+     "z": 1.25
+    },
+    "restart": true,
+    "settled": true,
+    "face": 1.35,
+    "look": "rosa",
+    "emotion": "love",
+    "pose": "give",
+    "hold": "photo_phone"
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "practice",
+   "cut": true,
+   "hook_banner": "5 phút trước giao thừa",
+   "voice_lines": [
+    {
+     "speaker": "rosa",
+     "lang": "en",
+     "text": "Then practice on me.",
+     "translation": "Vậy tập với tôi đi.",
+     "at": 0.5
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       -0.05,
+       1.8,
+       5.6
+      ],
+      "target": [
+       0.02,
+       1.5,
+       1.2
+      ],
+      "fov": 46
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.0,
+       1.8,
+       5.3
+      ],
+      "target": [
+       0.05,
+       1.52,
+       1.2
+      ],
+      "fov": 45
+     }
+    ]
+   },
+   "lead_pad": 0.4,
+   "tail_pad": 0.5,
+   "doors": 0,
+   "floor": "23",
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "rosa": {
+    "x": 0.68,
+    "z": 1.25,
+    "from": {
+     "x": 0.68,
+     "z": 1.25
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.25,
+    "look": [
+     [
+      0,
+      [
+       -0.9,
+       1.4,
+       2.2
+      ]
+     ],
+     [
+      1.5,
+      [
+       0.1,
+       1.9,
+       4
+      ]
+     ]
+    ],
+    "emotion": "confident",
+    "pose": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.25,
+      "fold_arms"
+     ]
+    ]
+   },
+   "theo": {
+    "x": -0.68,
+    "z": 1.25,
+    "from": {
+     "x": -0.68,
+     "z": 1.25
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.5,
+    "look": [
+     [
+      0,
+      [
+       0.6,
+       1.8,
+       2.1
+      ]
+     ],
+     [
+      1.2,
+      [
+       0.1,
+       1.6,
+       4
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "happy"
+     ],
+     [
+      0.9,
+      "awkward"
+     ]
+    ],
+    "pose": "idle",
+    "hold": "ring_box"
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "pizza",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "theo",
+     "lang": "en",
+     "text": "You are... my... pizza?",
+     "translation": "Em là... pizza... của anh?",
+     "at": 0.55
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       -0.1,
+       1.55,
+       5.9
+      ],
+      "target": [
+       -0.06,
+       1.25,
+       1.2
+      ],
+      "fov": 46
+     },
+     {
+      "at": 0.85,
+      "pos": [
+       -0.1,
+       1.55,
+       5.8
+      ],
+      "target": [
+       -0.06,
+       1.25,
+       1.2
+      ],
+      "fov": 45
+     },
+     {
+      "at": 0.9,
+      "pos": [
+       -1.04,
+       1.2,
+       2.2
+      ],
+      "target": [
+       -0.43,
+       0.95,
+       1.7
+      ],
+      "fov": 52,
+      "move": 0.01
+     },
+     {
+      "at": 1.95,
+      "pos": [
+       -1.02,
+       1.195,
+       2.18
+      ],
+      "target": [
+       -0.43,
+       0.95,
+       1.7
+      ],
+      "fov": 50
+     },
+     {
+      "at": 2.0,
+      "pos": [
+       0.25,
+       1.4,
+       4.7
+      ],
+      "target": {
+       "actor": "theo",
+       "offset": [
+        0,
+        -0.2,
+        0
+       ]
+      },
+      "fov": 40,
+      "move": 0.01
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.22,
+       1.38,
+       4.5
+      ],
+      "target": {
+       "actor": "theo",
+       "offset": [
+        0,
+        -0.17,
+        0
+       ]
+      },
+      "fov": 38
+     }
+    ]
+   },
+   "min_duration": 3.3,
+   "lead_pad": 0.4,
+   "tail_pad": 0.6,
+   "doors": 0,
+   "floor": "23",
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "sfx": [
+    {
+     "name": "drip",
+     "offset": 0.95,
+     "volume": 0.35
+    },
+    {
+     "name": "boing",
+     "offset": 2.5,
+     "volume": 0.35
+    }
+   ],
+   "theo": {
+    "x": -0.85,
+    "z": 1.25,
+    "from": {
+     "x": -0.85,
+     "z": 1.25
+    },
+    "restart": true,
+    "settled": true,
+    "face": [
+     [
+      0,
+      1.5708
+     ],
+     [
+      1.98,
+      0.85
+     ]
+    ],
+    "head_y": 1.24,
+    "look": [
+     [
+      0,
+      "rosa"
+     ],
+     [
+      0.4,
+      [
+       -0.4,
+       1.0,
+       1.1
+      ]
+     ],
+     [
+      1.72,
+      [
+       0.6,
+       1.6,
+       2.8
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "happy"
+     ],
+     [
+      0.9,
+      "confused"
+     ],
+     [
+      1.95,
+      "awkward"
+     ]
+    ],
+    "pose": "kneel_read",
+    "hold": "ring_box",
+    "hold_l": "palm"
+   },
+   "rosa": {
+    "x": 0.68,
+    "z": 1.2,
+    "from": {
+     "x": 0.68,
+     "z": 1.2
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.75,
+    "look": "theo",
+    "emotion": "cool",
+    "pose": "fold_arms"
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "truth",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "rosa",
+     "lang": "en",
+     "text": "No. Just tell her the truth.",
+     "translation": "Không. Cứ nói thật lòng với cô ấy đi.",
+     "at": 0.45
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       -0.1,
+       1.75,
+       5.1
+      ],
+      "target": {
+       "actor": "rosa",
+       "offset": [
+        0,
+        -0.32,
+        0
+       ]
+      },
+      "fov": 41
+     },
+     {
+      "p": 1,
+      "pos": [
+       -0.08,
+       1.78,
+       4.7
+      ],
+      "target": {
+       "actor": "rosa",
+       "offset": [
+        0,
+        -0.28,
+        0
+       ]
+      },
+      "fov": 39
+     }
+    ]
+   },
+   "lead_pad": 0.4,
+   "tail_pad": 0.4,
+   "doors": 0,
+   "floor": "23",
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "rosa": {
+    "x": 0.68,
+    "z": 1.2,
+    "from": {
+     "x": 0.68,
+     "z": 1.2
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.3,
+    "look": [
+     [
+      0,
+      [
+       -0.7,
+       1.4,
+       3.0
+      ]
+     ]
+    ],
+    "emotion": "cool",
+    "pose": "fold_arms"
+   },
+   "theo": {
+    "x": -0.85,
+    "z": 1.25,
+    "from": {
+     "x": -0.85,
+     "z": 1.25
+    },
+    "restart": true,
+    "settled": true,
+    "face": 1.2,
+    "head_y": 1.24,
+    "look": "rosa",
+    "emotion": "awkward",
+    "pose": "kneel_rest",
+    "hold": "ring_box"
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "went_wrong",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "theo_soft",
+     "lang": "en",
+     "text": "Everything went wrong tonight.",
+     "translation": "Tối nay mọi thứ đều hỏng hết.",
+     "at": 1.0
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.05,
+       1.5,
+       6.3
+      ],
+      "target": [
+       -0.02,
+       0.98,
+       1.3
+      ],
+      "fov": 46
+     },
+     {
+      "at": 0.95,
+      "pos": [
+       0.05,
+       1.47,
+       6.1
+      ],
+      "target": [
+       -0.02,
+       0.95,
+       1.3
+      ],
+      "fov": 45
+     },
+     {
+      "at": 0.97,
+      "pos": [
+       0.4,
+       1.15,
+       3.7
+      ],
+      "target": [
+       0.52,
+       -0.06,
+       2.1
+      ],
+      "fov": 40,
+      "move": 0.01
+     },
+     {
+      "at": 1.95,
+      "pos": [
+       0.42,
+       1.1,
+       3.55
+      ],
+      "target": [
+       0.52,
+       -0.06,
+       2.1
+      ],
+      "fov": 38
+     },
+     {
+      "at": 1.97,
+      "pos": [
+       -1.0,
+       1.16,
+       2.28
+      ],
+      "target": [
+       -0.43,
+       0.92,
+       1.7
+      ],
+      "fov": 50,
+      "move": 0.01
+     },
+     {
+      "p": 1,
+      "pos": [
+       -0.99,
+       1.155,
+       2.26
+      ],
+      "target": [
+       -0.43,
+       0.92,
+       1.7
+      ],
+      "fov": 48
+     }
+    ]
+   },
+   "music": "none",
+   "lead_pad": 0.9,
+   "min_duration": 3.1,
+   "tail_pad": 0.4,
+   "doors": 0,
+   "floor": "23",
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "theo": {
+    "x": -0.85,
+    "z": 1.25,
+    "from": {
+     "x": -0.85,
+     "z": 1.25
+    },
+    "restart": true,
+    "settled": true,
+    "face": [
+     [
+      0,
+      0.85
+     ],
+     [
+      1.0,
+      1.5708
+     ]
+    ],
+    "head_y": 1.24,
+    "look": [
+     [
+      0,
+      [
+       0.45,
+       0.1,
+       2.1
+      ]
+     ],
+     [
+      1.0,
+      [
+       0.3,
+       1.3,
+       0.9
+      ]
+     ]
+    ],
+    "emotion": "sad",
+    "pose": [
+     [
+      0,
+      "kneel_rest"
+     ],
+     [
+      1.0,
+      "kneel_read"
+     ]
+    ],
+    "hold": "ring_box",
+    "hold_l": [
+     [
+      0,
+      null
+     ],
+     [
+      1.0,
+      "palm"
+     ]
+    ]
+   },
+   "rosa": {
+    "x": 0.75,
+    "z": 0.95,
+    "from": {
+     "x": 0.75,
+     "z": 0.95
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.9,
+    "look": "theo",
+    "emotion": "cool",
+    "pose": "fold_arms"
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "sigh",
+   "cut": true,
+   "min_duration": 1.05,
+   "music": "none",
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.25,
+       1.35,
+       4.6
+      ],
+      "target": {
+       "actor": "theo",
+       "offset": [
+        0,
+        -0.24,
+        0
+       ]
+      },
+      "fov": 40
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.24,
+       1.34,
+       4.5
+      ],
+      "target": {
+       "actor": "theo",
+       "offset": [
+        0,
+        -0.24,
+        0
+       ]
+      },
+      "fov": 39
+     }
+    ]
+   },
+   "doors": 0,
+   "floor": "23",
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "sfx": [
+    {
+     "name": "sigh",
+     "offset": 0.05,
+     "volume": 0.35
+    }
+   ],
+   "theo": {
+    "x": -0.85,
+    "z": 1.25,
+    "from": {
+     "x": -0.85,
+     "z": 1.25
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.7,
+    "head_y": 1.24,
+    "look": [
+     0.0,
+     0.55,
+     2.6
+    ],
+    "emotion": "sad",
+    "pose": [
+     [
+      0,
+      "kneel_rest"
+     ],
+     [
+      0.1,
+      "kneel_slump"
+     ]
+    ],
+    "hold": "ring_box"
+   },
+   "rosa": {
+    "hidden": true
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "your_smile",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "theo_soft",
+     "lang": "en",
+     "text": "But when I see your smile, everything feels right.",
+     "translation": "Nhưng chỉ cần thấy em cười, mọi thứ lại ổn.",
+     "at": 1.15
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.35,
+       1.4,
+       5.2
+      ],
+      "target": {
+       "actor": "theo",
+       "offset": [
+        0,
+        -0.26,
+        0
+       ]
+      },
+      "fov": 42
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.22,
+       1.36,
+       4.5
+      ],
+      "target": {
+       "actor": "theo",
+       "offset": [
+        0,
+        -0.22,
+        0
+       ]
+      },
+      "fov": 39
+     }
+    ]
+   },
+   "mood": "romance",
+   "music": "romance",
+   "lead_pad": 1.0,
+   "tail_pad": 0.45,
+   "doors": 0,
+   "floor": "23",
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "theo": {
+    "x": -0.85,
+    "z": 1.25,
+    "from": {
+     "x": -0.85,
+     "z": 1.25
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.62,
+    "head_y": 1.24,
+    "look": [
+     [
+      0,
+      [
+       0.0,
+       0.55,
+       2.6
+      ]
+     ],
+     [
+      0.5,
+      [
+       -0.72,
+       1.02,
+       1.95
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "sad"
+     ],
+     [
+      1.0,
+      "love"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "kneel_slump"
+     ],
+     [
+      0.3,
+      "kneel_phone"
+     ]
+    ],
+    "hold": "ring_box",
+    "hold_l": [
+     [
+      0,
+      null
+     ],
+     [
+      0.36,
+      "photo_phone"
+     ]
+    ]
+   },
+   "rosa": {
+    "hidden": true
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "just_you",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "theo_soft",
+     "lang": "en",
+     "text": "I don't need a perfect night.",
+     "translation": "Anh không cần một đêm hoàn hảo.",
+     "at": 0.35
+    },
+    {
+     "speaker": "theo_soft",
+     "lang": "en",
+     "text": "I just need you.",
+     "translation": "Anh chỉ cần em."
+    }
+   ],
+   "line_gap": 0.35,
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       -0.05,
+       1.26,
+       4.1
+      ],
+      "target": {
+       "actor": "theo",
+       "offset": [
+        0,
+        -0.17,
+        0
+       ]
+      },
+      "fov": 39
+     },
+     {
+      "p": 1,
+      "pos": [
+       -0.12,
+       1.22,
+       3.8
+      ],
+      "target": {
+       "actor": "theo",
+       "offset": [
+        0,
+        -0.17,
+        0
+       ]
+      },
+      "fov": 39
+     }
+    ]
+   },
+   "mood": "romance",
+   "music": "romance",
+   "lead_pad": 0.3,
+   "tail_pad": 0.35,
+   "doors": 0,
+   "floor": "23",
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "theo": {
+    "x": -0.85,
+    "z": 1.25,
+    "from": {
+     "x": -0.85,
+     "z": 1.25
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.62,
+    "head_y": 1.24,
+    "look": [
+     [
+      0,
+      [
+       -0.72,
+       1.02,
+       1.95
+      ]
+     ],
+     [
+      0.45,
+      [
+       -0.35,
+       1.08,
+       2.1
+      ]
+     ],
+     [
+      0.85,
+      [
+       -0.85,
+       1.05,
+       2.05
+      ]
+     ],
+     [
+      1.25,
+      [
+       -0.35,
+       1.08,
+       2.1
+      ]
+     ],
+     [
+      1.7,
+      [
+       -0.72,
+       1.02,
+       1.95
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "love"
+     ],
+     [
+      1.8,
+      "moved"
+     ]
+    ],
+    "pose": "kneel_phone",
+    "hold": "ring_box",
+    "hold_l": "photo_phone"
+   },
+   "rosa": {
+    "hidden": true
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "rosa_melts",
+   "cut": true,
+   "min_duration": 1.9,
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.1,
+       1.8,
+       4.6
+      ],
+      "target": {
+       "actor": "rosa",
+       "offset": [
+        0,
+        -0.27,
+        0
+       ]
+      },
+      "fov": 39
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.15,
+       1.82,
+       4.15
+      ],
+      "target": {
+       "actor": "rosa",
+       "offset": [
+        0,
+        -0.2,
+        0
+       ]
+      },
+      "fov": 37
+     }
+    ]
+   },
+   "mood": "romance",
+   "music": "romance",
+   "doors": 0,
+   "floor": "23",
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "rosa": {
+    "x": 0.68,
+    "z": 1.2,
+    "from": {
+     "x": 0.68,
+     "z": 1.2
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.35,
+    "look": [
+     -0.7,
+     1.35,
+     2.6
+    ],
+    "emotion": [
+     [
+      0,
+      "cool"
+     ],
+     [
+      0.55,
+      "moved"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "fold_arms"
+     ],
+     [
+      0.6,
+      "idle"
+     ]
+    ]
+   },
+   "theo": {
+    "hidden": true
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "every_year",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "theo_soft",
+     "lang": "en",
+     "text": "I want every New Year with you.",
+     "translation": "Giao thừa nào anh cũng muốn có em bên cạnh.",
+     "at": 0.5,
+     "break_after": 5
+    },
+    {
+     "speaker": "theo_soft",
+     "lang": "en",
+     "text": "For the rest of my life.",
+     "translation": "Suốt cả cuộc đời này."
+    }
+   ],
+   "line_gap": 0.3,
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.08,
+       1.27,
+       4.5
+      ],
+      "target": {
+       "actor": "theo",
+       "offset": [
+        0.06,
+        -0.22,
+        0
+       ]
+      },
+      "fov": 39
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.0,
+       1.23,
+       3.8
+      ],
+      "target": {
+       "actor": "theo",
+       "offset": [
+        0.06,
+        -0.18,
+        0
+       ]
+      },
+      "fov": 38
+     }
+    ]
+   },
+   "mood": "romance",
+   "music": "romance",
+   "lead_pad": 0.4,
+   "tail_pad": 0.7,
+   "doors": 0,
+   "floor": "23",
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "sfx": [
+    {
+     "name": "sparkle",
+     "offset": 0.35,
+     "volume": 0.35
+    }
+   ],
+   "theo": {
+    "x": -0.85,
+    "z": 1.25,
+    "from": {
+     "x": -0.85,
+     "z": 1.25
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.62,
+    "head_y": 1.24,
+    "look": [
+     [
+      0,
+      [
+       -0.72,
+       1.02,
+       1.95
+      ]
+     ],
+     [
+      2.75,
+      [
+       -0.5,
+       1.06,
+       2.0
+      ]
+     ]
+    ],
+    "emotion": "moved",
+    "pose": [
+     [
+      0,
+      "kneel_phone"
+     ],
+     [
+      0.15,
+      "kneel_vow"
+     ]
+    ],
+    "hold": "ring_box",
+    "hold_l": "photo_phone"
+   },
+   "rosa": {
+    "hidden": true
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "try_on",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "rosa",
+     "lang": "en",
+     "text": "Not bad. Can I try it on?",
+     "translation": "Cũng được đấy. Tôi đeo thử nhé?",
+     "at": 1.5
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.25,
+       1.8,
+       4.7
+      ],
+      "target": [
+       0.55,
+       1.55,
+       1.2
+      ],
+      "fov": 41
+     },
+     {
+      "at": 1.15,
+      "pos": [
+       0.25,
+       1.8,
+       4.6
+      ],
+      "target": [
+       0.55,
+       1.55,
+       1.2
+      ],
+      "fov": 41
+     },
+     {
+      "at": 1.17,
+      "pos": [
+       0.0,
+       1.75,
+       6.4
+      ],
+      "target": [
+       0.0,
+       1.42,
+       1.2
+      ],
+      "fov": 46,
+      "move": 0.01
+     },
+     {
+      "at": 2.0,
+      "pos": [
+       0.0,
+       1.75,
+       6.2
+      ],
+      "target": [
+       0.0,
+       1.42,
+       1.2
+      ],
+      "fov": 46
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.1,
+       1.8,
+       4.9
+      ],
+      "target": [
+       0.35,
+       1.52,
+       1.2
+      ],
+      "fov": 42
+     }
+    ],
+    "shake": [
+     [
+      2.75,
+      3.45,
+      0.9
+     ]
+    ]
+   },
+   "mood": "romance",
+   "music": "romance",
+   "lead_pad": 1.35,
+   "tail_pad": 0.7,
+   "doors": 0,
+   "floor": [
+    [
+     0,
+     "23"
+    ],
+    [
+     3.05,
+     "24"
+    ]
+   ],
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "sfx": [
+    {
+     "name": "sigh",
+     "offset": 0.1,
+     "volume": 0.3
+    },
+    {
+     "name": "sparkle",
+     "offset": 2.9,
+     "volume": 0.45
+    },
+    {
+     "name": "creak",
+     "offset": 2.75,
+     "volume": 0.3
+    }
+   ],
+   "rosa": {
+    "x": 0.6,
+    "z": 1.2,
+    "from": {
+     "x": 0.6,
+     "z": 1.2
+    },
+    "restart": true,
+    "settled": true,
+    "face": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1.15,
+      -0.2
+     ]
+    ],
+    "look": [
+     [
+      0,
+      [
+       1.2,
+       1.5,
+       3.9
+      ]
+     ],
+     [
+      1.15,
+      [
+       -0.7,
+       1.4,
+       3.0
+      ]
+     ],
+     [
+      2.9,
+      [
+       0.3,
+       1.6,
+       2.2
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "moved"
+     ],
+     [
+      1.15,
+      "confident"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "wipe_eye"
+     ],
+     [
+      1.12,
+      "show_item"
+     ],
+     [
+      2.75,
+      "admire_ring"
+     ]
+    ],
+    "hold": [
+     [
+      0,
+      null
+     ],
+     [
+      1.45,
+      "ring"
+     ],
+     [
+      2.8,
+      null
+     ]
+    ],
+    "ring_on": [
+     [
+      0,
+      false
+     ],
+     [
+      2.8,
+      true
+     ]
+    ]
+   },
+   "theo": {
+    "x": -0.8,
+    "z": 1.2,
+    "from": {
+     "x": -0.8,
+     "z": 1.2
+    },
+    "restart": true,
+    "settled": true,
+    "face": 1.0,
+    "head_y": 1.24,
+    "look": "rosa",
+    "emotion": [
+     [
+      0,
+      "moved"
+     ],
+     [
+      1.4,
+      "happy"
+     ]
+    ],
+    "pose": "kneel_offer",
+    "hold": [
+     [
+      0,
+      "ring_box"
+     ],
+     [
+      1.45,
+      "ring_box_empty"
+     ]
+    ]
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "countdown",
+   "cut": true,
+   "voice_lines": [
+    {
+     "speaker": "crowd1",
+     "lang": "en",
+     "text": "Ten! Nine! Eight!",
+     "translation": "Mười! Chín! Tám!",
+     "at": 0.2,
+     "with": [
+      "crowd2",
+      "crowd3"
+     ],
+     "volume": 0.5
+    },
+    {
+     "speaker": "rosa",
+     "lang": "en",
+     "text": "Quick! One more time!",
+     "translation": "Nhanh! Lại lần nữa!"
+    }
+   ],
+   "hook_banner": "10 giây cuối",
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.0,
+       1.8,
+       5.7
+      ],
+      "target": [
+       0.0,
+       1.55,
+       1.0
+      ],
+      "fov": 47
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.02,
+       1.8,
+       5.3
+      ],
+      "target": [
+       0.02,
+       1.55,
+       1.0
+      ],
+      "fov": 46
+     }
+    ]
+   },
+   "music": "upbeat",
+   "line_gap": 0.1,
+   "tail_pad": 0.2,
+   "doors": 0,
+   "floor": [
+    [
+     0,
+     "24"
+    ],
+    [
+     1.4,
+     "25"
+    ]
+   ],
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "sfx": [
+    {
+     "name": "tick",
+     "offset": 0.2,
+     "volume": 0.4
+    },
+    {
+     "name": "tick",
+     "offset": 0.8,
+     "volume": 0.4
+    },
+    {
+     "name": "tick",
+     "offset": 1.4,
+     "volume": 0.4
+    }
+   ],
+   "rosa": {
+    "x": 0.68,
+    "z": 1.2,
+    "from": {
+     "x": 0.68,
+     "z": 1.2
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.35,
+    "look": [
+     [
+      0,
+      [
+       0,
+       3.1,
+       2.9
+      ]
+     ],
+     [
+      1.9,
+      [
+       -0.6,
+       1.5,
+       3.0
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "surprised"
+     ],
+     [
+      2.2,
+      "happy"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      2.2,
+      "hurry"
+     ]
+    ],
+    "ring_on": true
+   },
+   "theo": {
+    "x": -0.75,
+    "z": 1.2,
+    "from": {
+     "x": -0.75,
+     "z": 1.2
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.6,
+    "look": [
+     [
+      0,
+      [
+       0,
+       3.1,
+       2.7
+      ]
+     ],
+     [
+      2.0,
+      [
+       0.5,
+       1.9,
+       2.6
+      ]
+     ]
+    ],
+    "emotion": "shocked",
+    "pose": "idle",
+    "hold": "ring_box_empty"
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "marry",
+   "cut": true,
+   "set": "sydney_rooftop",
+   "voice_lines": [
+    {
+     "speaker": "theo",
+     "lang": "en",
+     "text": "Will you marry me?!",
+     "translation": "Em lấy anh nhé?!",
+     "at": 0.35
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0,
+       1.65,
+       6.7
+      ],
+      "target": [
+       0,
+       1.4,
+       0.6
+      ],
+      "fov": 47
+     },
+     {
+      "p": 1,
+      "pos": [
+       0,
+       1.7,
+       6.5
+      ],
+      "target": [
+       0,
+       1.45,
+       0.6
+      ],
+      "fov": 46
+     }
+    ]
+   },
+   "lead_pad": 0.3,
+   "tail_pad": 1.35,
+   "doors": [
+    [
+     0,
+     0
+    ],
+    [
+     1.15,
+     1,
+     0.95
+    ]
+   ],
+   "floor": [
+    [
+     0,
+     "25"
+    ],
+    [
+     0.9,
+     "ROOF"
+    ]
+   ],
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "offset": 1.0,
+     "volume": 0.6
+    },
+    {
+     "name": "whoosh",
+     "offset": 1.2,
+     "volume": 0.25
+    }
+   ],
+   "theo": {
+    "x": -0.74,
+    "z": 1.25,
+    "from": {
+     "x": -0.74,
+     "z": 1.25
+    },
+    "restart": true,
+    "settled": true,
+    "face": 1.3708,
+    "head_y": 1.24,
+    "look": [
+     [
+      0,
+      [
+       0.5,
+       1.95,
+       2.0
+      ]
+     ],
+     [
+      2.0,
+      "mia"
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "love"
+     ],
+     [
+      2.05,
+      "shocked"
+     ]
+    ],
+    "pose": "kneel_wide",
+    "hold": "ring_box_empty"
+   },
+   "rosa": {
+    "x": 0.85,
+    "z": 1.15,
+    "from": {
+     "x": 0.85,
+     "z": 1.15
+    },
+    "restart": true,
+    "settled": true,
+    "face": -1.2708,
+    "look": [
+     [
+      0,
+      [
+       -0.5,
+       1.4,
+       2.2
+      ]
+     ],
+     [
+      1.75,
+      "mia"
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "happy"
+     ],
+     [
+      1.8,
+      "surprised"
+     ]
+    ],
+    "pose": "gasp",
+    "ring_on": true
+   },
+   "mia": {
+    "x": 0.0,
+    "z": -0.95,
+    "from": {
+     "x": 0.0,
+     "z": -0.95
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0,
+    "look": [
+     0,
+     1.7,
+     2.0
+    ],
+    "emotion": "surprised",
+    "pose": "idle"
+   },
+   "ravi": {
+    "x": -1.02,
+    "z": -2.75,
+    "from": {
+     "x": -1.02,
+     "z": -2.75
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.25,
+    "pose": "idle",
+    "emotion": "surprised",
+    "look": [
+     0,
+     1.7,
+     1.2
+    ]
+   },
+   "june": {
+    "x": 1.05,
+    "z": -2.85,
+    "from": {
+     "x": 1.05,
+     "z": -2.85
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.25,
+    "pose": "gasp",
+    "emotion": "surprised",
+    "look": [
+     0,
+     1.7,
+     1.2
+    ]
+   },
+   "walt": {
+    "x": -0.62,
+    "z": -4.5,
+    "from": {
+     "x": -0.62,
+     "z": -4.5
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.1,
+    "pose": "idle",
+    "emotion": "surprised",
+    "look": [
+     0,
+     1.7,
+     1.2
+    ]
+   },
+   "kemi": {
+    "x": 0.72,
+    "z": -4.6,
+    "from": {
+     "x": 0.72,
+     "z": -4.6
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.1,
+    "pose": "idle",
+    "emotion": "surprised",
+    "look": [
+     0,
+     1.7,
+     1.2
+    ]
+   }
+  },
+  {
+   "id": "silence",
+   "cut": true,
+   "set": "sydney_rooftop",
+   "music": "none",
+   "min_duration": 1.9,
+   "key_from": [
+    1.5,
+    6,
+    -6
+   ],
+   "camera": {
+    "handheld": 0.15,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0,
+       2.15,
+       -3.5
+      ],
+      "target": [
+       0,
+       1.12,
+       1.2
+      ],
+      "fov": 55
+     },
+     {
+      "p": 1,
+      "pos": [
+       0,
+       2.13,
+       -3.4
+      ],
+      "target": [
+       0,
+       1.12,
+       1.2
+      ],
+      "fov": 54
+     }
+    ]
+   },
+   "doors": 1,
+   "floor": "ROOF",
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "sfx": [
+    {
+     "name": "crickets",
+     "offset": 0.0,
+     "volume": 0.5
+    },
+    {
+     "name": "pop",
+     "offset": 0.95,
+     "volume": 0.3
+    }
+   ],
+   "hat_drop": {
+    "at": 0.45,
+    "from": [
+     -0.05,
+     2.9,
+     -0.85
+    ]
+   },
+   "theo": {
+    "x": -0.7,
+    "z": 1.25,
+    "from": {
+     "x": -0.7,
+     "z": 1.25
+    },
+    "restart": true,
+    "settled": true,
+    "face": 1.5708,
+    "head_y": 1.24,
+    "look": [
+     -0.1,
+     1.7,
+     -3
+    ],
+    "emotion": [
+     [
+      0,
+      "shocked"
+     ],
+     [
+      1.0,
+      "blank"
+     ]
+    ],
+    "pose": "kneel_wide",
+    "hold": "ring_box_empty"
+   },
+   "rosa": {
+    "x": 0.72,
+    "z": 1.2,
+    "from": {
+     "x": 0.72,
+     "z": 1.2
+    },
+    "restart": true,
+    "settled": true,
+    "face": -1.5708,
+    "look": [
+     0.1,
+     1.75,
+     -3
+    ],
+    "emotion": "cool",
+    "pose": "hands_on_hips",
+    "ring_on": true
+   },
+   "mia": {
+    "hidden": true
+   },
+   "ravi": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   },
+   "kemi": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "mia_sees",
+   "cut": true,
+   "set": "sydney_rooftop",
+   "voice_lines": [
+    {
+     "speaker": "mia",
+     "lang": "en",
+     "text": "Theo? ...Grandma?!",
+     "translation": "Theo? ...Bà ngoại?!",
+     "at": 0.35
+    }
+   ],
+   "music": "none",
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.12,
+       1.85,
+       2.3
+      ],
+      "target": {
+       "actor": "mia",
+       "offset": [
+        0,
+        -0.2,
+        0
+       ]
+      },
+      "fov": 42
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.1,
+       1.87,
+       1.75
+      ],
+      "target": {
+       "actor": "mia",
+       "offset": [
+        0,
+        -0.12,
+        0
+       ]
+      },
+      "fov": 40
+     }
+    ]
+   },
+   "lead_pad": 0.3,
+   "tail_pad": 0.35,
+   "doors": 1,
+   "floor": "ROOF",
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "mia": {
+    "x": 0.0,
+    "z": -0.95,
+    "from": {
+     "x": 0.0,
+     "z": -0.95
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0,
+    "look": [
+     [
+      0,
+      [
+       -0.8,
+       1.3,
+       1.4
+      ]
+     ],
+     [
+      0.95,
+      [
+       0.75,
+       1.9,
+       1.4
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "confused"
+     ],
+     [
+      0.95,
+      "shocked"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.95,
+      "gasp"
+     ]
+    ]
+   },
+   "ravi": {
+    "x": -1.02,
+    "z": -2.75,
+    "from": {
+     "x": -1.02,
+     "z": -2.75
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.25,
+    "pose": "idle",
+    "emotion": "surprised",
+    "look": [
+     0,
+     1.7,
+     1.2
+    ]
+   },
+   "june": {
+    "x": 1.05,
+    "z": -2.85,
+    "from": {
+     "x": 1.05,
+     "z": -2.85
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.25,
+    "pose": "gasp",
+    "emotion": "surprised",
+    "look": [
+     0,
+     1.7,
+     1.2
+    ],
+    "hat": false
+   },
+   "walt": {
+    "x": -0.95,
+    "z": -4.5,
+    "from": {
+     "x": -0.95,
+     "z": -4.5
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.1,
+    "pose": "idle",
+    "emotion": "surprised",
+    "look": [
+     0,
+     1.7,
+     1.2
+    ]
+   },
+   "kemi": {
+    "x": 1.0,
+    "z": -4.6,
+    "from": {
+     "x": 1.0,
+     "z": -4.6
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.1,
+    "pose": "idle",
+    "emotion": "surprised",
+    "look": [
+     0,
+     1.7,
+     1.2
+    ]
+   },
+   "theo": {
+    "hidden": true
+   },
+   "rosa": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "clues",
+   "cut": true,
+   "set": "sydney_rooftop",
+   "voice_lines": [
+    {
+     "speaker": "theo",
+     "lang": "en",
+     "text": "Grandma?!",
+     "translation": "Bà ngoại?!",
+     "at": 2.35
+    }
+   ],
+   "music": "none",
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.95,
+       0.95,
+       2.3
+      ],
+      "target": [
+       1.33,
+       0.72,
+       0.75
+      ],
+      "fov": 34
+     },
+     {
+      "at": 0.7,
+      "pos": [
+       0.98,
+       0.93,
+       2.15
+      ],
+      "target": [
+       1.33,
+       0.72,
+       0.75
+      ],
+      "fov": 32
+     },
+     {
+      "at": 0.72,
+      "pos": [
+       0.05,
+       1.85,
+       2.65
+      ],
+      "target": {
+       "actor": "rosa",
+       "local": [
+        0.44,
+        1.86,
+        0.1
+       ]
+      },
+      "fov": 28,
+      "move": 0.01
+     },
+     {
+      "at": 1.42,
+      "pos": [
+       0.08,
+       1.85,
+       2.55
+      ],
+      "target": {
+       "actor": "rosa",
+       "local": [
+        0.44,
+        1.86,
+        0.1
+       ]
+      },
+      "fov": 26
+     },
+     {
+      "at": 1.44,
+      "pos": [
+       0.75,
+       1.75,
+       0.9
+      ],
+      "target": {
+       "actor": "mia",
+       "local": [
+        0.38,
+        1.74,
+        0.05
+       ]
+      },
+      "fov": 28,
+      "move": 0.01
+     },
+     {
+      "at": 2.14,
+      "pos": [
+       0.73,
+       1.75,
+       0.85
+      ],
+      "target": {
+       "actor": "mia",
+       "local": [
+        0.38,
+        1.74,
+        0.05
+       ]
+      },
+      "fov": 26
+     },
+     {
+      "at": 2.16,
+      "pos": [
+       0.45,
+       1.4,
+       3.6
+      ],
+      "target": {
+       "actor": "theo",
+       "offset": [
+        0,
+        -0.12,
+        0
+       ]
+      },
+      "fov": 42,
+      "move": 0.01
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.35,
+       1.35,
+       3.1
+      ],
+      "target": {
+       "actor": "theo",
+       "offset": [
+        0,
+        -0.08,
+        0
+       ]
+      },
+      "fov": 36
+     }
+    ]
+   },
+   "tail_pad": 0.6,
+   "doors": 1,
+   "floor": "ROOF",
+   "suitcase": [
+    1.27,
+    0.62,
+    -0.25
+   ],
+   "crushed": [
+    0.5,
+    1.72,
+    0.2
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "offset": 0.0,
+     "volume": 0.3
+    },
+    {
+     "name": "ding",
+     "offset": 0.05,
+     "volume": 0.4
+    },
+    {
+     "name": "whoosh",
+     "offset": 0.7,
+     "volume": 0.3
+    },
+    {
+     "name": "ding",
+     "offset": 0.75,
+     "volume": 0.45
+    },
+    {
+     "name": "whoosh",
+     "offset": 1.42,
+     "volume": 0.3
+    },
+    {
+     "name": "ding",
+     "offset": 1.47,
+     "volume": 0.5
+    },
+    {
+     "name": "zoom_hit",
+     "offset": 2.2,
+     "volume": 0.45
+    }
+   ],
+   "rosa": {
+    "x": 0.75,
+    "z": 1.2,
+    "from": {
+     "x": 0.75,
+     "z": 1.2
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.55,
+    "look": "forward",
+    "emotion": "confident",
+    "pose": "hands_on_hips",
+    "ring_on": true
+   },
+   "mia": {
+    "x": 0.0,
+    "z": -0.95,
+    "from": {
+     "x": 0.0,
+     "z": -0.95
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.15,
+    "look": "forward",
+    "emotion": "surprised",
+    "pose": "idle"
+   },
+   "theo": {
+    "x": -0.8,
+    "z": 1.25,
+    "from": {
+     "x": -0.8,
+     "z": 1.25
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.6,
+    "head_y": 1.24,
+    "look": [
+     0.3,
+     1.6,
+     3.2
+    ],
+    "emotion": [
+     [
+      0,
+      "blank"
+     ],
+     [
+      2.3,
+      "shocked"
+     ]
+    ],
+    "pose": "kneel_rest",
+    "pale": [
+     [
+      0,
+      0
+     ],
+     [
+      2.3,
+      0.65
+     ]
+    ]
+   },
+   "ravi": {
+    "x": -1.02,
+    "z": -2.75,
+    "from": {
+     "x": -1.02,
+     "z": -2.75
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.25,
+    "pose": "idle",
+    "emotion": "surprised",
+    "look": [
+     0,
+     1.7,
+     1.2
+    ]
+   },
+   "june": {
+    "x": 1.05,
+    "z": -2.85,
+    "from": {
+     "x": 1.05,
+     "z": -2.85
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.25,
+    "pose": "gasp",
+    "emotion": "surprised",
+    "look": [
+     0,
+     1.7,
+     1.2
+    ]
+   },
+   "walt": {
+    "x": -1.9,
+    "z": -4.5,
+    "from": {
+     "x": -1.9,
+     "z": -4.5
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.1,
+    "pose": "idle",
+    "emotion": "surprised",
+    "look": [
+     0,
+     1.7,
+     1.2
+    ]
+   },
+   "kemi": {
+    "x": 0.72,
+    "z": -4.6,
+    "from": {
+     "x": 0.72,
+     "z": -4.6
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.1,
+    "pose": "idle",
+    "emotion": "surprised",
+    "look": [
+     0,
+     1.7,
+     1.2
+    ]
+   }
+  },
+  {
+   "id": "surprise",
+   "cut": true,
+   "set": "sydney_rooftop",
+   "voice_lines": [
+    {
+     "speaker": "rosa",
+     "lang": "en",
+     "text": "Surprise! He's good. Say yes.",
+     "translation": "Bất ngờ chưa! Cậu này được. Đồng ý đi cháu.",
+     "at": 0.45
+    }
+   ],
+   "music": "upbeat",
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.1,
+       1.85,
+       2.0
+      ],
+      "target": [
+       0.12,
+       1.62,
+       -2.3
+      ],
+      "fov": 44
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.1,
+       1.85,
+       1.7
+      ],
+      "target": [
+       0.12,
+       1.64,
+       -2.3
+      ],
+      "fov": 43
+     }
+    ]
+   },
+   "lead_pad": 0.4,
+   "tail_pad": 0.35,
+   "no_lift": true,
+   "suitcase": [
+    1.25,
+    -2.75,
+    -0.2
+   ],
+   "sfx": [
+    {
+     "name": "rustle",
+     "offset": 0.0,
+     "volume": 0.3
+    },
+    {
+     "name": "sparkle",
+     "offset": 0.45,
+     "volume": 0.35
+    }
+   ],
+   "rosa": {
+    "x": 0.62,
+    "z": -2.2,
+    "from": {
+     "x": 0.62,
+     "z": -2.2
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.3,
+    "look": [
+     [
+      0,
+      [
+       0.5,
+       1.6,
+       0.5
+      ]
+     ],
+     [
+      0.45,
+      [
+       -0.4,
+       1.8,
+       0.2
+      ]
+     ],
+     [
+      1.55,
+      [
+       0.1,
+       1.6,
+       2.0
+      ]
+     ],
+     [
+      2.9,
+      [
+       -0.5,
+       1.8,
+       0.0
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "proud"
+     ],
+     [
+      0.5,
+      "happy"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "brush_dress"
+     ],
+     [
+      0.5,
+      "shrug"
+     ],
+     [
+      1.5,
+      "point_ahead"
+     ],
+     [
+      2.9,
+      "hands_on_hips"
+     ]
+    ],
+    "ring_on": true
+   },
+   "mia": {
+    "x": -0.52,
+    "z": -2.35,
+    "from": {
+     "x": -0.52,
+     "z": -2.35
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.45,
+    "look": [
+     [
+      0,
+      [
+       0.5,
+       1.9,
+       -0.6
+      ]
+     ],
+     [
+      1.6,
+      [
+       0.1,
+       1.6,
+       2.0
+      ]
+     ],
+     [
+      3.0,
+      [
+       0.5,
+       1.9,
+       -0.4
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "surprised"
+     ],
+     [
+      1.6,
+      "love"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "gasp"
+     ],
+     [
+      1.7,
+      "hand_on_heart"
+     ]
+    ]
+   },
+   "ravi": {
+    "x": -1.75,
+    "z": -4.3,
+    "from": {
+     "x": -1.75,
+     "z": -4.3
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.4,
+    "look": "rosa",
+    "emotion": "happy",
+    "pose": "idle"
+   },
+   "kemi": {
+    "x": 1.75,
+    "z": -4.6,
+    "from": {
+     "x": 1.75,
+     "z": -4.6
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.4,
+    "look": "rosa",
+    "emotion": "happy",
+    "pose": "idle"
+   },
+   "walt": {
+    "x": -0.1,
+    "z": -5.0,
+    "from": {
+     "x": -0.1,
+     "z": -5.0
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0,
+    "look": "rosa",
+    "emotion": "happy",
+    "pose": "idle"
+   },
+   "theo": {
+    "hidden": true
+   },
+   "june": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "yes",
+   "cut": true,
+   "set": "sydney_rooftop",
+   "voice_lines": [
+    {
+     "speaker": "mia",
+     "lang": "en",
+     "text": "Yes!",
+     "translation": "Em đồng ý!",
+     "at": 0.45
+    },
+    {
+     "speaker": "crowd1",
+     "lang": "en",
+     "text": "Happy New Year!",
+     "translation": "Chúc mừng năm mới!",
+     "with": [
+      "crowd2",
+      "crowd3"
+     ],
+     "volume": 0.75
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.05,
+       1.5,
+       3.1
+      ],
+      "target": [
+       0.05,
+       1.75,
+       -2.6
+      ],
+      "fov": 50
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.05,
+       1.45,
+       3.4
+      ],
+      "target": [
+       0.05,
+       2.3,
+       -2.6
+      ],
+      "fov": 54
+     }
+    ]
+   },
+   "lead_pad": 0.4,
+   "tail_pad": 0.7,
+   "line_gap": 0.12,
+   "no_lift": true,
+   "mood": "celebrate",
+   "suitcase": [
+    1.45,
+    -3.5,
+    -0.2
+   ],
+   "fireworks": 0.55,
+   "confetti_at": 0.5,
+   "sfx": [
+    {
+     "name": "firework",
+     "offset": 0.95,
+     "volume": 0.6
+    },
+    {
+     "name": "firework",
+     "offset": 1.45,
+     "volume": 0.5
+    },
+    {
+     "name": "firework",
+     "offset": 2.2,
+     "volume": 0.55
+    },
+    {
+     "name": "levelup",
+     "offset": 0.5,
+     "volume": 0.35
+    }
+   ],
+   "theo": {
+    "x": -0.98,
+    "z": -2.3,
+    "from": {
+     "x": -0.98,
+     "z": -2.3
+    },
+    "restart": true,
+    "settled": true,
+    "face": [
+     [
+      0,
+      1.15
+     ],
+     [
+      1.3,
+      0.4
+     ]
+    ],
+    "head_y": 1.24,
+    "look": [
+     [
+      0,
+      [
+       0.1,
+       1.9,
+       -1.5
+      ]
+     ],
+     [
+      1.4,
+      [
+       -0.2,
+       2.2,
+       2
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "awkward"
+     ],
+     [
+      0.6,
+      "love"
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "kneel_offer"
+     ],
+     [
+      1.2,
+      "celebrate"
+     ]
+    ],
+    "hold": [
+     [
+      0,
+      "ring_box_empty"
+     ],
+     [
+      1.2,
+      null
+     ]
+    ]
+   },
+   "mia": {
+    "x": 0.08,
+    "z": -2.6,
+    "from": {
+     "x": 0.08,
+     "z": -2.6
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.2,
+    "look": [
+     [
+      0,
+      [
+       -0.6,
+       1.3,
+       -1.1
+      ]
+     ],
+     [
+      1.6,
+      [
+       0.1,
+       2.1,
+       2
+      ]
+     ]
+    ],
+    "emotion": "love",
+    "smile": [
+     [
+      0,
+      1
+     ],
+     [
+      0.5,
+      1.7
+     ]
+    ],
+    "pose": [
+     [
+      0,
+      "hand_on_heart"
+     ],
+     [
+      0.45,
+      "celebrate"
+     ]
+    ]
+   },
+   "rosa": {
+    "x": 1.12,
+    "z": -2.75,
+    "from": {
+     "x": 1.12,
+     "z": -2.75
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.3,
+    "look": [
+     [
+      0,
+      [
+       0.3,
+       1.8,
+       -1.2
+      ]
+     ],
+     [
+      1.6,
+      [
+       0.3,
+       2.1,
+       2
+      ]
+     ]
+    ],
+    "emotion": "happy",
+    "pose": "wave",
+    "ring_on": true
+   },
+   "ravi": {
+    "x": -1.9,
+    "z": -5.0,
+    "from": {
+     "x": -1.9,
+     "z": -5.0
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.3,
+    "look": "up",
+    "emotion": "happy",
+    "pose": "celebrate"
+   },
+   "june": {
+    "x": -0.55,
+    "z": -5.4,
+    "from": {
+     "x": -0.55,
+     "z": -5.4
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0,
+    "look": "up",
+    "emotion": "happy",
+    "pose": "celebrate"
+   },
+   "kemi": {
+    "x": 1.95,
+    "z": -5.2,
+    "from": {
+     "x": 1.95,
+     "z": -5.2
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.3,
+    "look": "up",
+    "emotion": "happy",
+    "pose": "celebrate"
+   },
+   "walt": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "its_stuck",
+   "cut": true,
+   "set": "sydney_rooftop",
+   "voice_lines": [
+    {
+     "speaker": "rosa",
+     "lang": "en",
+     "text": "Uh... it's stuck.",
+     "translation": "Ờ... nó kẹt rồi.",
+     "at": 1.1
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0.3,
+       1.5,
+       -0.7
+      ],
+      "target": [
+       0.5,
+       1.2,
+       -2.0
+      ],
+      "fov": 44
+     },
+     {
+      "at": 0.8,
+      "pos": [
+       0.32,
+       1.48,
+       -0.8
+      ],
+      "target": [
+       0.5,
+       1.2,
+       -2.0
+      ],
+      "fov": 42
+     },
+     {
+      "at": 0.82,
+      "pos": [
+       0.1,
+       1.75,
+       2.3
+      ],
+      "target": [
+       0.08,
+       1.5,
+       -2.4
+      ],
+      "fov": 44,
+      "move": 0.01
+     },
+     {
+      "p": 1,
+      "pos": [
+       0.12,
+       1.78,
+       2.0
+      ],
+      "target": [
+       0.1,
+       1.53,
+       -2.4
+      ],
+      "fov": 43
+     }
+    ]
+   },
+   "lead_pad": 1.0,
+   "tail_pad": 0.5,
+   "no_lift": true,
+   "mood": "celebrate",
+   "fireworks": -3,
+   "sfx": [
+    {
+     "name": "creak",
+     "offset": 0.45,
+     "volume": 0.3
+    },
+    {
+     "name": "creak",
+     "offset": 0.95,
+     "volume": 0.3
+    },
+    {
+     "name": "record_scratch",
+     "offset": 1.0,
+     "volume": 0.35
+    },
+    {
+     "name": "firework",
+     "offset": 0.2,
+     "volume": 0.3
+    }
+   ],
+   "theo": {
+    "x": -0.55,
+    "z": -2.35,
+    "from": {
+     "x": -0.55,
+     "z": -2.35
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.85,
+    "look": [
+     [
+      0,
+      [
+       0.5,
+       1.7,
+       -1.5
+      ]
+     ],
+     [
+      1.7,
+      [
+       0.1,
+       1.6,
+       0.8
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "happy"
+     ],
+     [
+      1.6,
+      "blank"
+     ]
+    ],
+    "pose": "palm_out"
+   },
+   "rosa": {
+    "x": 0.62,
+    "z": -2.4,
+    "from": {
+     "x": 0.62,
+     "z": -2.4
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.35,
+    "look": [
+     [
+      0,
+      [
+       0.4,
+       1.45,
+       -1.0
+      ]
+     ],
+     [
+      1.1,
+      [
+       -0.1,
+       1.8,
+       1.6
+      ]
+     ]
+    ],
+    "emotion": [
+     [
+      0,
+      "confused"
+     ],
+     [
+      1.0,
+      "awkward"
+     ]
+    ],
+    "pose": "tug_ring",
+    "ring_on": true
+   },
+   "ravi": {
+    "x": -1.75,
+    "z": -5.2,
+    "from": {
+     "x": -1.75,
+     "z": -5.2
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.3,
+    "look": "up",
+    "emotion": "happy",
+    "pose": "celebrate"
+   },
+   "june": {
+    "x": 0.1,
+    "z": -5.4,
+    "from": {
+     "x": 0.1,
+     "z": -5.4
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0,
+    "look": "up",
+    "emotion": "happy",
+    "pose": "idle"
+   },
+   "kemi": {
+    "x": 1.75,
+    "z": -5.2,
+    "from": {
+     "x": 1.75,
+     "z": -5.2
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.3,
+    "look": "up",
+    "emotion": "happy",
+    "pose": "celebrate"
+   },
+   "mia": {
+    "hidden": true
+   },
+   "walt": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "again",
+   "cut": true,
+   "set": "sydney_rooftop",
+   "voice_lines": [
+    {
+     "speaker": "theo",
+     "lang": "en",
+     "text": "Again?!",
+     "translation": "Lại kẹt nữa?!",
+     "at": 0.6,
+     "with": [
+      "mia"
+     ]
+    }
+   ],
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0,
+       1.55,
+       3.3
+      ],
+      "target": [
+       -0.03,
+       1.95,
+       -3.0
+      ],
+      "fov": 50
+     },
+     {
+      "p": 1,
+      "pos": [
+       0,
+       1.55,
+       3.1
+      ],
+      "target": [
+       -0.03,
+       1.98,
+       -3.0
+      ],
+      "fov": 50
+     }
+    ],
+    "shake": [
+     [
+      0.0,
+      1.6,
+      0.8
+     ]
+    ]
+   },
+   "lead_pad": 0.5,
+   "tail_pad": 0.9,
+   "no_lift": true,
+   "mood": "celebrate",
+   "fireworks": -3,
+   "sfx": [
+    {
+     "name": "creak",
+     "offset": 0.05,
+     "volume": 0.5
+    },
+    {
+     "name": "creak",
+     "offset": 0.8,
+     "volume": 0.4
+    },
+    {
+     "name": "firework",
+     "offset": 0.3,
+     "volume": 0.4
+    },
+    {
+     "name": "zoom_hit",
+     "offset": 0.55,
+     "volume": 0.3
+    }
+   ],
+   "points": {
+    "ring_hand": [
+     0.28,
+     1.28,
+     -3.0
+    ],
+    "ring_hand2": [
+     0.24,
+     1.2,
+     -2.95
+    ],
+    "waist_l": [
+     -0.72,
+     0.78,
+     -3.22
+    ],
+    "waist_r": [
+     -0.72,
+     0.78,
+     -2.8
+    ]
+   },
+   "rosa": {
+    "x": 1.05,
+    "z": -3.05,
+    "from": {
+     "x": 1.05,
+     "z": -3.05
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.15,
+    "emotion": "shocked",
+    "pose": "idle",
+    "ring_on": true,
+    "grab": {
+     "from": -1,
+     "to": 99,
+     "l": "ring_hand"
+    },
+    "look": [
+     0,
+     1.6,
+     0
+    ]
+   },
+   "theo": {
+    "x": -0.32,
+    "z": -3.0,
+    "from": {
+     "x": -0.32,
+     "z": -3.0
+    },
+    "restart": true,
+    "settled": true,
+    "face": 1.3208,
+    "emotion": "shocked",
+    "pose": "tug_back",
+    "grab": {
+     "from": -1,
+     "to": 99,
+     "r": "ring_hand2",
+     "l": "ring_hand"
+    },
+    "look": [
+     0.0,
+     1.5,
+     1.0
+    ]
+   },
+   "mia": {
+    "x": -1.28,
+    "z": -3.02,
+    "from": {
+     "x": -1.28,
+     "z": -3.02
+    },
+    "restart": true,
+    "settled": true,
+    "face": 1.3708,
+    "emotion": "shocked",
+    "pose": "tug_back",
+    "grab": {
+     "from": -1,
+     "to": 99,
+     "r": "waist_r",
+     "l": "waist_l"
+    },
+    "look": [
+     0.0,
+     1.6,
+     1.0
+    ]
+   },
+   "ravi": {
+    "x": -1.9,
+    "z": -5.6,
+    "from": {
+     "x": -1.9,
+     "z": -5.6
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.3,
+    "look": "theo",
+    "emotion": "happy",
+    "pose": "celebrate"
+   },
+   "june": {
+    "x": 0.5,
+    "z": -5.7,
+    "from": {
+     "x": 0.5,
+     "z": -5.7
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0,
+    "look": "rosa",
+    "emotion": "surprised",
+    "pose": "gasp"
+   },
+   "kemi": {
+    "x": 1.9,
+    "z": -5.5,
+    "from": {
+     "x": 1.9,
+     "z": -5.5
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.3,
+    "look": "rosa",
+    "emotion": "happy",
+    "pose": "celebrate"
+   },
+   "walt": {
+    "hidden": true
+   }
+  },
+  {
+   "id": "outro",
+   "cut": true,
+   "set": "sydney_rooftop",
+   "min_duration": 4.4,
+   "lead_pad": 0,
+   "tail_pad": 0.5,
+   "camera": {
+    "handheld": 0.35,
+    "keys": [
+     {
+      "at": 0,
+      "pos": [
+       0,
+       1.7,
+       4.0
+      ],
+      "target": [
+       -0.05,
+       3.6,
+       -3.0
+      ],
+      "fov": 57
+     },
+     {
+      "p": 1,
+      "pos": [
+       0,
+       1.7,
+       4.3
+      ],
+      "target": [
+       -0.05,
+       3.7,
+       -3.0
+      ],
+      "fov": 58
+     }
+    ]
+   },
+   "no_lift": true,
+   "mood": "celebrate",
+   "fireworks": -3,
+   "sfx": [
+    {
+     "name": "pop",
+     "offset": 0.3,
+     "volume": 0.3
+    },
+    {
+     "name": "firework",
+     "offset": 0.5,
+     "volume": 0.35
+    },
+    {
+     "name": "firework",
+     "offset": 1.6,
+     "volume": 0.3
+    },
+    {
+     "name": "firework",
+     "offset": 2.7,
+     "volume": 0.3
+    }
+   ],
+   "card": {
+    "type": "compare",
+    "kicker": "Trong thang máy",
+    "delay": 0.3,
+    "rows": [
+     {
+      "tone": "info",
+      "text": "be stuck → bị kẹt",
+      "highlights": [
+       "be stuck"
+      ]
+     },
+     {
+      "tone": "info",
+      "text": "try on → đeo thử, mặc thử",
+      "highlights": [
+       "try on"
+      ]
+     }
+    ]
+   },
+   "end_question": {
+    "title": "Nếu là Theo, bạn sẽ làm gì?",
+    "a": "Kéo nhẫn tiếp",
+    "b": "Mua nhẫn mới",
+    "or": "hay",
+    "at": 1.2
+   },
+   "points": {
+    "ring_hand": [
+     0.28,
+     1.28,
+     -3.0
+    ],
+    "ring_hand2": [
+     0.24,
+     1.2,
+     -2.95
+    ],
+    "waist_l": [
+     -0.72,
+     0.78,
+     -3.22
+    ],
+    "waist_r": [
+     -0.72,
+     0.78,
+     -2.8
+    ]
+   },
+   "rosa": {
+    "x": 1.05,
+    "z": -3.05,
+    "from": {
+     "x": 1.05,
+     "z": -3.05
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.15,
+    "emotion": "awkward",
+    "pose": "idle",
+    "ring_on": true,
+    "grab": {
+     "from": -1,
+     "to": 99,
+     "l": "ring_hand"
+    },
+    "look": [
+     0,
+     1.6,
+     0
+    ]
+   },
+   "theo": {
+    "x": -0.32,
+    "z": -3.0,
+    "from": {
+     "x": -0.32,
+     "z": -3.0
+    },
+    "restart": true,
+    "settled": true,
+    "face": 1.3208,
+    "emotion": "awkward",
+    "pose": "tug_back",
+    "grab": {
+     "from": -1,
+     "to": 99,
+     "r": "ring_hand2",
+     "l": "ring_hand"
+    },
+    "look": [
+     0.0,
+     1.5,
+     1.0
+    ]
+   },
+   "mia": {
+    "x": -1.28,
+    "z": -3.02,
+    "from": {
+     "x": -1.28,
+     "z": -3.02
+    },
+    "restart": true,
+    "settled": true,
+    "face": 1.3708,
+    "emotion": "happy",
+    "pose": "tug_back",
+    "grab": {
+     "from": -1,
+     "to": 99,
+     "r": "waist_r",
+     "l": "waist_l"
+    },
+    "look": [
+     0.0,
+     1.6,
+     1.0
+    ]
+   },
+   "ravi": {
+    "x": -1.9,
+    "z": -5.6,
+    "from": {
+     "x": -1.9,
+     "z": -5.6
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0.3,
+    "look": "theo",
+    "emotion": "happy",
+    "pose": "celebrate"
+   },
+   "june": {
+    "x": 0.5,
+    "z": -5.7,
+    "from": {
+     "x": 0.5,
+     "z": -5.7
+    },
+    "restart": true,
+    "settled": true,
+    "face": 0,
+    "look": "rosa",
+    "emotion": "surprised",
+    "pose": "gasp"
+   },
+   "kemi": {
+    "x": 1.9,
+    "z": -5.5,
+    "from": {
+     "x": 1.9,
+     "z": -5.5
+    },
+    "restart": true,
+    "settled": true,
+    "face": -0.3,
+    "look": "rosa",
+    "emotion": "happy",
+    "pose": "celebrate"
+   },
+   "walt": {
+    "hidden": true
+   }
+  }
+ ]
+}

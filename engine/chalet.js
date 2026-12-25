@@ -209,7 +209,7 @@ function snowfall(n, [x0, x1], [y0, y1], [z0, z1], size = 0.026) {
 }
 
 // A string of coloured bulbs hanging between points; returns { group, twinkle }
-function lightString(points, bulbs, r = 0.032) {
+export function lightString(points, bulbs, r = 0.032) {
   const g = new THREE.Group();
   const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)), false, 'catmullrom', 0.5);
   g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, bulbs * 3, 0.007, 5, false), flatMat(0x14532d)));

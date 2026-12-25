@@ -66,6 +66,16 @@ function captionWords(line) {
   return raw.replace(BRACE_RE, '$1').trim().split(/\s+/).map((w) => ({ w, en: false }));
 }
 
+// The opening mark: logo and site in a corner for the first seconds only, so the story itself stays clean.
+// `"mark"` on the first beat moves it when the corner is taken.
+const MARK_SPOTS = {
+  topLeft: { left: '28px', top: '302px' },
+  topRight: { right: '28px', top: '302px' },
+  low: { left: '44px', bottom: '780px' }, // above the captions
+  foot: { left: '44px', bottom: '330px' }, // under the captions
+};
+const MARK_SECONDS = 2.6;
+
 export function createHudController() {
   const topicLabelEl = document.getElementById('topic-label');
   const topicDotEl = document.getElementById('topic-dot');
@@ -100,6 +110,8 @@ export function createHudController() {
   const bsNext = document.getElementById('bs-next');
   const bsCta = document.getElementById('bs-cta');
   const bsTag = document.getElementById('bs-tag');
+  const bsSite = document.getElementById('bs-site');
+  const opMark = document.getElementById('op-mark');
   const locChip = document.getElementById('loc-chip');
   const locMain = document.getElementById('loc-main');
   const locSub = document.getElementById('loc-sub');
@@ -455,6 +467,8 @@ export function createHudController() {
       bsNext.textContent = b.next || '';
       bsCta.textContent = b.button || 'Theo dõi để xem tiếp';
       bsTag.textContent = b.tagline || 'Luyện nói tiếng Anh mỗi ngày cùng OPIc Practice';
+      bsSite.textContent = b.site || '';
+      bsSite.style.display = b.site ? '' : 'none';
       const showIntro = [bsSeries, bsEp];
       const showOutro = [bsNextK, bsNext, bsCta, bsTag];
       for (const el of showIntro) el.style.display = intro ? '' : 'none';
@@ -481,6 +495,14 @@ export function createHudController() {
     } else {
       brandScreen.style.opacity = '0';
     }
+
+    // Opening mark (`"opening_mark": false` on the episode switches it off)
+    const markOn = episode.opening_mark !== false && !intro && !outro && timeSec < MARK_SECONDS;
+    if (markOn) {
+      const spot = MARK_SPOTS[episode.beats?.[0]?.mark] || MARK_SPOTS[duetMode ? 'foot' : 'topLeft'];
+      Object.assign(opMark.style, { left: 'auto', right: 'auto', top: 'auto', bottom: 'auto' }, spot);
+    }
+    opMark.style.opacity = markOn ? (0.9 * Math.min(clamp01(timeSec / 0.2 + 0.4), clamp01((MARK_SECONDS - timeSec) / 0.4))).toFixed(3) : '0';
 
     // Location and time chip
     if (beat.location) {
@@ -811,7 +833,7 @@ export function createHudController() {
         .map((idx) => [words[idx], idx])
         .map(([x, idx]) => {
           const state = idx < activeIdx ? 'spoken' : idx === activeIdx ? 'active' : 'upcoming';
-          return `<span class="sub-word ${state}${x.en ? ' en-term' : ''}">${escapeHtml(x.w)}</span>`;
+          return `<span class="sub-word ${state}${x.en ? ' en-term' : ''}">${escapeHtml(x.w)}</span>${activeLine.break_after === idx + 1 ? '<br>' : ''}`; // `"break_after": n`: new line after word n
         })
         .join(' ');
     }

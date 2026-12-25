@@ -363,19 +363,24 @@
       .sub-word.en-term { color: #7dd3fc; }
       .sub-word.en-term.active { color: #fde047; }
 
-      /* Logo watermark (story episodes): top-left, below the platform's top UI */
-      .brand-logo {
+      /* Opening mark: logo and site for the first seconds of the video (hud.js) */
+      #op-mark {
         position: absolute;
-        top: 170px;
-        left: 48px;
-        height: 92px;
-        display: none;
-        filter: drop-shadow(0 4px 0 rgba(17, 24, 39, 0.55));
-        opacity: 0.95;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 16px 7px 12px;
+        font-size: 27px;
+        font-weight: 900;
+        color: var(--ink);
+        background: #ffffff;
+        border-radius: 999px;
+        opacity: 0;
+        z-index: 20;
       }
+      #op-mark img { height: 38px; }
       /* YouTube Shorts safe area: top 288px (search, menu), right 190px (like, comment, share),
          bottom 460px (channel, title, subscribe) */
-      body.story-mode .brand-logo { top: 300px; }
       body.story-mode #title-card { top: 410px; right: 190px; left: 60px; }
       body.story-mode #tc-series { font-size: 68px; }
       body.story-mode .subtitle-slot { left: 60px; right: 148px; }
@@ -390,7 +395,6 @@
       body.duet-mode .progress-track,
       body.duet-mode .top-bar,
       body.duet-mode .brand-footer,
-      body.duet-mode .brand-logo,
       body.duet-mode .subtitle-slot,
       body.duet-mode .subtitle-trans,
       body.duet-mode .name-tag,
@@ -722,6 +726,7 @@
         inset: 0;
         opacity: 0;
         display: none;
+        z-index: 60; /* over every badge and banner */
         background:
           radial-gradient(circle at 30% 30%, rgba(59, 91, 255, 0.55) 0%, rgba(59, 91, 255, 0) 45%),
           radial-gradient(circle at 75% 65%, rgba(16, 185, 129, 0.45) 0%, rgba(16, 185, 129, 0) 48%),
@@ -741,7 +746,7 @@
         text-align: center;
         gap: 22px;
       }
-      #brand-screen .bs-logo { width: 430px; filter: drop-shadow(0 18px 40px rgba(56, 189, 248, 0.45)); }
+      #brand-screen .bs-logo { width: 470px; padding: 44px 50px; box-sizing: border-box; background: #ffffff; border-radius: 64px; box-shadow: 0 18px 60px rgba(56, 189, 248, 0.55); }
       #brand-screen .bs-name { font-size: 78px; font-weight: 900; color: #f8fafc; letter-spacing: 0.01em; }
       #brand-screen .bs-line { width: 120px; height: 8px; border-radius: 8px; background: linear-gradient(90deg, #4f6bff, #10b981); }
       #brand-screen .bs-series {
@@ -772,6 +777,7 @@
         border-radius: 999px;
         box-shadow: 0 10px 0 #991b1b;
       }
+      #brand-screen .bs-site { font-size: 60px; font-weight: 900; color: #7dd3fc; letter-spacing: 0.01em; }
       #brand-screen .bs-tag { font-size: 38px; line-height: 1.3; font-weight: 700; color: #cbd5e1; max-width: 760px; }
       #brand-screen [data-k] { opacity: 0; }
 
@@ -1311,7 +1317,7 @@
         <div id="letter-insert"><canvas id="letter-canvas" width="640" height="400"></canvas></div>
         <div id="photo-insert"><canvas id="photo-canvas" width="640" height="480"></canvas><div class="cap" id="photo-cap"></div></div>
         <div id="title-card"><div id="tc-series"></div><br /><div id="tc-sub"></div><div id="tc-ep"></div></div>
-        <img class="brand-logo" id="brand-logo" src="assets/logo-op.png" alt="OPIc Practice" />
+        <div id="op-mark"><img id="brand-logo" src="assets/logo-op.png" alt="OPIc Practice" /><span>opicpractice.com</span></div>
         <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
 
         <div class="top-bar">
@@ -1403,6 +1409,7 @@
             <img class="bs-logo" id="bs-logo" data-k="logo" src="assets/logo-op.png" alt="OPIc Practice" />
             <div class="bs-name" data-k="name">OPIc Practice</div>
             <div class="bs-line" data-k="name"></div>
+            <div class="bs-site" id="bs-site" data-k="name"></div>
             <div class="bs-series" id="bs-series" data-k="a"></div>
             <div class="bs-ep" id="bs-ep" data-k="b"></div>
             <div class="bs-next-k" id="bs-next-k" data-k="a">TẬP SAU</div>
